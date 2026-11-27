@@ -1,0 +1,13 @@
+# secrets
+.env*
+!.env.example
+
+# private interview notebook
+docs/journal/
+
+# build output and tooling
+node_modules/
+.next/
+.vercel/
+supabase/.temp/
+.DS_Store
