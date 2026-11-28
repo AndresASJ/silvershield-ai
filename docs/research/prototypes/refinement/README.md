@@ -84,14 +84,18 @@ A real phone browser shows less than the viewport height once its toolbars and k
 
 Motion only answers a person's action (R02-F6). Nothing moves on its own, nothing loops, and no step waits for an animation. Each new screen is in the page and focusable as soon as it renders.
 
+Andres asked for the motion to be slightly more noticeable after the first version (2026-11-28). The table shows the current values, with the first version in brackets.
+
 | Trigger | What moves | Timing (measured with `document.getAnimations()`) |
 |---|---|---|
-| **Next**, **Skip this** | New step fades in from 12 px right | `enter-fwd`, 200 ms, `cubic-bezier(0.2, 0.7, 0.3, 1)` |
-| **Back**, **Change**, **Check another message** | New step fades in from 12 px left | `enter-back`, 200 ms |
-| **Get guidance** | The answer fades from 35% to full opacity. It never moves and never starts invisible | `enter-answer`, 160 ms, ease-out |
-| Pressing a button | Color eases, the button scales to 98%, brightness drops to 92% | 120 ms transition |
-| Picking a **Screen colors** option | Colors ease to the new theme | 220 ms, then the easing class is removed |
+| **Next**, **Skip this** | New step fades in from 24 px right (was 12 px) | `enter-fwd`, 280 ms (was 200 ms), `cubic-bezier(0.2, 0.7, 0.3, 1)` |
+| **Back**, **Change**, **Check another message** | New step fades in from 24 px left (was 12 px) | `enter-back`, 280 ms (was 200 ms) |
+| **Get guidance** | The answer fades from 20% to full opacity (was 35%). It never moves and never starts fully invisible | `enter-answer`, 240 ms (was 160 ms), ease-out |
+| Pressing a button | Color eases, the button scales to 96% (was 98%), brightness drops to 88% (was 92%) | 140 ms transition (was 120 ms) |
+| Picking a **Screen colors** option | Colors ease to the new theme | 300 ms (was 220 ms), then the easing class is removed |
 | An empty **Get guidance** | The error text appears. No shake | none |
+
+The page content sits in one `.stage` element inside `#app`, and the stage is what animates. While a step slides in, `#app` clips sideways overflow, so the 24 px slide never adds a horizontal scrollbar on a 320 px phone or with 200% text. The clip and the animation class are removed when the animation ends, so later overflow checks still see real overflow.
 
 There is no loading state because the prototype answers at once. The real app's wait of about a second needs a static message (R02-F6). That belongs to the build.
 
@@ -103,9 +107,9 @@ The prototype bar's **Reduce (prototype override)** switch applies the same rule
 
 Evidence:
 
-- `motion/flow-normal.mp4` (8.8 s) and `motion/flow-reduced.mp4` (10.2 s): recordings at 30 fps, 390x844, of the same flow with Identity 2. The flow types Maria, presses **Next** and **Change**, presses **Next** again, submits a message, then picks **Dark** and **Light**.
-- `motion/flow-normal-frames.png` and `motion/flow-reduced-frames.png`: the first 3 s at 10 frames a second. The normal sheet shows a blank frame and a part-faded frame at each step change. The reduced sheet shows none.
-- `checks.json` → `motion`: animation names, durations and keyframes after each action. Under reduce the list is empty, and 0 color transitions run during a theme change. With normal motion, 94 run.
+- `motion/flow-normal.mp4` (8.6 s) and `motion/flow-reduced.mp4` (9.1 s): recordings at 30 fps, 390x844, of the same flow with Identity 3 and the chosen layouts, using the current motion values. The flow types Maria, presses **Next** and **Change**, presses **Next** again, submits a message, then picks **Dark** and **Light**.
+- `motion/flow-normal-frames.png` and `motion/flow-reduced-frames.png`: the first 3 s at 10 frames a second. The normal sheet shows faded, offset frames at each step change. The reduced sheet shows none.
+- `checks.json` → `motionRevision`: 23 checks of the current motion (23 pass), including the keyboard flow, sideways scroll during the slide at 320 px and at 200% text, reduced motion, and 60 layout measures that match the earlier run exactly. It also holds animation names, durations and keyframes after each action. Under reduce the list is empty, and no color transitions run during a theme change. The top-level `motion` field holds the first version's values.
 
 The recordings come from headless Chromium's screencast, which drops frames when nothing changes. They show that motion happens and how far it goes. Timing comes from `getAnimations()`.
 
@@ -125,7 +129,7 @@ Dark mode is a preference. It isn't an accessibility fix by itself, and the ligh
 
 ## Measured results
 
-All results come from one run in a managed headless Chromium (Puppeteer page) against the local server, after the last edit to `app.html`. `checks.json` holds the raw output.
+These results come from one run in a managed headless Chromium (Puppeteer page) against the local server. `checks.json` holds the raw output. That run came before the motion was made more noticeable. The later edit changed only motion values and wrapped the page content in `.stage`. The 23 checks in `motionRevision` ran after that edit, and their 60 layout measures match this run exactly.
 
 - **Interactions: 49 of 49 pass.** The keyboard covers the named path: Tab reaches the name field, then **Next**, Enter moves to step 2, and focus lands on the heading. Tab order on step 2 is box, **Change**, **Get guidance**, **Back**, then **Screen colors**. Empty submit shows "Paste the message, or tell us what happened, first.", sets `aria-invalid` and focuses the box. **Change** keeps Maria and focuses the name field. **Back** focuses the step 1 heading. **Skip this** leaves no name in the reminder or the notice. Local submit focuses the verdict heading and shows the prototype note. **Check another message** clears the box. Nine of the screen-change checks also record that focus sits on a connected, visible element, and all nine do. The guidance checks cover all ten state and layout pairs: the AI-unavailable answer never shows a risk level, the low answer never says "safe", and no answer has an exclamation mark. Theme, motion, prototype-bar and link checks are listed above and in `checks.json`.
 - **No network.** The whole keyboard flow made one request, the page itself. Nothing went to `/api/guidance` or any other host.

@@ -18212,5 +18212,402 @@
    "fullPage": true,
    "note": "Refinement overview: each identity in step 1 and the answer, light and dark, plus the logo sheets"
   }
- ]
+ ],
+ "motionRevision": {
+  "ranAt": "2026-11-28T13:00:06.829Z",
+  "change": "Made the user-triggered motion more noticeable at Andres's request: step slide 12 px/200 ms to 24 px/280 ms, answer fade from 35%/160 ms to 20%/240 ms, button press 98%/120 ms to 96%/140 ms with brightness 0.88, theme easing 220 ms to 300 ms. Content now sits in #app > .stage, which animates; #app clips horizontally only while a step slides, and the class is removed on animationend.",
+  "supersedes": "the top-level motion field and the duration values in interactions",
+  "checks": [
+   {
+    "flow": "flow",
+    "step": "Tab reaches the name field first",
+    "pass": true,
+    "detail": null
+   },
+   {
+    "flow": "motion",
+    "step": "Next: heading focused at once; 280 ms slide in from 24 px right",
+    "pass": true,
+    "detail": {
+     "s": {
+      "h1": "What happened?",
+      "active": "h1",
+      "activeId": "msg-h1",
+      "anim": "enter-fwd",
+      "dur": "0.28s",
+      "cls": "enter-fwd",
+      "connected": true
+     },
+     "a": [
+      {
+       "name": "enter-fwd",
+       "target": "stage",
+       "duration": 280,
+       "keyframes": [
+        {
+         "offset": 0,
+         "opacity": "0",
+         "transform": "translateX(24px)"
+        },
+        {
+         "offset": 1,
+         "opacity": "1",
+         "transform": "none"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "flow": "motion",
+    "step": "The slide class is removed when the animation ends",
+    "pass": true,
+    "detail": {
+     "h1": "What happened?",
+     "active": "h1",
+     "activeId": "msg-h1",
+     "anim": "none",
+     "dur": "0s",
+     "cls": "",
+     "connected": true
+    }
+   },
+   {
+    "flow": "flow",
+    "step": "Empty Get guidance focuses the box and shows the error",
+    "pass": true,
+    "detail": {
+     "h1": "What happened?",
+     "active": "textarea",
+     "activeId": "msg",
+     "anim": "none",
+     "dur": "0s",
+     "cls": "",
+     "connected": true
+    }
+   },
+   {
+    "flow": "motion",
+    "step": "Change: name field focused at once with Maria kept; 280 ms slide in from 24 px left",
+    "pass": true,
+    "detail": {
+     "s": {
+      "h1": "Who would you call if a message felt wrong?",
+      "active": "input",
+      "activeId": "helper",
+      "anim": "enter-back",
+      "dur": "0.28s",
+      "cls": "enter-back",
+      "connected": true
+     },
+     "a": [
+      {
+       "name": "enter-back",
+       "target": "stage",
+       "duration": 280,
+       "keyframes": [
+        {
+         "offset": 0,
+         "opacity": "0",
+         "transform": "translateX(-24px)"
+        },
+        {
+         "offset": 1,
+         "opacity": "1",
+         "transform": "none"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "flow": "flow",
+    "step": "Back returns to step 1 and focuses its heading",
+    "pass": true,
+    "detail": {
+     "h1": "Who would you call if a message felt wrong?",
+     "active": "h1",
+     "activeId": "",
+     "anim": "enter-back",
+     "dur": "0.28s",
+     "cls": "enter-back",
+     "connected": true
+    }
+   },
+   {
+    "flow": "flow",
+    "step": "Skip this leaves no name on step 2",
+    "pass": true,
+    "detail": null
+   },
+   {
+    "flow": "motion",
+    "step": "Get guidance: verdict focused at once; opacity-only fade from 20% over 240 ms",
+    "pass": true,
+    "detail": {
+     "s": {
+      "h1": "High risk. This is very likely a scam.",
+      "active": "h1",
+      "activeId": "",
+      "anim": "enter-answer",
+      "dur": "0.24s",
+      "cls": "enter-answer",
+      "connected": true
+     },
+     "a": [
+      {
+       "name": "enter-answer",
+       "target": "stage",
+       "duration": 240,
+       "keyframes": [
+        {
+         "offset": 0,
+         "opacity": "0.2"
+        },
+        {
+         "offset": 1,
+         "opacity": "1"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "flow": "motion",
+    "step": "Buttons ease color and the press scale (96%) over 140 ms",
+    "pass": true,
+    "detail": "background-color 0.14s ease-out, border-color 0.14s ease-out, transform 0.14s ease-out"
+   },
+   {
+    "flow": "flow",
+    "step": "Check another message returns to an empty box, heading focused",
+    "pass": true,
+    "detail": {
+     "h1": "What happened?",
+     "active": "h1",
+     "activeId": "msg-h1",
+     "anim": "enter-back",
+     "dur": "0.28s",
+     "cls": "enter-back",
+     "connected": true
+    }
+   },
+   {
+    "flow": "motion",
+    "step": "Picking Dark eases colors over 300 ms",
+    "pass": true,
+    "detail": {
+     "cls": "theme-easing",
+     "dur": "0.3s, 0.3s, 0.3s, 0.3s, 0.3s",
+     "running": 74
+    }
+   },
+   {
+    "flow": "motion",
+    "step": "Easing class removed after the theme change",
+    "pass": true,
+    "detail": null
+   },
+   {
+    "flow": "privacy",
+    "step": "No request beyond the local page; none to /api/guidance",
+    "pass": true,
+    "detail": [
+     "http://127.0.0.1:4315/refinement/app.html?n=111#logo=3&screen=1&chrome=0"
+    ]
+   },
+   {
+    "flow": "motion",
+    "step": "320px: no sideways scroll while the step slides in",
+    "pass": true,
+    "detail": {
+     "sw": 320,
+     "cw": 320,
+     "sx": 0,
+     "t": "matrix(1, 0, 0, 1, 24, 0)"
+    }
+   },
+   {
+    "flow": "motion",
+    "step": "320px: clip removed after the slide, no overflow",
+    "pass": true,
+    "detail": {
+     "sw": 320,
+     "cw": 320,
+     "ox": "visible"
+    }
+   },
+   {
+    "flow": "motion",
+    "step": "390px, 200% text: no sideways scroll while the step slides in",
+    "pass": true,
+    "detail": {
+     "sw": 390,
+     "cw": 390,
+     "sx": 0,
+     "t": "matrix(1, 0, 0, 1, 24, 0)"
+    }
+   },
+   {
+    "flow": "motion",
+    "step": "390px, 200% text: clip removed after the slide, no overflow",
+    "pass": true,
+    "detail": {
+     "sw": 390,
+     "cw": 390,
+     "ox": "visible"
+    }
+   },
+   {
+    "flow": "motion",
+    "step": "System reduce: no step animation, heading focused",
+    "pass": true,
+    "detail": {
+     "h1": "What happened?",
+     "active": "h1",
+     "activeId": "msg-h1",
+     "anim": "none",
+     "dur": "0s",
+     "cls": "enter-fwd",
+     "connected": true
+    }
+   },
+   {
+    "flow": "motion",
+    "step": "System reduce: no answer fade, verdict focused",
+    "pass": true,
+    "detail": {
+     "h1": "High risk. This is very likely a scam.",
+     "active": "h1",
+     "activeId": "",
+     "anim": "none",
+     "dur": "0s",
+     "cls": "enter-answer",
+     "connected": true
+    }
+   },
+   {
+    "flow": "motion",
+    "step": "System reduce: instant theme change and no button transition",
+    "pass": true,
+    "detail": {
+     "dur": "0s",
+     "running": 0,
+     "btn": "0s"
+    }
+   },
+   {
+    "flow": "motion",
+    "step": "Prototype Reduce override turns animations off",
+    "pass": true,
+    "detail": null
+   },
+   {
+    "flow": "motion",
+    "step": "No page errors",
+    "pass": true,
+    "detail": []
+   },
+   {
+    "flow": "layout",
+    "step": "Wrapper changes nothing: 60 measures match the earlier run (action position, page height, smallest text, lowest contrast)",
+    "pass": true,
+    "detail": []
+   }
+  ],
+  "motion": [
+   {
+    "mode": "no-preference",
+    "step": "Next (step 1 to step 2)",
+    "animations": [
+     {
+      "name": "enter-fwd",
+      "target": "stage",
+      "duration": 280,
+      "keyframes": [
+       {
+        "offset": 0,
+        "opacity": "0",
+        "transform": "translateX(24px)"
+       },
+       {
+        "offset": 1,
+        "opacity": "1",
+        "transform": "none"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "mode": "no-preference",
+    "step": "Change (step 2 back to step 1)",
+    "animations": [
+     {
+      "name": "enter-back",
+      "target": "stage",
+      "duration": 280,
+      "keyframes": [
+       {
+        "offset": 0,
+        "opacity": "0",
+        "transform": "translateX(-24px)"
+       },
+       {
+        "offset": 1,
+        "opacity": "1",
+        "transform": "none"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "mode": "no-preference",
+    "step": "Get guidance (local saved answer)",
+    "animations": [
+     {
+      "name": "enter-answer",
+      "target": "stage",
+      "duration": 240,
+      "keyframes": [
+       {
+        "offset": 0,
+        "opacity": "0.2"
+       },
+       {
+        "offset": 1,
+        "opacity": "1"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "mode": "no-preference",
+    "step": "Screen colors: Dark",
+    "runningColorTransitions": 74,
+    "bodyTransition": "0.3s, 0.3s, 0.3s, 0.3s, 0.3s"
+   },
+   {
+    "mode": "reduce",
+    "step": "Skip this (step 1 to step 2)",
+    "animations": []
+   },
+   {
+    "mode": "reduce",
+    "step": "Get guidance (local saved answer)",
+    "animations": []
+   },
+   {
+    "mode": "reduce",
+    "step": "Screen colors: Dark",
+    "runningColorTransitions": 0,
+    "bodyTransition": "0s"
+   }
+  ]
+ }
 }

@@ -178,21 +178,23 @@ textarea:focus-visible, input[type="text"]:focus-visible { outline: 3px solid va
 
 /* ---------- motion: only in answer to a person's action ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion="reduce"]) .enter-fwd { animation: enter-fwd 200ms cubic-bezier(0.2, 0.7, 0.3, 1) both; }
-  html:not([data-motion="reduce"]) .enter-back { animation: enter-back 200ms cubic-bezier(0.2, 0.7, 0.3, 1) both; }
-  html:not([data-motion="reduce"]) .enter-answer { animation: enter-answer 160ms ease-out both; }
-  html:not([data-motion="reduce"]) .btn, html:not([data-motion="reduce"]) .seg span { transition: background-color 120ms ease-out, border-color 120ms ease-out, transform 120ms ease-out; }
-  html:not([data-motion="reduce"]) .btn:active { transform: scale(0.98); }
+  html:not([data-motion="reduce"]) .enter-fwd > .stage { animation: enter-fwd 280ms cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+  html:not([data-motion="reduce"]) .enter-back > .stage { animation: enter-back 280ms cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+  html:not([data-motion="reduce"]) .enter-answer > .stage { animation: enter-answer 240ms ease-out both; }
+  html:not([data-motion="reduce"]) .btn, html:not([data-motion="reduce"]) .seg span { transition: background-color 140ms ease-out, border-color 140ms ease-out, transform 140ms ease-out; }
+  html:not([data-motion="reduce"]) .btn:active { transform: scale(0.96); }
+  /* A step sliding in must not add a sideways scrollbar on narrow phones; the clip lasts only as long as the slide. */
+  html:not([data-motion="reduce"]) #app.enter-fwd, html:not([data-motion="reduce"]) #app.enter-back { overflow-x: clip; }
   html.theme-easing:not([data-motion="reduce"]), html.theme-easing:not([data-motion="reduce"]) * {
-    transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease, fill 220ms ease, stroke 220ms ease !important;
+    transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease, fill 300ms ease, stroke 300ms ease !important;
   }
 }
-@keyframes enter-fwd { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
-@keyframes enter-back { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
-/* The answer never moves and never starts invisible. */
-@keyframes enter-answer { from { opacity: 0.35; } to { opacity: 1; } }
+@keyframes enter-fwd { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes enter-back { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+/* The answer never moves and never starts fully invisible. */
+@keyframes enter-answer { from { opacity: 0.2; } to { opacity: 1; } }
 /* Pressed feedback that doesn't move anything, for everyone. */
-.btn:active { filter: brightness(0.92); }
+.btn:active { filter: brightness(0.88); }
 </style>
 </head>
 <body>
@@ -356,7 +358,7 @@ function applyTheme(animate) {
   if (animate) {
     root.classList.add("theme-easing");
     clearTimeout(applyTheme.t);
-    applyTheme.t = setTimeout(() => root.classList.remove("theme-easing"), 260);
+    applyTheme.t = setTimeout(() => root.classList.remove("theme-easing"), 340);
   }
   root.dataset.theme = next;
 }
@@ -530,9 +532,13 @@ function render() {
   renderChrome();
   renderDemoNote();
   const app = document.getElementById("app");
-  app.innerHTML = { "1": screen1, "2": screen2, g: guidance, logos: logoSheet }[S.screen]();
+  app.innerHTML = `<div class="stage">${{ "1": screen1, "2": screen2, g: guidance, logos: logoSheet }[S.screen]()}</div>`;
   app.classList.remove("enter-fwd", "enter-back", "enter-answer");
-  if (S.enter) { void app.offsetWidth; app.classList.add("enter-" + S.enter); }
+  if (S.enter) {
+    void app.offsetWidth;
+    app.classList.add("enter-" + S.enter);
+    app.addEventListener("animationend", () => app.classList.remove("enter-fwd", "enter-back", "enter-answer"), { once: true });
+  }
   if (S.focus === "h1") app.querySelector("h1")?.focus();
   else if (S.focus) app.querySelector(S.focus)?.focus();
   S.enter = null;
