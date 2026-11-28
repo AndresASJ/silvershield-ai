@@ -1,4 +1,6 @@
-# Vision
+# Vision: Second Look
+
+The app is called **Second Look**.
 
 Written 2026-11-27 from Andres's answers and the KB. Every design decision has to fit this page. A decision that conflicts with it stops and gets logged in `docs/journal/decisions.tsv`.
 
@@ -28,7 +30,7 @@ Match SilverShield's voice (KB-F2–F6):
 
 ## Never
 
-Drafted from the KB and the checks; Andres to confirm.
+Drafted from the KB and the checks; confirmed by Andres 2026-11-27.
 
 - Never call a likely scam safe (P3).
 - Never show a phone number, link or contact that isn't in the vetted playbook or the user's own message (P4).
@@ -44,7 +46,9 @@ Drafted from the KB and the checks; Andres to confirm.
 - Their Scam Protection Index score or community warnings, unless the arena ranks a version of them as an extra that adds something (KB-F7).
 - Accounts, logins or a helper dashboard.
 
-## Open
+## Name
 
-- Product name. Working title: "the app". The name can't use SilverShield's brand.
+**Second Look.** It names what the app asks people to do before they act. Chosen by Andres 2026-11-27 from four options (Second Look, Pause, Check First, Steady). It doesn't use SilverShield's brand.
+
+## Open
 - Exactly how the helper is brought in (onboarding field, share button, or both): settled in U5 prototypes and U6 arena.
