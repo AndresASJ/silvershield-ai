@@ -54,3 +54,9 @@ Rules:
 | `wcag22-contrast-minimum.md` | https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html | WCAG 2.2 SC 1.4.3 contrast |
 
 Tried and not saved: `consumer.ftc.gov/articles/family-emergency-scams` and `consumer.ftc.gov/features/imposters` (no usable content), `reportfraud.ftc.gov` (JavaScript app; cite the URL only).
+
+## Sources: vendors (`vendors/sources/`, accessed 2026-11-27)
+
+| File | URL | Covers |
+|---|---|---|
+| `mistral-usage-limits.md` | https://docs.mistral.ai/admin/billing-usage/usage-limits | Mistral's free mode has no API access; the API needs billing (pay-as-you-go) |

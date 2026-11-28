@@ -74,6 +74,12 @@ Claim blocks drawn from the saved sources in `INDEX.md`. IDs are stable; a corre
 **KB-F19: IdentityTheft.gov gives step-by-step recovery when a scammer has someone's Social Security, card or bank account number.**
 - Evidence: [SRC] https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams "What To Do if You Responded to a Phishing Email"; also listed on https://www.ic3.gov/crimeinfo/elderfraud. (`ftc-phishing.md`, `ic3-elder-fraud-page.md`)
 
+## AI providers
+
+**KB-F20: Mistral's free mode doesn't include API access; creating API keys and calling the API require billing activation and pay-as-you-go.**
+- Reasoning: rules Mistral out for the app's runtime under the brief's free-tiers-only rule. Third-party pages still quote an older free "Experiment" API tier (1 request per second, 1 billion tokens a month); Mistral's own docs supersede them.
+- Evidence: [SRC] https://docs.mistral.ai/admin/billing-usage/usage-limits "Plan, usage, and limits", accessed 2026-11-27. (`vendors/sources/mistral-usage-limits.md`)
+
 ## Accessibility
 
 **KB-F16: WCAG 2.2 AA requires a contrast ratio of at least 4.5:1 for normal text and 3:1 for large text.**
