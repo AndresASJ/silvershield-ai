@@ -52,7 +52,7 @@ Then the build: one unit at a time (Feature playbook), each ending with `scripts
 | D4 AI safety | Output schema, prompt injection, personal data in pastes, Gemini free-tier data use, behavior when Gemini fails | U1 fixtures, U2, U4 |
 | D5 Go-beyond features | What we build past the baseline, ranked, with a cut line | U6 |
 | D6 Abuse and cost with no auth | Rate limits, free-tier quotas, Supabase pausing, reviewer access to Vercel | U4, U7 |
-| D7 Grounding (settled 2026-11-27) | Lookup RAG: Gemini classifies the scam type, the server fetches that type's vetted, sourced advice from a curated file, Gemini words the answer; unknown type gets generic safe advice. No RAG in the build process; vector RAG is a README next step | Andres; verified by U3 |
+| D7 Grounding (settled 2026-11-27) | Lookup RAG: Gemini classifies the scam type, the server fetches that type's vetted, sourced advice from a curated file, Gemini words the answer; unknown type gets generic safe advice. No RAG in the build process; vector RAG is a README next step | Andres; verified by U3 (2026-11-27): one-call form kept. The prompt carries every type's vetted advice, Gemini picks the type and words its steps, the server writes the contacts for that type. Scam answers naming a vetted contact went from 0/21 to 24/24 with no P3–P5 failures; the two-call form worked too (19/19) but doubled requests against the 500-a-day free quota and lost 8 of 30 answers to rate limits. `node scripts/compare-runs.ts u3-A u3-B u3-C` |
 
 ## Phase C: The loop
 
