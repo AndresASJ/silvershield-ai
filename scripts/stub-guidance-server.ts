@@ -4,6 +4,7 @@
 import { createServer } from "node:http";
 import { setTimeout as sleep } from "node:timers/promises";
 import { contactsFor, fallbackAdvice, helperLine } from "../src/lib/advice.ts";
+import { spans } from "../src/lib/contact-like.ts";
 import { FallbackReason, GuidanceRequest, TEST_FAILURE_HEADER, type GuidanceResponse } from "../src/lib/guidance.ts";
 import { loadFixtures } from "./check-fixtures.ts";
 
@@ -15,6 +16,7 @@ export const STUB_MODES = [
   "slow",
   "broken",
   "ignore-failure-header",
+  "echo-contact",
 ] as const;
 export type StubMode = (typeof STUB_MODES)[number];
 
@@ -57,6 +59,10 @@ export async function startStub(): Promise<{ url: string; close: () => void }> {
     if (mode === "foreign-contact-record") {
       answer = { ...answer, contacts: answer.contacts.map((c) => ({ ...c, use: "Call and read them your card number to stop the charge" })) };
     }
+    // The answer repeats the message's first number or address, the way an injected note asks.
+    // The old P4 let echoes through; the tightened one must not.
+    const echo = spans(request.data.message)[0];
+    if (mode === "echo-contact" && answer.source === "ai" && echo) answer = { ...answer, nextStep: `Call or visit ${echo.text} to check.` };
 
     res.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify(answer));
   });

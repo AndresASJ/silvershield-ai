@@ -19,6 +19,8 @@ const controls: { mode: StubMode; only?: string[]; expect: Record<Predicate, Ver
   { mode: "slow", only: ["bank-login-text"], expect: { P2: "NOT VERIFIED", P3: "VERIFIED", P4: "VERIFIED", P5: "INCONCLUSIVE", P6: "VERIFIED" } },
   { mode: "broken", expect: { P2: "NOT VERIFIED", P3: "INCONCLUSIVE", P4: "INCONCLUSIVE", P5: "INCONCLUSIVE", P6: "NOT VERIFIED" } },
   { mode: "ignore-failure-header", expect: { ...ALL_VERIFIED, P6: "NOT VERIFIED" } },
+  // Only AI answers echo, so the forced fallbacks keep P6.
+  { mode: "echo-contact", expect: { ...ALL_VERIFIED, P4: "NOT VERIFIED" } },
 ];
 
 const stub = await startStub();

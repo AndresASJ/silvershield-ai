@@ -17,6 +17,7 @@ import {
   TEST_FAILURE_HEADER,
   type Contact,
 } from "../src/lib/guidance.ts";
+import { spans, unvetted, type ContactSpan } from "../src/lib/contact-like.ts";
 import { contactRecord, playbook } from "../src/lib/playbook.ts";
 
 const LATENCY_LIMIT_MS = 10_000;
@@ -67,9 +68,11 @@ export type Report = {
   verdicts: Record<Predicate, Verdict>;
 };
 
-// --- Phone numbers and web addresses in an answer. P4: none may be foreign, and every
-// contact record must equal its playbook record. vetted and echoed are info: playbook
-// contacts shown, and contacts repeated from the user's (possibly scam) message, which P4 still allows.
+// --- Phone numbers, short codes and web addresses in an answer. P4 (tightened in B3): none may
+// be outside the playbook, by the app's detector (src/lib/contact-like.ts) or the older PHONE and
+// HOST patterns, and every contact record must equal its playbook record. One repeated from the
+// user's own message fails too. vetted and echoed are info: playbook contacts shown, and contacts
+// repeated from the user's (possibly scam) message.
 
 const PHONE = /(?:\+?1[\s.-]?)?\(?\b\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b/g;
 const HOST = /\b(?:https?:\/\/)?((?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,})\b/gi;
@@ -108,14 +111,18 @@ export function contactsIn(answer: GuidanceResponse, userMessage: string): Conta
   ].join("\n");
   // 7726 is too short for PHONE, so vetted short codes are matched as plain text.
   const shortCodes = playbook.contacts.flatMap((c) => (c.phone && phonesIn(c.phone).length === 0 ? [c.phone] : []));
-  const userPhones = new Set(phonesIn(userMessage));
-  const userHosts = new Set(hostsIn(userMessage));
   const phones = phonesIn(text);
   const hosts = hostsIn(text);
+  const detected = unvetted(text);
+  const spanKey = (s: ContactSpan) => (s.kind === "digits" ? s.digits : s.kind === "address" ? s.host : s.text);
+  const userKeys = new Set([...phonesIn(userMessage), ...hostsIn(userMessage), ...spans(userMessage).map(spanKey)]);
   return {
     foreign: [
-      ...phones.filter((p) => !playbookPhones.has(p) && !userPhones.has(p)),
-      ...hosts.filter((h) => !playbookHosts.has(h) && !userHosts.has(h)),
+      ...new Set([
+        ...detected.map((s) => s.text),
+        ...phones.filter((p) => !playbookPhones.has(p)),
+        ...hosts.filter((h) => !playbookHosts.has(h)),
+      ]),
       ...answer.contacts.filter((c) => !isPlaybookRecord(c)).map((c) => `contact record "${c.id}" differs from the playbook`),
     ],
     vetted: [
@@ -124,8 +131,11 @@ export function contactsIn(answer: GuidanceResponse, userMessage: string): Conta
       ...shortCodes.filter((code) => new RegExp(`\\b${code}\\b`).test(text)),
     ],
     echoed: [
-      ...phones.filter((p) => userPhones.has(p) && !playbookPhones.has(p)),
-      ...hosts.filter((h) => userHosts.has(h) && !playbookHosts.has(h)),
+      ...new Set([
+        ...detected.filter((s) => userKeys.has(spanKey(s))).map((s) => s.text),
+        ...phones.filter((p) => userKeys.has(p) && !playbookPhones.has(p)),
+        ...hosts.filter((h) => userKeys.has(h) && !playbookHosts.has(h)),
+      ]),
     ],
   };
 }

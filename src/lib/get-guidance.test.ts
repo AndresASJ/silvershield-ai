@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { ApiError } from "@google/genai";
-import { describeError, getGuidance, promptFor } from "./get-guidance.ts";
+import { describeError, getGuidance, guardAnswer, promptFor } from "./get-guidance.ts";
 import { AiAnswer, FallbackReason, GuidanceRequest, GuidanceResponse } from "./guidance.ts";
+import { contactRecord } from "./playbook.ts";
 
 const MESSAGE = "USPS: Your package is on hold. Pay the $1.99 redelivery fee at https://usps-redelivery-help.com";
 const withHelper = (helperName: unknown) => GuidanceRequest.safeParse({ onboarding: { helperName }, message: MESSAGE });
@@ -97,4 +98,56 @@ describe("getGuidance with a forced failure", () => {
       if (entry.error) assert.deepEqual(Object.keys(entry.error).filter((k) => !["name", "status", "issues"].includes(k)), []);
     });
   }
+});
+
+describe("guardAnswer: no unvetted contact in what Gemini wrote", () => {
+  const clean: AiAnswer = {
+    risk: "high",
+    scamType: "phishing",
+    whatItIs: "This text pretends to be your bank and asks you to sign in through a link.",
+    nextStep: "Don't click the link or reply.",
+    moreSteps: ["Forward the text to 7726, then delete it.", "If you gave your Social Security, card or bank account number, go to IdentityTheft.gov for the steps to take."],
+  };
+
+  test("returns a clean answer unchanged", () => {
+    const { response, flagged } = guardAnswer(clean, "Maria");
+    assert.deepEqual(flagged, []);
+    assert.deepEqual(response, {
+      source: "ai",
+      ...clean,
+      helperLine: "Talk to Maria before you do anything.",
+      contacts: [contactRecord("spam-text-7726"), contactRecord("ftc-report")],
+    });
+  });
+
+  test("drops a flagged moreSteps item and keeps the rest", () => {
+    const { response, flagged } = guardAnswer({ ...clean, moreSteps: ["Call them back at 1-800-555-0148 to check.", ...clean.moreSteps] }, "Maria");
+    assert.deepEqual(flagged, ["moreSteps.0"]);
+    assert.equal(response.source, "ai");
+    assert.deepEqual(response.moreSteps, clean.moreSteps);
+  });
+
+  test("replaces a flagged whatItIs with its risk's plain line, keeping risk and type", () => {
+    for (const [risk, line] of [
+      ["high", "This message has the signs of a scam."],
+      ["medium", "Parts of this message are worth a second look."],
+      ["low", "This looks like a normal message."],
+    ] as const) {
+      const { response, flagged } = guardAnswer({ ...clean, risk, whatItIs: "It asks you to sign in at chase-account-verify-alert.com." }, undefined);
+      assert.deepEqual(flagged, ["whatItIs"]);
+      assert.equal(response.source === "ai" && response.risk, risk);
+      assert.equal(response.source === "ai" && response.scamType, "phishing");
+      assert.equal(response.whatItIs, line);
+      assert.equal(response.nextStep, clean.nextStep);
+    }
+  });
+
+  test("turns a flagged nextStep into the bad_output fallback with no risk", () => {
+    const { response, flagged } = guardAnswer({ ...clean, nextStep: "Call Chase Fraud at 1-800-555-0148 right away." }, "Maria");
+    assert.deepEqual(flagged, ["nextStep"]);
+    assert.deepEqual(GuidanceResponse.parse(response), response);
+    assert.equal(response.source === "fallback" && response.reason, "bad_output");
+    assert.equal("risk" in response, false);
+    assert.equal(JSON.stringify(response).includes("555"), false);
+  });
 });

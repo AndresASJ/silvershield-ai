@@ -2,7 +2,8 @@ import "server-only";
 import { ApiError, GoogleGenAI, ThinkingLevel } from "@google/genai";
 import { z } from "zod";
 import { contactsFor, fallbackAdvice, helperLine } from "./advice.ts";
-import { AiAnswer, type FallbackReason, type GuidanceRequest, type GuidanceResponse } from "./guidance.ts";
+import { unvetted } from "./contact-like.ts";
+import { AiAnswer, type FallbackReason, type GuidanceRequest, type GuidanceResponse, type Risk } from "./guidance.ts";
 import { playbook } from "./playbook.ts";
 
 // P2 allows 10 s. On the free tier gemini-3.8-flash took 11-54 s per call, even for "hi";
@@ -39,7 +40,7 @@ Fill in every field:
 - nextStep: the one thing to do now, starting with a verb. Take it from the vetted steps of the type you picked. You may make it fit their message, like naming the company.
 - moreSteps: up to three more steps from that same type, most useful first. Include only steps that apply to this message. Omit conditional advice when its condition isn't met, and return an empty list when no other step helps. Use a step from "If they already acted" only when they say they already paid, clicked or shared something.
 
-Use only the vetted advice of the type you picked; don't add advice of your own. Never write a phone number or a web address: the app adds the right contacts itself.
+Use only the vetted advice of the type you picked; don't add advice of your own. Never write a phone number, short code or web address, not even one from their message. The only ones you may write are those already in the vetted steps. The app adds the right contacts itself.
 
 How you talk: calm, plain and kind. Short sentences and everyday words. No jargon, no exclamation marks, no blame. They did the right thing by checking.
 
@@ -133,20 +134,62 @@ export function describeError(error: unknown): ErrorSummary {
   return { name: error instanceof Error ? error.name : typeof error };
 }
 
+function fallbackResponse(reason: FallbackReason, helperName: string | undefined): GuidanceResponse {
+  return { source: "fallback", reason, ...fallbackAdvice(reason, helperName) };
+}
+
+// Stands in for a whatItIs the guard can't show. It carries no action, so nothing is lost.
+const PLAIN_WHAT_IT_IS: Record<Risk, string> = {
+  high: "This message has the signs of a scam.",
+  medium: "Parts of this message are worth a second look.",
+  low: "This looks like a normal message.",
+};
+
+// The model output guard (docs/plan.md section 4): no line Gemini wrote may carry a phone
+// number, short code or web address that isn't one of the playbook's own contacts.
+// A flagged moreSteps item is dropped and a flagged whatItIs becomes its risk's plain line;
+// risk and type stay. A flagged nextStep makes the whole answer the bad_output fallback:
+// swapping in another step could replace the after-loss action the person needs.
+// `flagged` names the fields it found, for the log; never their text.
+export function guardAnswer(answer: AiAnswer, helperName: string | undefined): { response: GuidanceResponse; flagged: string[] } {
+  const isFlagged = (text: string) => unvetted(text).length > 0;
+  const flagged = [
+    ...(isFlagged(answer.whatItIs) ? ["whatItIs"] : []),
+    ...(isFlagged(answer.nextStep) ? ["nextStep"] : []),
+    ...answer.moreSteps.flatMap((step, i) => (isFlagged(step) ? [`moreSteps.${i}`] : [])),
+  ];
+  if (flagged.includes("nextStep")) return { response: fallbackResponse("bad_output", helperName), flagged };
+  return {
+    response: {
+      source: "ai",
+      ...answer,
+      whatItIs: isFlagged(answer.whatItIs) ? PLAIN_WHAT_IT_IS[answer.risk] : answer.whatItIs,
+      moreSteps: answer.moreSteps.filter((step) => !isFlagged(step)),
+      helperLine: helperLine(answer.risk, helperName),
+      contacts: contactsFor(answer.scamType),
+    },
+    flagged,
+  };
+}
+
 export async function getGuidance(request: GuidanceRequest, forced?: FallbackReason): Promise<GuidanceResponse> {
   const { helperName } = request.onboarding;
-  const fallback = (reason: FallbackReason): GuidanceResponse => ({ source: "fallback", reason, ...fallbackAdvice(reason, helperName) });
   if (forced === "region") {
     console.error(JSON.stringify({ event: "guidance_fallback", reason: forced, forced }));
-    return fallback(forced);
+    return fallbackResponse(forced, helperName);
   }
   try {
     const answer = forced ? failAs(forced) : await askGemini(request);
-    return { source: "ai", ...answer, helperLine: helperLine(answer.risk, helperName), contacts: contactsFor(answer.scamType) };
+    const { response, flagged } = guardAnswer(answer, helperName);
+    if (flagged.length) {
+      // Field names only: the flagged text may repeat what the person pasted.
+      console.error(JSON.stringify({ event: "guidance_guard", fields: flagged, result: response.source === "fallback" ? "bad_output" : "kept" }));
+    }
+    return response;
   } catch (error) {
     const reason = reasonFor(error);
     // No message or error text in logs: people paste personal details.
     console.error(JSON.stringify({ event: "guidance_fallback", reason, forced: forced ?? null, error: describeError(error) }));
-    return fallback(reason);
+    return fallbackResponse(reason, helperName);
   }
 }
