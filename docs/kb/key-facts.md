@@ -1,0 +1,72 @@
+# Key facts
+
+Claim blocks drawn from the saved sources in `INDEX.md`. IDs are stable; a corrected fact keeps its ID and gets a `Revised:` line.
+
+## SilverShield: the product and how it talks
+
+**KB-F1: SilverShield works over text, email and phone, with nothing to install.**
+- Reasoning: their users forward a suspicious message or call; our web app is a different channel, so its onboarding and paste flow must feel as light as forwarding a text.
+- Evidence: [SRC] https://www.silvershield.ai/ FAQ "Do I need to install an app?": "No. SilverShield works right over text, email, and phone calls… There's nothing to download, set up, or log into." (`silvershield/sources/home.md`)
+
+**KB-F2: Every SilverShield answer states what it is, what to do, and what they did, with no jargon, fear or upsell.**
+- Reasoning: this is the closest thing to a spec for our guidance format (D2) and voice.
+- Evidence: [SRC] https://www.silvershield.ai/ "Step 2 — Reach out": "Every answer states what it is, what to do, and what we did. No jargon. No fear. No upsell. We are the calm voice on the other end when something feels off." (`home.md`)
+
+**KB-F3: Their sample answer is short, direct and closes the loop.**
+- Reasoning: a concrete model for our verdict copy.
+- Evidence: [SRC] https://www.silvershield.ai/ "Instant feedback" example: "That's a scam. Don't reply, don't click the link. We've warned 31 SilverShield users in your area about the same text. We filed a report with the FTC. You're all set now — thanks for forwarding it!" (`home.md`)
+
+**KB-F4: Their risk answer is high, medium or low.**
+- Reasoning: candidate verdict scale for D2; matching it shows we studied their product.
+- Evidence: [SRC] Dutchess County article, Todd Tancredi: "They can receive from SilverShield the likelihood of it being a scam: high, medium, or low." (`article-scammers-want-you-to-panic.md`)
+
+**KB-F5: Users can describe a message instead of pasting it, and SilverShield asks follow-up questions.**
+- Reasoning: suggests our input should accept a description, and that clarifying questions are on-brand.
+- Evidence: [SRC] same article, Alyssa Sell: "Even if you don't know how to screenshot, you can just describe the suspicious message you received, and SilverShield will ask you the questions." (`article-scammers-want-you-to-panic.md`)
+
+**KB-F6: The core job is helping people pause instead of panic.**
+- Reasoning: the app's tone and pacing should slow people down, not alarm them.
+- Evidence: [SRC] same article: "Scammers count on urgency… The best defense is to pause and check before you act." and "It reminds them to do what a not-anxious version of them would do." (`article-scammers-want-you-to-panic.md`)
+
+**KB-F7: SilverShield already has a vulnerability score (SPI), community warnings, and one-click FTC and CFPB reports.**
+- Reasoning: our go-beyond features (D5) should complement these, not copy them blindly.
+- Evidence: [SRC] https://www.silvershield.ai/ steps 1 and 3; https://www.silvershield.ai/pricing Standard plan list. (`home.md`, `pricing.md`)
+
+**KB-F8: They sell to individuals ($5/month or $50/year) and license to credit unions, banks, aging offices and community groups.**
+- Reasoning: users may arrive through an organization; onboarding could ask how they heard of us or who helps them.
+- Evidence: [SRC] https://www.silvershield.ai/pricing; partner list at https://www.silvershield.ai/partners. (`pricing.md`, `partners.md`)
+
+## Who loses, and how much
+
+**KB-F9: In 2025, people 60+ filed 201,266 IC3 complaints with $7.748 billion in losses, an average loss of $38,500; 12,444 lost more than $100,000.**
+- Reasoning: frames the stakes in the README and onboarding copy.
+- Evidence: [SRC] FBI IC3 2025 Annual Report, "IC3 Elder Fraud – Complaints filed by Individuals 60+", PDF p. 44: complaints up 37% and losses up 59% from 2024. (`ic3-2025-annual-report-elder-section.md`)
+
+**KB-F10: For people 60+, the largest losses in 2025 came from investment ($3.52B), tech/customer support ($1.04B), confidence/romance ($584M), business email compromise ($568M) and government impersonation ($413M); the most complaints were phishing/spoofing (48,064) and tech/customer support (21,333).**
+- Reasoning: decides which scam types the playbook covers first and which fixtures matter most.
+- Evidence: [SRC] same report, PDF pp. 45–46. (`ic3-2025-annual-report-elder-section.md`)
+
+**KB-F11: Cryptocurrency was involved in 42,271 complaints from people 60+, with $4.35 billion in losses.**
+- Reasoning: "pay in crypto" is a strong warning sign for the playbook.
+- Evidence: [SRC] same report, PDF pp. 45–46, Descriptors: Cryptocurrency 42,271 complaints, $4,347,081,557. (`ic3-2025-annual-report-elder-section.md`)
+
+**KB-F12: Lifespan of Greater Rochester's average scam victim lost $102,000 this year, and most of their cases are tech support or impostor scams.**
+- Reasoning: SilverShield's partner sees losses far above the IC3 average; useful for tone (this is serious) and scope.
+- Evidence: [SRC] SilverShield article, Dan Lyon: "Our average victim loss this year is $102,000." (`article-what-a-scam-really-costs.md`). Partner-reported, not an audited figure.
+
+## Reporting contacts (verified, for the playbook allowlist)
+
+**KB-F13: The FTC takes fraud reports at ReportFraud.ftc.gov.**
+- Evidence: [SRC] cited on seven saved FTC pages, e.g. https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams (`ftc-*.md`)
+
+**KB-F14: The AARP Fraud Watch Network Helpline is 877-908-3360.**
+- Evidence: [SRC] https://www.aarp.org/money/scams-fraud/helpline/ (`aarp-fraud-watch-helpline.md`)
+
+**KB-F15: The DOJ National Elder Fraud Hotline is 833-372-8311, Monday–Friday 10:00 a.m.–6:00 p.m. Eastern, in English, Spanish and other languages.**
+- Evidence: [SRC] https://ovc.ojp.gov/program/stop-elder-fraud/providing-help-restoring-hope (`doj-elder-fraud-hotline.md`)
+
+## Accessibility
+
+**KB-F16: WCAG 2.2 AA requires a contrast ratio of at least 4.5:1 for normal text and 3:1 for large text.**
+- Reasoning: the floor for P7; older eyes may need more.
+- Evidence: [SRC] https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html, SC 1.4.3. (`wcag22-contrast-minimum.md`)

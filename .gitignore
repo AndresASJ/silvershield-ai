@@ -5,6 +5,9 @@
 # private interview notebook
 docs/journal/
 
+# third-party source copies (KB reference cache; URLs live in docs/kb/INDEX.md)
+docs/kb/**/sources/
+
 # build output and tooling
 node_modules/
 .next/
