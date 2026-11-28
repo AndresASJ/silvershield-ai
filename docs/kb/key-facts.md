@@ -65,6 +65,9 @@ Claim blocks drawn from the saved sources in `INDEX.md`. IDs are stable; a corre
 **KB-F15: The DOJ National Elder Fraud Hotline is 833-372-8311, Monday–Friday 10:00 a.m.–6:00 p.m. Eastern, in English, Spanish and other languages.**
 - Evidence: [SRC] https://ovc.ojp.gov/program/stop-elder-fraud/providing-help-restoring-hope (`doj-elder-fraud-hotline.md`)
 
+**KB-F17: Scam texts can be forwarded to 7726 (SPAM) so the wireless provider can spot and block similar messages.**
+- Evidence: [SRC] https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages, "How To Report Spam Text Messages". (`ftc-spam-text-messages.md`)
+
 ## Accessibility
 
 **KB-F16: WCAG 2.2 AA requires a contrast ratio of at least 4.5:1 for normal text and 3:1 for large text.**

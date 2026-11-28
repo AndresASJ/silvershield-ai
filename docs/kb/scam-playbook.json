@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "status": "Seed from U1: contacts only. Scam types with vetted advice arrive in U4 and are tested in U3 (decision D7).",
+  "contacts": [
+    {
+      "id": "ftc-report",
+      "name": "Federal Trade Commission",
+      "url": "https://reportfraud.ftc.gov",
+      "use": "Report a scam online",
+      "kb": "KB-F13",
+      "source": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"
+    },
+    {
+      "id": "aarp-helpline",
+      "name": "AARP Fraud Watch Network Helpline",
+      "phone": "877-908-3360",
+      "use": "Call if you think you, a relative or a friend is being targeted by a scam",
+      "kb": "KB-F14",
+      "source": "https://www.aarp.org/money/scams-fraud/helpline/"
+    },
+    {
+      "id": "doj-elder-fraud-hotline",
+      "name": "National Elder Fraud Hotline (U.S. Department of Justice)",
+      "phone": "833-372-8311",
+      "hours": "Monday to Friday, 10 a.m. to 6 p.m. Eastern",
+      "use": "Call if you are 60 or older and may have lost money to a scam",
+      "kb": "KB-F15",
+      "source": "https://ovc.ojp.gov/program/stop-elder-fraud/providing-help-restoring-hope"
+    },
+    {
+      "id": "spam-text-7726",
+      "name": "Your phone company's spam line",
+      "phone": "7726",
+      "use": "Forward a scam text to 7726 (SPAM)",
+      "kb": "KB-F17",
+      "source": "https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages"
+    }
+  ]
+}
