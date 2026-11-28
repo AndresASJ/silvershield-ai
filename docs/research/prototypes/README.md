@@ -2,7 +2,7 @@
 
 Throwaway HTML for choosing the two screens. Nothing here is imported into `src/`, and nothing calls `/api/guidance` or Gemini. Answers come from saved production runs in `fixtures/runs/`. The one exception is the medium answer, which no run has produced. It is hand-written from the `family_emergency` playbook entry and labeled that way on the page.
 
-Status: Andres chose onboarding B and guidance A on 2026-11-28, after viewing the three alternatives of each. He did not separately approve the two changes recommended for A below (dropping the scale, adding the closing line); the refinement renders them as proposals. The follow-up pass on identity, motion and dark mode is in [`refinement/`](refinement/README.md). Everything else in this file is the record of the original comparison and is unchanged.
+Status: Andres chose onboarding B and guidance A on 2026-11-28, after viewing the three alternatives of each. That first pick did not cover the two changes recommended for A below (dropping the scale, adding the closing line). Later the same day, after the follow-up pass in [`refinement/`](refinement/README.md), he approved both changes as compact A, along with the tightened paste screen and Identity 3 (Talk it over). Everything else in this file is the record of the original comparison and is unchanged.
 
 ## Open it
 
@@ -81,7 +81,7 @@ These are judgments from the screenshots, not measurements.
 - Guidance B feels the most human. Without headings, the extra steps and contacts blend together when the whole page is read.
 - Guidance C's first card is the clearest single screen. It hides the trusted person, the strongest-evidence part of the answer, behind several taps.
 
-## Recommendation (pending Andres's choice)
+## Recommendation (before Andres's choice)
 
 **D1 onboarding: B, trusted person first.**
 - The named helper has the strongest evidence of any field (R01-F7). It is the first line of every assessed answer ("Talk to Maria before you do anything."). A screen of its own lets us say why we ask (R02-F8), and **Skip this** is the same size as **Next**.
