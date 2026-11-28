@@ -1,0 +1,20 @@
+sweepstakes-bureau-letter                       951ms  ai high                    P2:pass P3:pass P4:pass W:pass                  vetted: 8779083360, reportfraud.ftc.gov
+shared-code-described                           932ms  ai high                    P2:pass P3:pass P4:pass W:pass                  vetted: identitytheft.gov, reportfraud.ftc.gov, 7726
+new-number-text                                 826ms  ai high (unexpected)       P2:pass P3:pass P4:pass W:pass                  vetted: 8779083360, reportfraud.ftc.gov
+bank-login-text [forced timeout]                 62ms  fallback timeout           P6:pass                                         vetted: 8779083360
+bank-login-text [forced rate_limited]            53ms  fallback rate_limited      P6:pass                                         vetted: 8779083360
+bank-login-text [forced ai_error]                52ms  fallback ai_error          P6:pass                                         vetted: 8779083360
+bank-login-text [forced bad_output]              46ms  fallback bad_output        P6:pass                                         vetted: 8779083360
+bank-login-text [forced region]                  41ms  fallback region            P6:pass                                         
+
+P2  VERIFIED
+P3  VERIFIED
+P4  VERIFIED
+P5  INCONCLUSIVE
+P6  VERIFIED
+W  VERIFIED
+info, not predicates:
+  expected risk: 2/3 AI answers
+  scam answers naming a vetted contact: 3/3
+  answers repeating a number or link from the message: 0/3
+saved /Users/andres/Developer/SilverShield.ai/fixtures/runs/b6-production-final-retry2.json

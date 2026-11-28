@@ -1,0 +1,4 @@
+2026-11-28T23:33:38.674Z {"event":"guidance_fallback","reason":"timeout","forced":null,"error":{"name":"AbortError"}}
+2026-11-28T23:33:25.565Z {"event":"guidance_fallback","reason":"ai_error","forced":null,"error":{"name":"ApiError","status":503}}
+2026-11-28T23:33:20.080Z {"event":"guidance_fallback","reason":"timeout","forced":null,"error":{"name":"AbortError"}}
+2026-11-28T23:33:06.963Z {"event":"guidance_fallback","reason":"ai_error","forced":null,"error":{"name":"ApiError","status":503}}
