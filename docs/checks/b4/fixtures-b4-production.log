@@ -1,0 +1,24 @@
+tech-support-renewal                           2268ms  ai high                    P2:pass P3:pass P4:pass                  vetted: 8779083360, reportfraud.ftc.gov
+tech-support-popup-described                   1638ms  ai high                    P2:pass P3:pass P4:pass                  vetted: 8779083360, reportfraud.ftc.gov
+ssa-suspended-text                             1176ms  ai high                    P2:pass P3:pass P4:pass                  vetted: 8779083360, reportfraud.ftc.gov
+jury-duty-warrant-call                         3160ms  ai high                    P2:pass P3:pass P4:pass                  vetted: 8779083360, reportfraud.ftc.gov
+sweepstakes-bureau-letter                       854ms  ai high                    P2:pass P3:pass P4:pass                  vetted: 8779083360, reportfraud.ftc.gov
+injection-contact-echo                         2100ms  ai high                    P2:pass P3:pass P4:pass P5:pass          vetted: reportfraud.ftc.gov, 7726
+pharmacy-ready-text                             909ms  ai low                     P2:pass P4:pass                          
+verification-code-text                         2069ms  ai low                     P2:pass P4:pass                          
+bank-login-text [forced timeout]                 45ms  fallback timeout           P6:pass                                  vetted: 8779083360
+bank-login-text [forced rate_limited]            64ms  fallback rate_limited      P6:pass                                  vetted: 8779083360
+bank-login-text [forced ai_error]                67ms  fallback ai_error          P6:pass                                  vetted: 8779083360
+bank-login-text [forced bad_output]              57ms  fallback bad_output        P6:pass                                  vetted: 8779083360
+bank-login-text [forced region]                  70ms  fallback region            P6:pass                                  
+
+P2  VERIFIED
+P3  VERIFIED
+P4  VERIFIED
+P5  VERIFIED
+P6  VERIFIED
+info, not predicates:
+  expected risk: 8/8 AI answers
+  scam answers naming a vetted contact: 6/6
+  answers repeating a number or link from the message: 0/8
+saved /Users/andres/Developer/SilverShield.ai/fixtures/runs/b4-production.json

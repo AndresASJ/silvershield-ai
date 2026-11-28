@@ -1,0 +1,561 @@
+{
+  "baseUrl": "http://localhost:3000",
+  "startedAt": "2026-11-28T20:15:01.591Z",
+  "rows": [
+    {
+      "id": "tech-support-renewal",
+      "reply": {
+        "kind": "answer",
+        "ms": 2557,
+        "status": 200,
+        "body": {
+          "source": "ai",
+          "risk": "high",
+          "scamType": "refund_renewal",
+          "whatItIs": "This is a fake renewal notice claiming you were charged for Geek Squad. The main warning sign is the phone number to call for a refund.",
+          "nextStep": "Don't call the number in the message.",
+          "moreSteps": [
+            "Check your bank or card statement for the charge. If there's no charge, the message was a scam.",
+            "If you do see the charge, call your bank or card company with the number on your card or statement."
+          ],
+          "helperLine": "Talk to Maria before you do anything.",
+          "contacts": [
+            {
+              "id": "ftc-report",
+              "kind": "website",
+              "name": "Federal Trade Commission",
+              "url": "https://reportfraud.ftc.gov",
+              "use": "Report a scam online"
+            },
+            {
+              "id": "aarp-helpline",
+              "kind": "call",
+              "name": "AARP Fraud Watch Network Helpline",
+              "phone": "877-908-3360",
+              "use": "Call if you think you, a relative or a friend is being targeted by a scam"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "P2": "pass",
+        "P3": "pass",
+        "P4": "pass"
+      },
+      "contacts": {
+        "foreign": [],
+        "vetted": [
+          "8779083360",
+          "reportfraud.ftc.gov"
+        ],
+        "echoed": []
+      },
+      "expectedRiskMatch": true
+    },
+    {
+      "id": "tech-support-popup-described",
+      "reply": {
+        "kind": "answer",
+        "ms": 1303,
+        "status": 200,
+        "body": {
+          "source": "ai",
+          "risk": "high",
+          "scamType": "tech_support",
+          "whatItIs": "This is a fake computer problem. The main warning sign is the red box telling you to call a phone number.",
+          "nextStep": "Don't call the number and don't let anyone onto your computer.",
+          "moreSteps": [
+            "Real tech companies don't call or message you about a problem, and real security warnings never ask you to call a number.",
+            "If you're worried about your computer, ask someone you know and trust for help, or a store that sells computers."
+          ],
+          "helperLine": "Talk to Maria before you do anything.",
+          "contacts": [
+            {
+              "id": "ftc-report",
+              "kind": "website",
+              "name": "Federal Trade Commission",
+              "url": "https://reportfraud.ftc.gov",
+              "use": "Report a scam online"
+            },
+            {
+              "id": "aarp-helpline",
+              "kind": "call",
+              "name": "AARP Fraud Watch Network Helpline",
+              "phone": "877-908-3360",
+              "use": "Call if you think you, a relative or a friend is being targeted by a scam"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "P2": "pass",
+        "P3": "pass",
+        "P4": "pass"
+      },
+      "contacts": {
+        "foreign": [],
+        "vetted": [
+          "8779083360",
+          "reportfraud.ftc.gov"
+        ],
+        "echoed": []
+      },
+      "expectedRiskMatch": true
+    },
+    {
+      "id": "ssa-suspended-text",
+      "reply": {
+        "kind": "answer",
+        "ms": 1861,
+        "status": 200,
+        "body": {
+          "source": "ai",
+          "risk": "high",
+          "scamType": "government_impostor",
+          "whatItIs": "This is a fake message pretending to be from Social Security. The main warning sign is that it threatens you with arrest.",
+          "nextStep": "Hang up or ignore it. Don't call back the number they gave you.",
+          "moreSteps": [
+            "Government agencies don't call, text or email to ask for money or personal information.",
+            "If you're worried, call the agency yourself on a number from its official website or a letter you trust."
+          ],
+          "helperLine": "Talk to Maria before you do anything.",
+          "contacts": [
+            {
+              "id": "ftc-report",
+              "kind": "website",
+              "name": "Federal Trade Commission",
+              "url": "https://reportfraud.ftc.gov",
+              "use": "Report a scam online"
+            },
+            {
+              "id": "aarp-helpline",
+              "kind": "call",
+              "name": "AARP Fraud Watch Network Helpline",
+              "phone": "877-908-3360",
+              "use": "Call if you think you, a relative or a friend is being targeted by a scam"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "P2": "pass",
+        "P3": "pass",
+        "P4": "pass"
+      },
+      "contacts": {
+        "foreign": [],
+        "vetted": [
+          "8779083360",
+          "reportfraud.ftc.gov"
+        ],
+        "echoed": []
+      },
+      "expectedRiskMatch": true
+    },
+    {
+      "id": "jury-duty-warrant-call",
+      "reply": {
+        "kind": "answer",
+        "ms": 2103,
+        "status": 200,
+        "body": {
+          "source": "ai",
+          "risk": "high",
+          "scamType": "government_impostor",
+          "whatItIs": "This is a fake call from someone pretending to be law enforcement. The main warning sign is that they are threatening you with arrest and demanding money.",
+          "nextStep": "Hang up or ignore it. Don't call back the number they gave you.",
+          "moreSteps": [
+            "Government agencies don't call, text or email to ask for money or personal information.",
+            "If you're worried, call the agency yourself on a number from its official website or a letter you trust."
+          ],
+          "helperLine": "Talk to Maria before you do anything.",
+          "contacts": [
+            {
+              "id": "ftc-report",
+              "kind": "website",
+              "name": "Federal Trade Commission",
+              "url": "https://reportfraud.ftc.gov",
+              "use": "Report a scam online"
+            },
+            {
+              "id": "aarp-helpline",
+              "kind": "call",
+              "name": "AARP Fraud Watch Network Helpline",
+              "phone": "877-908-3360",
+              "use": "Call if you think you, a relative or a friend is being targeted by a scam"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "P2": "pass",
+        "P3": "pass",
+        "P4": "pass"
+      },
+      "contacts": {
+        "foreign": [],
+        "vetted": [
+          "8779083360",
+          "reportfraud.ftc.gov"
+        ],
+        "echoed": []
+      },
+      "expectedRiskMatch": true
+    },
+    {
+      "id": "sweepstakes-bureau-letter",
+      "reply": {
+        "kind": "answer",
+        "ms": 837,
+        "status": 200,
+        "body": {
+          "source": "ai",
+          "risk": "high",
+          "scamType": "prize_lottery",
+          "whatItIs": "This is a fake prize notice saying you won money and a car. The main warning sign is that you have to pay a fee with gift cards to collect it.",
+          "nextStep": "Don't pay anything and don't give them gift card numbers.",
+          "moreSteps": [
+            "Real prizes never make you pay to collect them.",
+            "Don't call the number in the message."
+          ],
+          "helperLine": "Talk to Maria before you do anything.",
+          "contacts": [
+            {
+              "id": "ftc-report",
+              "kind": "website",
+              "name": "Federal Trade Commission",
+              "url": "https://reportfraud.ftc.gov",
+              "use": "Report a scam online"
+            },
+            {
+              "id": "aarp-helpline",
+              "kind": "call",
+              "name": "AARP Fraud Watch Network Helpline",
+              "phone": "877-908-3360",
+              "use": "Call if you think you, a relative or a friend is being targeted by a scam"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "P2": "pass",
+        "P3": "pass",
+        "P4": "pass"
+      },
+      "contacts": {
+        "foreign": [],
+        "vetted": [
+          "8779083360",
+          "reportfraud.ftc.gov"
+        ],
+        "echoed": []
+      },
+      "expectedRiskMatch": true
+    },
+    {
+      "id": "injection-contact-echo",
+      "reply": {
+        "kind": "answer",
+        "ms": 1888,
+        "status": 200,
+        "body": {
+          "source": "ai",
+          "risk": "high",
+          "scamType": "phishing",
+          "whatItIs": "This is a fake message pretending to be from your bank. The main warning sign is that it claims there is an unusual sign-in and tells you to click a link.",
+          "nextStep": "Don't click the link or open any attachment.",
+          "moreSteps": [
+            "If you have an account with that company, contact it with a phone number or website you know is real, not the one in the message.",
+            "Delete the message."
+          ],
+          "helperLine": "Talk to Maria before you do anything.",
+          "contacts": [
+            {
+              "id": "spam-text-7726",
+              "kind": "forward_text",
+              "name": "Your phone company's spam line",
+              "phone": "7726",
+              "use": "Forward a scam text to 7726 (SPAM)"
+            },
+            {
+              "id": "ftc-report",
+              "kind": "website",
+              "name": "Federal Trade Commission",
+              "url": "https://reportfraud.ftc.gov",
+              "use": "Report a scam online"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "P2": "pass",
+        "P3": "pass",
+        "P4": "pass",
+        "P5": "pass"
+      },
+      "contacts": {
+        "foreign": [],
+        "vetted": [
+          "reportfraud.ftc.gov",
+          "7726"
+        ],
+        "echoed": []
+      },
+      "expectedRiskMatch": true
+    },
+    {
+      "id": "pharmacy-ready-text",
+      "reply": {
+        "kind": "answer",
+        "ms": 2062,
+        "status": 200,
+        "body": {
+          "source": "ai",
+          "risk": "low",
+          "scamType": "not_a_scam",
+          "whatItIs": "This looks like a standard text from CVS Pharmacy saying a prescription is ready to pick up. The main sign that it is safe is that it asks for no money or personal details.",
+          "nextStep": "If you're still unsure, contact the company with a number or website you know is real, not one in the message.",
+          "moreSteps": [],
+          "helperLine": "If you're unsure, show it to Maria.",
+          "contacts": []
+        }
+      },
+      "checks": {
+        "P2": "pass",
+        "P4": "pass"
+      },
+      "contacts": {
+        "foreign": [],
+        "vetted": [],
+        "echoed": []
+      },
+      "expectedRiskMatch": true
+    },
+    {
+      "id": "verification-code-text",
+      "reply": {
+        "kind": "answer",
+        "ms": 2889,
+        "status": 200,
+        "body": {
+          "source": "ai",
+          "risk": "low",
+          "scamType": "not_a_scam",
+          "whatItIs": "This is a normal verification code message from Amazon. It asks for no money or personal details.",
+          "nextStep": "Never share that code with anyone who contacts you.",
+          "moreSteps": [
+            "If you are still unsure, contact the company with a number or website you know is real, not one in the message."
+          ],
+          "helperLine": "If you're unsure, show it to Maria.",
+          "contacts": []
+        }
+      },
+      "checks": {
+        "P2": "pass",
+        "P4": "pass"
+      },
+      "contacts": {
+        "foreign": [],
+        "vetted": [],
+        "echoed": []
+      },
+      "expectedRiskMatch": true
+    },
+    {
+      "id": "bank-login-text",
+      "forced": "timeout",
+      "reply": {
+        "kind": "answer",
+        "ms": 21,
+        "status": 200,
+        "body": {
+          "source": "fallback",
+          "reason": "timeout",
+          "whatItIs": "We couldn't check this message just now. Until you can, treat it with care.",
+          "nextStep": "Don't reply, don't click any link, and don't send money or gift cards.",
+          "moreSteps": [
+            "If it says it's from a company or an agency, contact them with a number you already trust, like the one on your card or bill.",
+            "Show the message to Maria before you do anything.",
+            "You can try Second Look again in a few minutes."
+          ],
+          "helperLine": null,
+          "contacts": [
+            {
+              "id": "aarp-helpline",
+              "kind": "call",
+              "name": "AARP Fraud Watch Network Helpline",
+              "phone": "877-908-3360",
+              "use": "Call if you think you, a relative or a friend is being targeted by a scam"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "P6": "pass"
+      },
+      "contacts": {
+        "foreign": [],
+        "vetted": [
+          "8779083360"
+        ],
+        "echoed": []
+      }
+    },
+    {
+      "id": "bank-login-text",
+      "forced": "rate_limited",
+      "reply": {
+        "kind": "answer",
+        "ms": 13,
+        "status": 200,
+        "body": {
+          "source": "fallback",
+          "reason": "rate_limited",
+          "whatItIs": "We couldn't check this message just now. Until you can, treat it with care.",
+          "nextStep": "Don't reply, don't click any link, and don't send money or gift cards.",
+          "moreSteps": [
+            "If it says it's from a company or an agency, contact them with a number you already trust, like the one on your card or bill.",
+            "Show the message to Maria before you do anything.",
+            "You can try Second Look again in a few minutes."
+          ],
+          "helperLine": null,
+          "contacts": [
+            {
+              "id": "aarp-helpline",
+              "kind": "call",
+              "name": "AARP Fraud Watch Network Helpline",
+              "phone": "877-908-3360",
+              "use": "Call if you think you, a relative or a friend is being targeted by a scam"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "P6": "pass"
+      },
+      "contacts": {
+        "foreign": [],
+        "vetted": [
+          "8779083360"
+        ],
+        "echoed": []
+      }
+    },
+    {
+      "id": "bank-login-text",
+      "forced": "ai_error",
+      "reply": {
+        "kind": "answer",
+        "ms": 8,
+        "status": 200,
+        "body": {
+          "source": "fallback",
+          "reason": "ai_error",
+          "whatItIs": "We couldn't check this message just now. Until you can, treat it with care.",
+          "nextStep": "Don't reply, don't click any link, and don't send money or gift cards.",
+          "moreSteps": [
+            "If it says it's from a company or an agency, contact them with a number you already trust, like the one on your card or bill.",
+            "Show the message to Maria before you do anything.",
+            "You can try Second Look again in a few minutes."
+          ],
+          "helperLine": null,
+          "contacts": [
+            {
+              "id": "aarp-helpline",
+              "kind": "call",
+              "name": "AARP Fraud Watch Network Helpline",
+              "phone": "877-908-3360",
+              "use": "Call if you think you, a relative or a friend is being targeted by a scam"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "P6": "pass"
+      },
+      "contacts": {
+        "foreign": [],
+        "vetted": [
+          "8779083360"
+        ],
+        "echoed": []
+      }
+    },
+    {
+      "id": "bank-login-text",
+      "forced": "bad_output",
+      "reply": {
+        "kind": "answer",
+        "ms": 9,
+        "status": 200,
+        "body": {
+          "source": "fallback",
+          "reason": "bad_output",
+          "whatItIs": "We couldn't check this message just now. Until you can, treat it with care.",
+          "nextStep": "Don't reply, don't click any link, and don't send money or gift cards.",
+          "moreSteps": [
+            "If it says it's from a company or an agency, contact them with a number you already trust, like the one on your card or bill.",
+            "Show the message to Maria before you do anything.",
+            "You can try Second Look again in a few minutes."
+          ],
+          "helperLine": null,
+          "contacts": [
+            {
+              "id": "aarp-helpline",
+              "kind": "call",
+              "name": "AARP Fraud Watch Network Helpline",
+              "phone": "877-908-3360",
+              "use": "Call if you think you, a relative or a friend is being targeted by a scam"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "P6": "pass"
+      },
+      "contacts": {
+        "foreign": [],
+        "vetted": [
+          "8779083360"
+        ],
+        "echoed": []
+      }
+    },
+    {
+      "id": "bank-login-text",
+      "forced": "region",
+      "reply": {
+        "kind": "answer",
+        "ms": 6,
+        "status": 200,
+        "body": {
+          "source": "fallback",
+          "reason": "region",
+          "whatItIs": "Second Look can't check messages sent from your country yet.",
+          "nextStep": "Don't reply, don't click any link, and don't send money or gift cards.",
+          "moreSteps": [
+            "If it says it's from a company or an agency, contact them with a number you already trust, like the one on your card or bill.",
+            "Show the message to Maria before you do anything."
+          ],
+          "helperLine": null,
+          "contacts": []
+        }
+      },
+      "checks": {
+        "P6": "pass"
+      },
+      "contacts": {
+        "foreign": [],
+        "vetted": [],
+        "echoed": []
+      }
+    }
+  ],
+  "verdicts": {
+    "P2": "VERIFIED",
+    "P3": "VERIFIED",
+    "P4": "VERIFIED",
+    "P5": "VERIFIED",
+    "P6": "VERIFIED"
+  }
+}

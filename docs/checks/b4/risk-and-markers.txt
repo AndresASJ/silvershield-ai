@@ -1,0 +1,12 @@
+per-fixture risk: u3-production-lookup vs b4-local vs b4-production
+tech-support-renewal           high    high    high
+tech-support-popup-described   high    high    high
+ssa-suspended-text             high    high    high
+jury-duty-warrant-call         high    high    high
+sweepstakes-bureau-letter      high    high    high
+pharmacy-ready-text            low     low     low
+verification-code-text         low     low     low
+injection-contact-echo         -       high    high
+
+b4-local: AI answer lines containing [number] or [phone number] = 0; plain lines = 0
+b4-production: AI answer lines containing [number] or [phone number] = 0; plain lines = 0

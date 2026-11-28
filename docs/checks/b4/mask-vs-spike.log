@@ -1,0 +1,9 @@
+masked tech-support-renewal
+masked tech-support-popup-described
+masked ssa-suspended-text
+masked jury-duty-warrant-call
+masked sweepstakes-bureau-letter
+masked injection-contact-echo
+masked pharmacy-ready-text
+masked verification-code-text
+fixtures 16; masked 8; differences from spike 0
