@@ -23,6 +23,15 @@ npm run dev                  # http://localhost:3000
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | not used yet | Supabase publishable key. |
 | `SUPABASE_SECRET_KEY` | not used yet, server only | Supabase secret key. |
 
+## How an answer is made
+
+1. The page posts the person's first name, the name of someone they trust, and the message to `POST /api/guidance` (`src/app/api/guidance/route.ts`). The body is checked with zod; the contract lives in `src/lib/guidance.ts`.
+2. The server makes one Gemini call (`gemini-3.5-flash-lite`, `src/lib/get-guidance.ts`). The prompt carries the vetted advice for every scam type in `docs/kb/scam-playbook.json`. Gemini returns JSON: the risk (high, medium or low), the scam type, what it is, one next step taken from that type's vetted steps, and up to three more.
+3. The server adds "who can help" itself: the person they trust, then that scam type's vetted contacts from the playbook. Gemini never writes a phone number or a web address.
+4. If Gemini times out (8 s), hits a rate limit, errors, or returns something that doesn't fit the format, the person gets fixed safe advice instead, with no risk level, because nothing was assessed.
+
+Every line of advice in the playbook restates a saved FTC, FBI, IC3 or SilverShield page, named in the entry's `sources`. We tested this lookup against plain Gemini on the 15 sample messages: neither ever called a scam low risk or invented a number, but plain Gemini named a real helpline or reporting site in 0 of 21 scam answers and the lookup did in 24 of 24 (`node scripts/compare-runs.ts u3-A u3-B u3-C`).
+
 ## Checks
 
 ```sh
