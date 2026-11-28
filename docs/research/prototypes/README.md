@@ -2,7 +2,7 @@
 
 Throwaway HTML for choosing the two screens. Nothing here is imported into `src/`, and nothing calls `/api/guidance` or Gemini. Answers come from saved production runs in `fixtures/runs/`. The one exception is the medium answer, which no run has produced. It is hand-written from the `family_emergency` playbook entry and labeled that way on the page.
 
-Status: the picks below are a recommendation. Andres makes the visual choice.
+Status: Andres chose onboarding B and guidance A on 2026-11-28, after viewing the three alternatives of each. He did not separately approve the two changes recommended for A below (dropping the scale, adding the closing line); the refinement renders them as proposals. The follow-up pass on identity, motion and dark mode is in [`refinement/`](refinement/README.md). Everything else in this file is the record of the original comparison and is unchanged.
 
 ## Open it
 
@@ -95,6 +95,8 @@ These are judgments from the screenshots, not measurements.
 - Change 1: drop the low, medium and high scale. It repeats the heading, and its 48 px is the gap that pushes A's next step below the fold at 640x450 (by 9 px), at 320 px (by 23 px), and on the low answer on a 375x667 phone (by 23 px). [INFERENCE, high] from the measured heights: removing 48 px brings all three above the fold.
 - Change 2: take B's closing line, "You did the right thing by checking." (voice.md rule 5).
 - Tradeoff: B is calmer and kept its action above the fold everywhere except text at 200%. C keeps the action visible even there. Andres may weigh feel over scanning.
+
+**Andres's choice (2026-11-28): onboarding B, guidance A.** He then asked for a stronger logo, a livelier feel and dark mode. Those are compared in [`refinement/`](refinement/README.md), inside B and A, with the original files here left as they were.
 
 ## Carry to U6 and U7
 

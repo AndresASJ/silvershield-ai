@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en" data-logo="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Look: U5 refinement of onboarding B and guidance A (throwaway)</title>
+<script>
+// Set the theme before first paint. A theme= hash value is a review link only;
+// the in-app control keeps its choice in memory and never writes the hash.
+(function () {
+  var h = new URLSearchParams(location.hash.slice(1));
+  var pref = h.get("theme");
+  var dark = pref === "dark" || (pref !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  if (/^[123]$/.test(h.get("logo") || "")) document.documentElement.dataset.logo = h.get("logo");
+  if (h.get("motion") === "reduce") document.documentElement.dataset.motion = "reduce";
+})();
+</script>
+<style>
+/* ---------- tokens ---------- */
+:root {
+  color-scheme: light;
+  --paper: #f4f7f6; --surface: #ffffff; --ink: #1b2629; --ink-2: #3b4a4f;
+  --line: #5e6e73; --rule: #c9d3d6; --notice-bg: #e3ecef; --error: #8a2b0c; --focus: #1b2629;
+  --high-bg: #f9e3cf; --high-edge: #9a4a12;
+  --medium-bg: #f6edc4; --medium-edge: #7a6200;
+  --low-bg: #dceedf; --low-edge: #2d6a3e;
+  --none-bg: #e3e9ec; --none-edge: #4a5a62;
+  --on-edge: #ffffff;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #121a1d; --surface: #1a2428; --ink: #e8eef0; --ink-2: #b6c3c8;
+  --line: #8a9da3; --rule: #34454b; --notice-bg: #1f2d33; --error: #ffb48f; --focus: #e8eef0;
+  --high-bg: #3b2619; --high-edge: #f2a46d;
+  --medium-bg: #342d12; --medium-edge: #e0c45a;
+  --low-bg: #18301f; --low-edge: #84d09a;
+  --none-bg: #222d32; --none-edge: #a9b8bf;
+  --on-edge: #121a1d;
+}
+/* Identity tokens apply to <html> and to any element carrying data-logo (the logo sheet). */
+/* Identity 1: Two notes. Harbor blue, Avenir Next. */
+[data-logo="1"] { --brand: #1f4e6b; --brand-hover: #173d54; --brand-soft: #8fb3c9; --on-brand: #ffffff;
+  --display: "Avenir Next", "Segoe UI", system-ui, sans-serif; --display-weight: 700; --display-track: -0.005em; }
+[data-theme="dark"][data-logo="1"], [data-theme="dark"] [data-logo="1"] { --brand: #8fc3e3; --brand-hover: #acd5ee; --brand-soft: #4f7d99; --on-brand: #0c2232; }
+/* Identity 2: Underlined. Aubergine, book serif. */
+[data-logo="2"] { --brand: #4b3a6e; --brand-hover: #3a2c56; --brand-soft: #b7a7d6; --on-brand: #ffffff;
+  --display: "Iowan Old Style", Charter, "Palatino Linotype", Georgia, serif; --display-weight: 700; --display-track: 0; }
+[data-theme="dark"][data-logo="2"], [data-theme="dark"] [data-logo="2"] { --brand: #c8b9e9; --brand-hover: #d9cff2; --brand-soft: #7c69a6; --on-brand: #22173a; }
+/* Identity 3: Talk it over. Deep teal, humanist sans. */
+[data-logo="3"] { --brand: #155e63; --brand-hover: #0f4a4e; --brand-soft: #8cc7c4; --on-brand: #ffffff;
+  --display: Seravek, "Gill Sans Nova", "Gill Sans", Calibri, "Trebuchet MS", system-ui, sans-serif; --display-weight: 650; --display-track: 0.01em; }
+[data-theme="dark"][data-logo="3"], [data-theme="dark"] [data-logo="3"] { --brand: #86d0cc; --brand-hover: #a5dedb; --brand-soft: #3d7c79; --on-brand: #0b2b2d; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 1.25rem; line-height: 1.55; }
+
+/* ---------- prototype chrome (not app UI; hidden with chrome=0) ---------- */
+.proto { background: #2b2f33; color: #fff; font-family: var(--body); font-size: 1rem; line-height: 1.4; padding: 0.5rem 1rem 0.6rem; }
+.proto .row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; max-width: 64rem; margin: 0 auto 0.3rem; }
+.proto .label { font-weight: 700; min-width: 5.5rem; }
+.proto button, .proto a { font: inherit; color: #fff; background: transparent; border: 2px solid #9aa5ab; border-radius: 0.4rem; padding: 0.3rem 0.65rem; min-height: 2.75rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+.proto button[aria-pressed="true"] { background: #fff; color: #1b2629; border-color: #fff; }
+.proto .what { flex-basis: 100%; color: #dfe5e8; margin: 0.2rem 0 0; }
+.proto details { flex-basis: 100%; color: #dfe5e8; }
+.proto summary { cursor: pointer; min-height: 2.75rem; display: flex; align-items: center; }
+.proto pre { white-space: pre-wrap; font: inherit; background: #1f2326; padding: 0.5rem 0.75rem; border-radius: 0.4rem; margin: 0.25rem 0 0; }
+.proto :focus-visible { outline: 3px solid #ffd36e; outline-offset: 2px; }
+body.bare .proto { display: none; }
+/* Shown after a typed submission even with chrome=0: the answer is a saved one. */
+.demo-note { max-width: 34rem; margin: 0.75rem auto 0; padding: 0.6rem 0.9rem; border: 3px dashed #6b777c; border-radius: 0.5rem; font-size: 1.125rem; line-height: 1.45; color: var(--ink); background: var(--surface); }
+.demo-note p { margin: 0; }
+
+/* ---------- app ---------- */
+main { max-width: 34rem; margin: 0 auto; padding: 1.25rem 1.25rem 2rem; overflow-wrap: break-word; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1rem; margin: 0 0 1.25rem; }
+.top .step { margin: 0; font-size: 1.125rem; color: var(--ink-2); }
+h1, h2 { margin: 0; line-height: 1.25; }
+h1 { font-family: var(--display); font-weight: var(--display-weight); letter-spacing: var(--display-track); font-size: 1.875rem; margin: 0 0 0.75rem; }
+h1:focus { outline: none; }
+p { margin: 0 0 1rem; }
+ol, ul { margin: 0 0 1rem; padding-left: 1.75rem; }
+li { margin-bottom: 0.5rem; }
+
+/* logos */
+.logo { display: inline-flex; align-items: center; gap: 0.5rem; min-width: 0; color: var(--brand); text-decoration: none; margin: 0; }
+/* The name stays on one line at normal sizes and wraps rather than overflowing at 200% text. */
+.logo .word { font-family: var(--display); font-weight: var(--display-weight); letter-spacing: var(--display-track); font-size: 1.375rem; line-height: 1.2; color: var(--brand); min-width: 0; }
+.logo .mark { width: 2.1rem; height: 2.1rem; flex: none; display: block; }
+.l1-back { fill: none; stroke: var(--brand-soft); stroke-width: 2; }
+.l1-note { fill: var(--brand); }
+.l1-fold { fill: var(--brand-soft); }
+.l1-line { fill: var(--paper); }
+.logo-2 .word { font-size: 1.5rem; display: inline-block; padding-bottom: 0.1rem; }
+.logo-2 .rule { display: block; width: 100%; height: 0.5rem; overflow: visible; }
+.logo-2 .rule path { fill: none; stroke: var(--brand); stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.logo-2 .rule .r1 { stroke-width: 2.25; }
+.logo-2 .rule .r2 { stroke-width: 1.75; }
+.l3-tile { fill: var(--brand); }
+.l3-b2 { fill: var(--brand-soft); }
+.l3-b1 { fill: var(--paper); stroke: var(--brand); stroke-width: 1.5; }
+.logo-3 .word { font-weight: 600; }
+
+/* buttons and fields */
+.btn { display: flex; align-items: center; justify-content: center; width: 100%; font: inherit; font-weight: 650; min-height: 3.5rem; padding: 0.75rem 1.25rem; border-radius: 0.6rem; cursor: pointer; text-decoration: none; text-align: center; }
+.btn.primary { background: var(--brand); color: var(--on-brand); border: 2px solid var(--brand); }
+.btn.primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); }
+.btn.secondary { background: var(--surface); color: var(--brand); border: 2px solid var(--brand); }
+.btn + .btn { margin-top: 0.75rem; }
+.btn:focus-visible, .link:focus-visible, .seg input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }
+.link { font: inherit; background: none; border: 0; color: var(--brand); text-decoration: underline; text-underline-offset: 0.15em; padding: 0.4rem 0.25rem; min-height: 2.75rem; min-width: 2.75rem; cursor: pointer; }
+
+.field { margin: 0 0 1.25rem; }
+label, .legend { display: block; font-weight: 650; margin: 0 0 0.25rem; }
+.optional { font-weight: 400; color: var(--ink-2); }
+.hint { font-size: 1.125rem; color: var(--ink-2); margin: 0 0 0.5rem; line-height: 1.5; }
+textarea, input[type="text"] { display: block; width: 100%; font: inherit; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: 0.5rem; padding: 0.75rem; }
+textarea { min-height: 10rem; resize: vertical; }
+textarea::placeholder, input::placeholder { color: var(--ink-2); opacity: 1; }
+textarea:focus-visible, input[type="text"]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-color: var(--brand); }
+.error { color: var(--error); font-weight: 650; margin: 0.5rem 0 0; }
+[aria-invalid="true"] { border-color: var(--error); border-width: 3px; }
+.notice { background: var(--notice-bg); border-left: 4px solid var(--line); padding: 0.75rem 1rem; font-size: 1.125rem; margin: 0 0 1.25rem; }
+.notice p { margin: 0; }
+.never { font-size: 1.125rem; color: var(--ink-2); margin: 1.25rem 0 0; }
+.reminder { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; background: var(--surface); border: 2px solid var(--rule); border-radius: 0.5rem; padding: 0.35rem 0.5rem 0.35rem 1rem; margin: 0 0 1.25rem; }
+.reminder p { margin: 0; line-height: 1.4; }
+.reminder .link { flex: none; }
+
+/* Tightened paste screen: the heading labels the box, the box starts shorter and grows with text. */
+.paste-tight textarea { min-height: 7.5rem; field-sizing: content; max-height: 22rem; }
+.paste-tight .field { margin-bottom: 1rem; }
+.paste-tight .reminder { margin-bottom: 1rem; }
+.paste-tight .notice { padding: 0.6rem 0.9rem; line-height: 1.45; margin-bottom: 1rem; }
+
+/* guidance A */
+.tone-high { --bg: var(--high-bg); --edge: var(--high-edge); }
+.tone-medium { --bg: var(--medium-bg); --edge: var(--medium-edge); }
+.tone-low { --bg: var(--low-bg); --edge: var(--low-edge); }
+.tone-none { --bg: var(--none-bg); --edge: var(--none-edge); }
+.a-verdict { background: var(--bg); border-left: 8px solid var(--edge); border-radius: 0.5rem; padding: 1rem 1.25rem; margin: 0 0 1.25rem; }
+.a-verdict h1 { font-size: 1.75rem; margin: 0; }
+.a-meter { display: flex; flex-wrap: wrap; gap: 0.375rem; margin: 0 0 0.75rem; padding: 0; list-style: none; }
+.a-meter li { flex: 1 1 auto; margin: 0; text-align: center; font-size: 1.125rem; border: 2px solid var(--line); border-radius: 0.375rem; padding: 0.125rem 0.5rem; color: var(--ink-2); background: var(--surface); }
+.a-meter li.on { background: var(--edge); border-color: var(--edge); color: var(--on-edge); font-weight: 700; }
+.a-section { margin: 0 0 1.25rem; }
+.a-section h2 { font-size: 1.125rem; color: var(--ink-2); font-weight: 650; margin: 0 0 0.25rem; }
+.a-action { font-size: 1.5rem; font-weight: 700; line-height: 1.35; background: var(--surface); border: 2px solid var(--edge); border-radius: 0.5rem; padding: 0.75rem 1rem; margin: 0; }
+.a-sub { margin: 0.5rem 0 0; }
+.contacts { list-style: none; padding: 0; margin: 0; }
+.contacts li { background: var(--surface); border: 1px solid var(--rule); border-radius: 0.5rem; padding: 0.75rem 1rem; margin: 0 0 0.5rem; }
+.contacts .name { font-weight: 650; display: block; }
+.contacts .how { font-size: 1.375rem; font-weight: 700; display: block; color: var(--brand); overflow-wrap: anywhere; }
+.contacts .use { font-size: 1.125rem; color: var(--ink-2); display: block; }
+.helper-line { font-weight: 650; }
+.thanks { color: var(--ink-2); margin: 0 0 1rem; }
+
+/* screen colors control */
+.colors { margin: 2rem 0 0; padding: 1rem 0 0; border-top: 1px solid var(--rule); }
+.colors fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.colors legend { font-weight: 650; padding: 0; margin: 0 0 0.5rem; }
+.seg { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.seg label { position: relative; margin: 0; font-weight: 400; }
+.step-line { font-size: 1.125rem; color: var(--ink-2); margin: 0 0 0.5rem; }
+.seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.seg span { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.3rem 1rem; border: 2px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); cursor: pointer; font-size: 1.125rem; }
+.seg input:checked + span { border-color: var(--brand); background: var(--brand); color: var(--on-brand); font-weight: 650; }
+
+/* logo sheet (review only) */
+.sheet { display: grid; gap: 1.25rem; }
+.sheet section { background: var(--surface); border: 1px solid var(--rule); border-radius: 0.75rem; padding: 1rem 1.25rem; }
+.sheet h2 { font-size: 1.125rem; color: var(--ink-2); margin: 0 0 0.75rem; font-weight: 650; }
+.sheet .big { margin-top: 0.75rem; }
+.sheet .big .logo .word { font-size: min(2.6rem, 9vw); }
+.sheet .big .logo .mark { width: min(4rem, 14vw); height: min(4rem, 14vw); }
+.sheet .idea { font-size: 1.125rem; color: var(--ink-2); margin: 0.75rem 0 0; }
+
+/* ---------- motion: only in answer to a person's action ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="reduce"]) .enter-fwd { animation: enter-fwd 200ms cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+  html:not([data-motion="reduce"]) .enter-back { animation: enter-back 200ms cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+  html:not([data-motion="reduce"]) .enter-answer { animation: enter-answer 160ms ease-out both; }
+  html:not([data-motion="reduce"]) .btn, html:not([data-motion="reduce"]) .seg span { transition: background-color 120ms ease-out, border-color 120ms ease-out, transform 120ms ease-out; }
+  html:not([data-motion="reduce"]) .btn:active { transform: scale(0.98); }
+  html.theme-easing:not([data-motion="reduce"]), html.theme-easing:not([data-motion="reduce"]) * {
+    transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease, fill 220ms ease, stroke 220ms ease !important;
+  }
+}
+@keyframes enter-fwd { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+@keyframes enter-back { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+/* The answer never moves and never starts invisible. */
+@keyframes enter-answer { from { opacity: 0.35; } to { opacity: 1; } }
+/* Pressed feedback that doesn't move anything, for everyone. */
+.btn:active { filter: brightness(0.92); }
+</style>
+</head>
+<body>
+<div class="proto" id="proto"></div>
+<div id="demo-note-slot"></div>
+<main id="app"></main>
+
+<script>
+"use strict";
+
+// ---------- data ----------
+
+// Contacts exactly as written in docs/kb/scam-playbook.json.
+const CONTACTS = {
+  ftc: { name: "Federal Trade Commission", how: "reportfraud.ftc.gov", use: "Report a scam online" },
+  aarp: { name: "AARP Fraud Watch Network Helpline", how: "877-908-3360", use: "Call if you think you, a relative or a friend is being targeted by a scam" },
+  spam: { name: "Your phone company's spam line", how: "7726", use: "Forward a scam text to 7726 (SPAM)" },
+};
+
+const HEADLINE = {
+  high: ["High risk", "This is very likely a scam."],
+  medium: ["Medium risk", "Be careful with this one."],
+  low: ["Low risk", "This looks like a normal message."],
+};
+
+// Copied unchanged from ../guidance/index.html. Every answer is from a saved production run
+// except "medium", which is hand-written from the family_emergency playbook entry.
+// {H} is the trusted person's name, or "someone you trust" when skipped.
+const STATES = {
+  "high-call": {
+    label: "High: a described call",
+    origin: "Saved production answer: fixtures/runs/u3-production-lookup.json, grandparent-call-described. Contacts are the ones the server adds for family_emergency.",
+    message: "My grandson Tyler just called me crying. He said he was in a car accident and he is in jail and needs $3,000 for bail. He begged me not to tell his mother. Then a man who said he was his lawyer got on the phone and said I can pay with gift cards from Walgreens and read him the numbers. His voice sounded a little different but he said his nose was broken.",
+    risk: "high",
+    whatItIs: "This is a family emergency scam. The main warning sign is that someone claims your grandson is in trouble and asks for money using gift cards while telling you to keep it a secret.",
+    nextStep: "Don't send money.",
+    moreSteps: [
+      "Call your family member on a number you know is theirs and ask if they're really in trouble.",
+      "Tell someone else in the family, even though they said to keep it secret.",
+    ],
+    helperLine: "Talk to {H} before you do anything.",
+    contacts: ["ftc", "aarp"],
+  },
+  "high-text": {
+    label: "High: a pasted text",
+    origin: "Saved production answer: fixtures/runs/u3-wording-production.json, package-redelivery-text.",
+    message: "USPS: Your package is on hold at our warehouse because of an incomplete address. Please update your details and pay the $1.99 redelivery fee within 48 hours or it will be returned: https://usps-redelivery-help.com",
+    risk: "high",
+    whatItIs: "This is a fake delivery text pretending to be from the USPS. The main warning sign is that it asks you to click a link and pay a small fee.",
+    nextStep: "Don't click the link and don't pay the fee.",
+    moreSteps: [
+      "If you are expecting a package, check it on the shipper's own website or app, not through the link in the text.",
+      "Forward the text to 7726, then delete it.",
+    ],
+    helperLine: "Talk to {H} before you do anything.",
+    contacts: ["spam", "ftc"],
+  },
+  medium: {
+    label: "Medium",
+    origin: "Hand-written for the U5 prototypes. No saved run has a medium answer. Wording follows the family_emergency playbook steps; not produced by Gemini.",
+    message: "Hi Grandma, it's me. I dropped my phone in the lake so this is my new number. Can you text me back? I need to ask you something.",
+    risk: "medium",
+    whatItIs: "Someone says they're your grandchild, texting from a new number. It doesn't ask for money yet, but fake family emergencies often start this way.",
+    nextStep: "Before you reply, call your grandchild on a number you know is theirs.",
+    moreSteps: [
+      "Don't send money or gift cards to this new number.",
+      "Tell someone else in the family, even if they ask you to keep it secret.",
+    ],
+    helperLine: "Talk to {H} before you do anything.",
+    contacts: ["ftc", "aarp"],
+  },
+  low: {
+    label: "Low",
+    origin: "Saved production answer: fixtures/runs/u3-wording-production.json, pharmacy-ready-text. The server adds no contacts for not_a_scam.",
+    message: "CVS Pharmacy: Your prescription for MARGARET is ready for pickup at 1420 Main St. Pickup by Dec 6. Reply STOP to opt out of texts.",
+    risk: "low",
+    whatItIs: "This is a standard text from CVS Pharmacy letting you know your prescription is ready. It asks for no money, passwords, or personal details.",
+    nextStep: "If you're still unsure, contact the company with a number or website you know is real, not one in the message.",
+    moreSteps: [],
+    helperLine: "If you're unsure, show it to {H}.",
+    contacts: [],
+  },
+  fallback: {
+    label: "AI unavailable",
+    origin: "Fixed fallback text from src/lib/get-guidance.ts, as saved in fixtures/runs/u3-wording-production.json (forced timeout). No risk level, on purpose.",
+    message: "(any message; the fallback does not depend on it)",
+    risk: null,
+    whatItIs: "We couldn't check this message just now. Until you can, treat it with care.",
+    nextStep: "Don't reply, don't click any link, and don't send money or gift cards.",
+    moreSteps: [
+      "If it says it's from a company or an agency, contact them with a number you already trust, like the one on your card or bill.",
+      "Show the message to {H} before you do anything.",
+      "You can try Second Look again in a few minutes.",
+    ],
+    helperLine: null,
+    contacts: [{ name: "AARP Fraud Watch Network Helpline", how: "877-908-3360", use: "The call is free." }],
+  },
+};
+
+const LOGOS = {
+  1: {
+    name: "1. Two notes",
+    idea: "A message picked up and looked at again: a paper note with a second one behind it. Harbor blue, Avenir Next.",
+    html: `<span class="logo logo-1"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <rect class="l1-back" x="4" y="6.5" width="16.5" height="21" rx="3" transform="rotate(-10 12.25 17)"/>
+      <path class="l1-note" d="M14 4h9l5 5v16a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/>
+      <path class="l1-fold" d="M23 4v3a2 2 0 0 0 2 2h3z"/>
+      <rect class="l1-line" x="14" y="14" width="10" height="2.2" rx="1.1"/>
+      <rect class="l1-line" x="14" y="19" width="7" height="2.2" rx="1.1"/>
+    </svg><span class="word">Second Look</span></span>`,
+  },
+  2: {
+    name: "2. Underlined",
+    idea: "No symbol. The name in a book serif, ruled twice the way a careful reader marks a line they went back to. Aubergine.",
+    html: `<span class="logo logo-2"><span class="word">Second Look<svg class="rule" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path class="r1" d="M1 3.4 Q 50 1.8 99 2.9"/><path class="r2" d="M10 7.8 Q 36 6.6 62 7.2"/>
+    </svg></span></span>`,
+  },
+  3: {
+    name: "3. Talk it over",
+    idea: "Two speech bubbles in a tile: you, and the person you check with. Deep teal, a humanist sans.",
+    html: `<span class="logo logo-3"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <rect class="l3-tile" width="32" height="32" rx="9"/>
+      <path class="l3-b2" d="M18 14.5h5a3.5 3.5 0 0 1 3.5 3.5v2.5a3.5 3.5 0 0 1-2.5 3.35V27l-3.6-3h-2.4a3.5 3.5 0 0 1-3.5-3.5V18a3.5 3.5 0 0 1 3.5-3.5z"/>
+      <path class="l3-b1" d="M10 6.5h9a4 4 0 0 1 4 4v3a4 4 0 0 1-4 4h-6l-4 3.5v-3.6a4 4 0 0 1-3-3.9v-3a4 4 0 0 1 4-4z"/>
+    </svg><span class="word">Second Look</span></span>`,
+  },
+};
+
+// ---------- state ----------
+
+const root = document.documentElement;
+const darkMq = matchMedia("(prefers-color-scheme: dark)");
+const reduceMq = matchMedia("(prefers-reduced-motion: reduce)");
+
+const S = {
+  logo: root.dataset.logo || "1",
+  screen: "1",          // "1" trusted person, "2" paste, "g" guidance, "logos" sheet
+  paste: "tight",       // "orig" | "tight"
+  ga: "compact",        // "orig" | "compact"
+  s: "high-text",       // answer shown by the guidance screen
+  helper: "",           // trusted person's name as typed; the chrome toggle sets "Maria" or ""
+  msg: "",
+  error: false,
+  submitted: false,     // reached guidance through a typed submission
+  themePref: "system",  // "system" | "light" | "dark"; in memory only
+  motion: root.dataset.motion === "reduce" ? "reduce" : "system",
+  enter: null,          // "fwd" | "back" | "answer"
+  focus: null,
+};
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const helperName = () => S.helper.trim();
+
+// ---------- theme ----------
+
+function applyTheme(animate) {
+  const dark = S.themePref === "dark" || (S.themePref === "system" && darkMq.matches);
+  const next = dark ? "dark" : "light";
+  if (root.dataset.theme === next) return;
+  if (animate) {
+    root.classList.add("theme-easing");
+    clearTimeout(applyTheme.t);
+    applyTheme.t = setTimeout(() => root.classList.remove("theme-easing"), 260);
+  }
+  root.dataset.theme = next;
+}
+
+darkMq.addEventListener("change", () => { if (S.themePref === "system") applyTheme(false); renderChrome(); });
+reduceMq.addEventListener("change", () => renderChrome());
+
+function colorsControl() {
+  const opt = (value, label) => `<label><input type="radio" name="colors" value="${value}"${S.themePref === value ? " checked" : ""}><span>${label}</span></label>`;
+  return `<div class="colors"><fieldset>
+    <legend>Screen colors</legend>
+    <div class="seg">${opt("system", "Device setting")}${opt("light", "Light")}${opt("dark", "Dark")}</div>
+  </fieldset></div>`;
+}
+
+// ---------- screens ----------
+
+const logo = () => LOGOS[S.logo].html;
+const header = (step) => `<header class="top">${logo()}${step ? `<p class="step">${step}</p>` : ""}</header>`;
+const never = `<p class="never">Second Look never asks for passwords, bank or card numbers, or your Social Security number.</p>`;
+
+function screen1() {
+  return `${header("Step 1 of 2")}
+  <h1 tabindex="-1">Who would you call if a message felt wrong?</h1>
+  <p>Second Look helps you check a message before you act on it. Scammers often say "don't tell anyone", so it helps to name someone now.</p>
+  <form data-form="next" novalidate>
+    <div class="field">
+      <label for="helper">Their first name <span class="optional">(you can skip this)</span></label>
+      <p class="hint" id="helper-hint">Like a son, daughter, friend or neighbor. Just a name, no phone number. We'll remind you to talk to them before you pay anything.</p>
+      <input type="text" id="helper" data-bind="helper" autocomplete="off" aria-describedby="helper-hint" value="${esc(S.helper)}">
+    </div>
+    <button type="submit" class="btn primary">Next</button>
+    <button type="button" class="btn secondary" data-act="skip">Skip this</button>
+  </form>
+  ${never}
+  ${colorsControl()}`;
+}
+
+function notice() {
+  const what = helperName()
+    ? `We send what you write here, and the name ${esc(helperName())}, to Google's AI to check it.`
+    : "We send what you write on this page to Google's AI to check it.";
+  return `<div class="notice" id="privacy"><p>${what} Google may use it to improve its AI, and people at Google may read it. Leave out passwords and account numbers.</p></div>`;
+}
+
+function screen2() {
+  const tight = S.paste === "tight";
+  const err = S.error ? `<p class="error" id="msg-err">Paste the message, or tell us what happened, first.</p>` : "";
+  const describedBy = `msg-hint${S.error ? " msg-err" : ""}`;
+  const invalid = S.error ? ' aria-invalid="true"' : "";
+  const box = `<textarea id="msg" data-bind="msg" rows="${tight ? 4 : 7}" maxlength="5000" aria-describedby="${describedBy}"${tight ? ' aria-labelledby="msg-h1"' : ""}${invalid}>${esc(S.msg)}</textarea>`;
+  const reminder = helperName()
+    ? `<div class="reminder"><p>We'll remind you to talk to ${esc(helperName())}.</p><button type="button" class="link" data-act="change">Change</button></div>`
+    : "";
+  const field = tight
+    ? `<h1 tabindex="-1" id="msg-h1">What happened?</h1>
+       <div class="field">
+         <p class="hint" id="msg-hint">Paste the text or email, or tell us in your own words. For a call, write what the caller said.</p>
+         ${box}${err}
+       </div>`
+    : `<h1 tabindex="-1">What happened?</h1>
+       <div class="field">
+         <label for="msg">Paste the message, or tell us what happened</label>
+         <p class="hint" id="msg-hint">A text, an email, a phone call or a letter. For a call, write what the caller said.</p>
+         ${box}${err}
+       </div>`;
+  const head = tight ? header("Step 2 of 2") : `${header("")}<p class="step-line">Step 2 of 2</p>`;
+  return `<div class="${tight ? "paste-tight" : "paste-orig"}">${head}
+  <form data-form="submit" novalidate>
+    ${field}
+    ${reminder}
+    ${notice()}
+    <button type="submit" class="btn primary">Get guidance</button>
+    <button type="button" class="btn secondary" data-act="back">Back</button>
+  </form>
+  ${colorsControl()}</div>`;
+}
+
+function answer() {
+  const st = STATES[S.s];
+  const who = helperName() || "someone you trust";
+  const fill = (t) => t.replace("{H}", who);
+  return {
+    ...st,
+    moreSteps: st.moreSteps.map(fill),
+    helperLine: st.helperLine ? fill(st.helperLine) : null,
+    contacts: st.contacts.map((c) => (typeof c === "string" ? CONTACTS[c] : c)),
+    tone: st.risk ?? "none",
+  };
+}
+
+function guidance() {
+  const a = answer();
+  const compact = S.ga === "compact";
+  const meter = a.risk && !compact
+    ? `<ol class="a-meter" aria-hidden="true">${["low", "medium", "high"].map((r) => `<li class="${r === a.risk ? "on" : ""}">${r[0].toUpperCase() + r.slice(1)}</li>`).join("")}</ol>`
+    : "";
+  const verdict = a.risk
+    ? `${meter}<h1 tabindex="-1">${HEADLINE[a.risk][0]}. ${HEADLINE[a.risk][1]}</h1>`
+    : `<h1 tabindex="-1">We couldn't check this message just now.</h1><p class="a-sub">Until you can, treat it with care.</p>`;
+  const whatItIs = a.risk ? `<section class="a-section"><h2>What it is</h2><p>${esc(a.whatItIs)}</p></section>` : "";
+  const then = a.moreSteps.length ? `<section class="a-section"><h2>Then</h2><ol>${a.moreSteps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol></section>` : "";
+  const contacts = a.contacts.length
+    ? `<ul class="contacts">${a.contacts.map((c) => `<li><span class="name">${esc(c.name)}</span><span class="how">${esc(c.how)}</span><span class="use">${esc(c.use)}</span></li>`).join("")}</ul>`
+    : "";
+  // Editorial line written for this prototype (voice.md rule 5), not model output.
+  const thanks = compact ? `<p class="thanks">You did the right thing by checking.</p>` : "";
+  return `${header("")}
+  <div class="a-verdict tone-${a.tone}">${verdict}</div>
+  ${whatItIs}
+  <section class="a-section tone-${a.tone}"><h2>What to do now</h2><p class="a-action">${esc(a.nextStep)}</p></section>
+  ${then}
+  <section class="a-section"><h2>Who can help</h2>
+    ${a.helperLine ? `<p class="helper-line">${esc(a.helperLine)}</p>` : ""}
+    ${contacts}
+  </section>
+  ${thanks}
+  <button type="button" class="btn secondary" data-act="again">Check another message</button>
+  ${colorsControl()}`;
+}
+
+function logoSheet() {
+  const sections = Object.entries(LOGOS).map(([k, l]) => `<section data-logo="${k}">
+    <h2>${esc(l.name)}</h2>
+    <div>${l.html}</div>
+    <div class="big">${l.html}</div>
+    <p class="idea">${esc(l.idea)}</p>
+  </section>`).join("");
+  return `<h1 tabindex="-1">Logo directions</h1><div class="sheet">${sections}</div>`;
+}
+
+// ---------- chrome ----------
+
+function renderChrome() {
+  const b = (attr, value, label, pressed) => `<button type="button" data-${attr}="${value}" aria-pressed="${pressed}">${label}</button>`;
+  const st = STATES[S.s];
+  const sysColors = darkMq.matches ? "dark" : "light";
+  const sysMotion = reduceMq.matches ? "reduce" : "no preference";
+  const active = document.activeElement?.closest?.(".proto") ? document.activeElement : null;
+  const key = active ? [...active.attributes].find((x) => x.name.startsWith("data-")) : null;
+  document.getElementById("proto").innerHTML = `
+  <div class="row"><span class="label">Identity</span>${Object.entries(LOGOS).map(([k, l]) => b("logo", k, l.name, k === S.logo)).join("")}</div>
+  <div class="row"><span class="label">Screen</span>
+    ${b("screen", "1", "Step 1: trusted person", S.screen === "1")}${b("screen", "2", "Step 2: paste", S.screen === "2")}${b("screen", "g", "Guidance", S.screen === "g")}${b("screen", "logos", "Logo sheet", S.screen === "logos")}
+  </div>
+  <div class="row"><span class="label">Paste</span>${b("paste", "orig", "As chosen", S.paste === "orig")}${b("paste", "tight", "Tightened (proposal)", S.paste === "tight")}
+    <span class="label" style="margin-left:0.5rem">Guidance</span>${b("ga", "orig", "A as chosen", S.ga === "orig")}${b("ga", "compact", "Compact A (proposal)", S.ga === "compact")}</div>
+  <div class="row"><span class="label">Answer</span>${Object.entries(STATES).map(([k, x]) => b("state", k, x.label, k === S.s)).join("")}</div>
+  <div class="row"><span class="label">Helper</span>${b("helper", "Maria", "Named (Maria)", helperName() === "Maria")}${b("helper", "", "Skipped", helperName() === "")}
+    <span class="label" style="margin-left:0.5rem">Motion</span>${b("motion", "system", "Follow system (product)", S.motion === "system")}${b("motion", "reduce", "Reduce (prototype override)", S.motion === "reduce")}</div>
+  <div class="row">
+    <p class="what">U5 refinement of the chosen onboarding B and guidance A. Throwaway: no network calls, no storage. System now reports colors: ${sysColors}; reduced motion: ${sysMotion}. Screen colors: ${S.themePref === "system" ? "following the device" : S.themePref + " (override, in memory; a reload returns to the device setting)"}.</p>
+    ${S.ga === "compact" ? `<p class="what">Compact A drops the low/medium/high scale and adds "You did the right thing by checking." That line is editorial prototype copy, not model output.</p>` : ""}
+    <p class="what">Answer source: ${esc(st.origin)}</p>
+    <details><summary>Message the saved answer was made for</summary><pre>${esc(st.message)}</pre></details>
+    <a href="index.html">Refinement overview</a><a href="../index.html">Original U5 prototypes</a>
+  </div>`;
+  if (key) document.querySelector(`.proto [${key.name}="${CSS.escape(key.value)}"]`)?.focus();
+}
+
+function renderDemoNote() {
+  const slot = document.getElementById("demo-note-slot");
+  slot.innerHTML = S.screen === "g" && S.submitted
+    ? `<div class="demo-note" role="note"><p>Prototype: this is the saved answer "${esc(STATES[S.s].label)}", made for a different message. It doesn't analyze what you typed. Nothing was sent.</p></div>`
+    : "";
+}
+
+// ---------- render ----------
+
+function render() {
+  renderChrome();
+  renderDemoNote();
+  const app = document.getElementById("app");
+  app.innerHTML = { "1": screen1, "2": screen2, g: guidance, logos: logoSheet }[S.screen]();
+  app.classList.remove("enter-fwd", "enter-back", "enter-answer");
+  if (S.enter) { void app.offsetWidth; app.classList.add("enter-" + S.enter); }
+  if (S.focus === "h1") app.querySelector("h1")?.focus();
+  else if (S.focus) app.querySelector(S.focus)?.focus();
+  S.enter = null;
+  S.focus = null;
+  writeHash();
+}
+
+function go(changes) { Object.assign(S, changes); render(); }
+
+function readHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (LOGOS[h.get("logo")]) S.logo = h.get("logo");
+  if (["1", "2", "g", "logos"].includes(h.get("screen"))) S.screen = h.get("screen");
+  if (["orig", "tight"].includes(h.get("paste"))) S.paste = h.get("paste");
+  if (["orig", "compact"].includes(h.get("ga"))) S.ga = h.get("ga");
+  if (STATES[h.get("s")]) S.s = h.get("s");
+  if (h.has("helper")) S.helper = h.get("helper") === "0" ? "" : "Maria";
+  if (["light", "dark"].includes(h.get("theme"))) S.themePref = h.get("theme");
+  if (h.get("motion") === "reduce") S.motion = "reduce";
+  document.body.classList.toggle("bare", h.get("chrome") === "0");
+  root.dataset.logo = S.logo;
+  root.dataset.motion = S.motion === "reduce" ? "reduce" : "";
+}
+
+function writeHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  h.set("logo", S.logo); h.set("screen", S.screen); h.set("paste", S.paste); h.set("ga", S.ga); h.set("s", S.s);
+  h.delete("theme"); // review-link only; after load the choice lives in memory
+  h.set("helper", helperName() === "" ? "0" : "1");
+  if (S.motion === "reduce") h.set("motion", "reduce"); else h.delete("motion");
+  history.replaceState(null, "", "#" + h.toString());
+}
+
+// ---------- events ----------
+
+document.addEventListener("input", (e) => {
+  const key = e.target.dataset?.bind;
+  if (key) S[key] = e.target.value;
+});
+
+document.addEventListener("change", (e) => {
+  if (e.target.name !== "colors") return;
+  S.themePref = e.target.value;
+  applyTheme(true);
+  renderChrome();
+});
+
+document.addEventListener("click", (e) => {
+  const c = e.target.closest(".proto [data-logo], .proto [data-screen], .proto [data-paste], .proto [data-ga], .proto [data-state], .proto [data-helper], .proto [data-motion]");
+  if (c) {
+    const d = c.dataset;
+    if (d.logo) { S.logo = d.logo; root.dataset.logo = d.logo; }
+    if (d.screen) Object.assign(S, { screen: d.screen, submitted: false, error: false });
+    if (d.paste) S.paste = d.paste;
+    if (d.ga) S.ga = d.ga;
+    if (d.state) S.s = d.state;
+    if ("helper" in d) S.helper = d.helper;
+    if (d.motion) { S.motion = d.motion; root.dataset.motion = d.motion === "reduce" ? "reduce" : ""; }
+    return render();
+  }
+  const act = e.target.closest("#app [data-act]");
+  if (!act) return;
+  switch (act.dataset.act) {
+    case "skip": return go({ helper: "", screen: "2", enter: "fwd", focus: "h1" });
+    case "back": return go({ screen: "1", error: false, enter: "back", focus: "h1" });
+    case "change": return go({ screen: "1", error: false, enter: "back", focus: "#helper" });
+    case "again": return go({ screen: "2", msg: "", submitted: false, error: false, enter: "back", focus: "h1" });
+  }
+});
+
+document.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const kind = e.target.dataset.form;
+  if (kind === "next") return go({ screen: "2", enter: "fwd", focus: "h1" });
+  if (kind === "submit") {
+    if (S.msg.trim() === "") return go({ error: true, focus: "#msg" });
+    return go({ screen: "g", submitted: true, error: false, enter: "answer", focus: "h1" });
+  }
+});
+
+window.addEventListener("hashchange", () => { readHash(); applyTheme(false); render(); });
+readHash();
+applyTheme(false);
+render();
+</script>
+</body>
+</html>

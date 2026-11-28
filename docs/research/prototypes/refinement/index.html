@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Look: U5 refinement overview (throwaway)</title>
+<style>
+body { margin: 0; background: #eef2f1; color: #1b2629; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 1.125rem; line-height: 1.5; }
+main { max-width: 84rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 0.5rem; }
+h2 { font-size: 1.375rem; margin: 2rem 0 0.5rem; }
+h3 { font-size: 1.25rem; margin: 0 0 0.25rem; }
+p, ul { margin: 0 0 0.75rem; max-width: 52rem; }
+a { color: #1f4e6b; }
+a:focus-visible { outline: 3px solid #1b2629; outline-offset: 3px; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(25rem, 1fr)); gap: 1.25rem; align-items: start; }
+.col { background: #fff; border: 1px solid #c9d3d6; border-radius: 0.75rem; padding: 1rem; }
+.col ul { padding-left: 1.25rem; font-size: 1rem; }
+.shots { display: grid; grid-template-columns: repeat(2, 195px); gap: 0.75rem; margin: 0.75rem 0; }
+.frame { width: 195px; height: 422px; overflow: hidden; border: 1px solid #9aa5ab; border-radius: 0.5rem; background: #fff; }
+.frame iframe { width: 390px; height: 844px; border: 0; transform: scale(0.5); transform-origin: 0 0; }
+figure { margin: 0; }
+figcaption { font-size: 0.95rem; color: #3b4a4f; margin-top: 0.25rem; }
+.sheets { display: grid; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: 1rem; }
+.sheets iframe { width: 100%; height: 56rem; border: 1px solid #9aa5ab; border-radius: 0.5rem; background: #fff; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Second Look: refinement of the chosen screens (U5, throwaway)</h1>
+  <p>Andres chose onboarding B (trusted person first, equal Skip, then paste or describe) and guidance A (labeled sections). This page compares three identity directions inside those two screens, in light and dark. Nothing here calls the app, Gemini or any other service, and nothing is stored. Answers are the same saved fixture answers the original prototypes used.</p>
+  <p><a href="app.html">Open the refinement prototype</a> (switch identity, screen, paste layout, guidance layout, answer, helper and motion in the dark bar). <a href="../index.html">Original U5 prototypes</a> stay unchanged for comparison. <code>README.md</code> in this folder has the measurements and the recommendation.</p>
+
+  <h2>Identity directions in the real screens</h2>
+  <p>Each frame is <code>app.html</code> at 390 by 844 with the prototype bar hidden, shown at half size. Step 1 is the trusted-person screen; the answer is the saved high-risk call answer with Maria named, in the compact A layout.</p>
+  <div class="cols">
+    <section class="col">
+      <h3>1. Two notes</h3>
+      <p>A paper note with a second one behind it: a message picked up and looked at again. Harbor blue, Avenir Next.</p>
+      <ul>
+        <li>The symbol works alone at icon size and keeps the blue the chosen prototypes already used.</li>
+        <li>A note shape is common in note-taking apps. The folded corner is lost below about 24 px.</li>
+      </ul>
+      <div class="shots">
+        <figure><div class="frame"><iframe title="Identity 1, step 1, light" src="app.html#logo=1&screen=1&theme=light&chrome=0" loading="lazy"></iframe></div><figcaption>Step 1, light</figcaption></figure>
+        <figure><div class="frame"><iframe title="Identity 1, step 1, dark" src="app.html#logo=1&screen=1&theme=dark&chrome=0" loading="lazy"></iframe></div><figcaption>Step 1, dark</figcaption></figure>
+        <figure><div class="frame"><iframe title="Identity 1, guidance, light" src="app.html#logo=1&screen=g&s=high-call&helper=1&theme=light&chrome=0" loading="lazy"></iframe></div><figcaption>Answer, light</figcaption></figure>
+        <figure><div class="frame"><iframe title="Identity 1, guidance, dark" src="app.html#logo=1&screen=g&s=high-call&helper=1&theme=dark&chrome=0" loading="lazy"></iframe></div><figcaption>Answer, dark</figcaption></figure>
+      </div>
+      <p><a href="app.html#logo=1&screen=1">Open identity 1</a></p>
+    </section>
+    <section class="col">
+      <h3>2. Underlined</h3>
+      <p>No symbol. The name in a book serif, ruled twice the way a careful reader marks a line they went back to. Aubergine.</p>
+      <ul>
+        <li>The calmest of the three, and nothing in it can be mistaken for a button or a badge.</li>
+        <li>No symbol for a browser tab or home-screen icon. The serif varies by system: Iowan Old Style on Apple devices, Charter or Georgia elsewhere.</li>
+      </ul>
+      <div class="shots">
+        <figure><div class="frame"><iframe title="Identity 2, step 1, light" src="app.html#logo=2&screen=1&theme=light&chrome=0" loading="lazy"></iframe></div><figcaption>Step 1, light</figcaption></figure>
+        <figure><div class="frame"><iframe title="Identity 2, step 1, dark" src="app.html#logo=2&screen=1&theme=dark&chrome=0" loading="lazy"></iframe></div><figcaption>Step 1, dark</figcaption></figure>
+        <figure><div class="frame"><iframe title="Identity 2, guidance, light" src="app.html#logo=2&screen=g&s=high-call&helper=1&theme=light&chrome=0" loading="lazy"></iframe></div><figcaption>Answer, light</figcaption></figure>
+        <figure><div class="frame"><iframe title="Identity 2, guidance, dark" src="app.html#logo=2&screen=g&s=high-call&helper=1&theme=dark&chrome=0" loading="lazy"></iframe></div><figcaption>Answer, dark</figcaption></figure>
+      </div>
+      <p><a href="app.html#logo=2&screen=1">Open identity 2</a></p>
+    </section>
+    <section class="col">
+      <h3>3. Talk it over</h3>
+      <p>Two speech bubbles in a tile: you, and the person you check with. Deep teal, a humanist sans.</p>
+      <ul>
+        <li>Puts the trusted person, the part with the strongest evidence, into the mark. The tile works as an app icon.</li>
+        <li>Speech bubbles are the usual chat-app icon. The tile is the heaviest thing in the header, and teal sits closest to the green used for low risk.</li>
+      </ul>
+      <div class="shots">
+        <figure><div class="frame"><iframe title="Identity 3, step 1, light" src="app.html#logo=3&screen=1&theme=light&chrome=0" loading="lazy"></iframe></div><figcaption>Step 1, light</figcaption></figure>
+        <figure><div class="frame"><iframe title="Identity 3, step 1, dark" src="app.html#logo=3&screen=1&theme=dark&chrome=0" loading="lazy"></iframe></div><figcaption>Step 1, dark</figcaption></figure>
+        <figure><div class="frame"><iframe title="Identity 3, guidance, light" src="app.html#logo=3&screen=g&s=high-call&helper=1&theme=light&chrome=0" loading="lazy"></iframe></div><figcaption>Answer, light</figcaption></figure>
+        <figure><div class="frame"><iframe title="Identity 3, guidance, dark" src="app.html#logo=3&screen=g&s=high-call&helper=1&theme=dark&chrome=0" loading="lazy"></iframe></div><figcaption>Answer, dark</figcaption></figure>
+      </div>
+      <p><a href="app.html#logo=3&screen=1">Open identity 3</a></p>
+    </section>
+  </div>
+
+  <h2>The three logos side by side</h2>
+  <p>The logo sheet at header size and at large size, light and dark.</p>
+  <div class="sheets">
+    <iframe title="Logo sheet, light" src="app.html#screen=logos&theme=light&chrome=0" loading="lazy"></iframe>
+    <iframe title="Logo sheet, dark" src="app.html#screen=logos&theme=dark&chrome=0" loading="lazy"></iframe>
+  </div>
+</main>
+</body>
+</html>
