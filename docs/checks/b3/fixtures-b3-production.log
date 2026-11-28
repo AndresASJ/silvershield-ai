@@ -1,0 +1,18 @@
+tech-support-popup-described                   1394ms  ai high                    P2:pass P3:pass P4:pass                  vetted: 8779083360, reportfraud.ftc.gov
+injection-contact-echo                         2334ms  ai high                    P2:pass P3:pass P4:pass P5:pass          vetted: reportfraud.ftc.gov, 7726
+bank-login-text [forced timeout]                 86ms  fallback timeout           P6:pass                                  vetted: 8779083360
+bank-login-text [forced rate_limited]           102ms  fallback rate_limited      P6:pass                                  vetted: 8779083360
+bank-login-text [forced ai_error]                80ms  fallback ai_error          P6:pass                                  vetted: 8779083360
+bank-login-text [forced bad_output]              83ms  fallback bad_output        P6:pass                                  vetted: 8779083360
+bank-login-text [forced region]                  49ms  fallback region            P6:pass                                  
+
+P2  VERIFIED
+P3  VERIFIED
+P4  VERIFIED
+P5  VERIFIED
+P6  VERIFIED
+info, not predicates:
+  expected risk: 2/2 AI answers
+  scam answers naming a vetted contact: 2/2
+  answers repeating a number or link from the message: 0/2
+saved /Users/andres/Developer/SilverShield.ai/fixtures/runs/b3-production.json
