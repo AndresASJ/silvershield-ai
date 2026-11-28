@@ -13,7 +13,7 @@ Rules:
 | File | What it holds | Status |
 |---|---|---|
 | `key-facts.md` | Facts from the saved sources as claim blocks (KB-F1…): what SilverShield does and how it talks, elder-fraud numbers, verified reporting contacts | started 2026-11-27 |
-| `vision.md` | Who the app is for, how it must feel, what we won't build | to write with Andres before U5 |
+| `vision.md` | Who the app is for, how it must feel, what we won't build | written 2026-11-27; name still open |
 | `users.md` | Older adults' reading needs, fears, how scams reach them | U4 (R01, R02) |
 | `voice.md` | How the app talks: tone, words to use and avoid, sample sentences | U4, from KB-F1–F6 |
 | `scam-playbook.json` | Scam types, warning signs, vetted advice, reporting contacts, each sourced. The app's lookup RAG reads this same file | U4 → U3 |
