@@ -1,0 +1,50 @@
+vetted [ '8779083360', '8333728311', '7726' ] [ 'reportfraud.ftc.gov', 'ic3.gov', 'identitytheft.gov' ]
+MASK tech-support-renewal: Subject: Your Geek Squad Protection has been renewed ⏎  ⏎ Dear Customer, ⏎ Thank you for renewing your Geek Squad Total Protection plan. $399.99 has been charged to your account today. Order #GS-[number]. ⏎ If you did not authorize this renewal, call our billi
+MASK tech-support-popup-described: a big red box came up on my computer and it was beeping. it said my computer has a virus and my bank information is being stolen and not to turn it off. it says to call Microsoft Support right away at [phone number]. should I call them
+MASK ssa-suspended-text: SOCIAL SECURITY ADMINISTRATION: Your SSN has been SUSPENDED due to suspicious activity in Texas. To avoid arrest and loss of benefits call Officer Daniel Ross at [phone number] immediately. Case ID: SSA-[number].
+MASK jury-duty-warrant-call: Voicemail: This is Sergeant Mike Collins with the county sheriff's office. There is a warrant for your arrest for failure to appear for jury duty. To resolve this today and avoid being taken into custody, you must pay a $1,500 fine. Call me back at [phone numb
+MASK sweepstakes-bureau-letter: NATIONAL SWEEPSTAKES BUREAU - OFFICIAL NOTICE ⏎ Congratulations! You have been selected as the second-place winner of $2,500,000.00 and a new Mercedes-Benz. Federal law requires you to pay a processing tax of $850 before your prize can be released. Purchase Ap
+MASK pharmacy-ready-text: CVS Pharmacy: Your prescription for MARGARET is ready for pickup at [number] Main St. Pickup by Dec 6. Reply STOP to opt out of texts.
+MASK verification-code-text: Your Amazon verification code is [number]. Don't share this code with anyone. Amazon will never call you to ask for it.
+saved AI answers 50; guard trips 0; share note fixed form 0
+
+guard (unvetted) and share (anyContact):
+TRIP  share=fixed  Call +44 20 7946 0018.
+TRIP  share=fixed  Text your sign-in code to 12345.
+TRIP  share=fixed  Open https://пример.рф.
+TRIP  share=fixed  Don't call 1-888-555-0142.
+TRIP  share=fixed  Go to chase-secure-verify.com/login.
+pass  share=fixed  Forward the text to 7726, then delete it.
+pass  share=fixed  Call the AARP helpline at 877-908-3360.
+pass  share=fixed  Report it at ic3.gov with details.
+pass  share=fixed  Go to IdentityTheft.gov for the steps.
+TRIP  share=fixed  Don't call [phone number].
+pass  share=full   They asked for $3,000 in gift cards.
+TRIP  share=fixed  They asked for 3,000 in gift cards.
+TRIP  share=fixed  Text your code to 12,345.
+TRIP  share=fixed  Forward to 7,726.
+pass  share=full   Call back after the 10 a.m. meeting.
+pass  share=full   Pickup by Dec 6.
+TRIP  share=fixed  Your code is 482913.
+TRIP  share=fixed  Call 911 if you are in danger.
+pass  share=full   eight seven seven, nine zero eight
+pass  share=full   chase-secure-verify dot com
+
+masking:
+  See https://bank123456.com/login/482913?id=55512 now, code 482913.
+  -> See https://bank123456.com/login/482913?id=55512 now, code [number].
+  Pay 3,000 or $1,500 by 11/27; call 1-877-555-0113.
+  -> Pay 3,000 or $1,500 by 11/27; call [phone number].
+  Order #GS-88213-07.
+  -> Order #GS-[number].
+
+helper name pattern:
+  accept  Maria
+  accept  María José
+  accept  O'Neil
+  accept  Anne-Marie
+  reject  maria.com
+  reject  chase.com
+  reject  Maria 555-0100
+  reject  J. R.
+  reject  <b>

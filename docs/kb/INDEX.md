@@ -12,7 +12,7 @@ Rules:
 
 | File | What it holds | Status |
 |---|---|---|
-| `key-facts.md` | Facts from the saved sources as claim blocks (KB-F1…): what SilverShield does and how it talks, elder-fraud numbers, verified reporting contacts; KB-F24–F35 added in U4 (Gemini terms and limits, Supabase, Vercel, FTC 2025 data, WCAG sizes, phone ownership) | started 2026-11-27; U4 additions 2026-11-28 |
+| `key-facts.md` | Facts from the saved sources as claim blocks (KB-F1…): what SilverShield does and how it talks, elder-fraud numbers, verified reporting contacts; KB-F24–F35 added in U4 (Gemini terms and limits, Supabase, Vercel, FTC 2025 data, WCAG sizes, phone ownership); KB-F36–F37 added in U7 (Vercel WAF rate limiting, request headers) | started 2026-11-27; U4 additions 2026-11-28; U7 additions 2026-11-28 |
 | `vision.md` | Who the app is for, how it must feel, what we won't build, how the helper is brought in | written 2026-11-27; helper section updated 2026-11-28 (U6) |
 | `users.md` | Who checks a message, how scams reach them, what they need from the screen, evidence for each onboarding field | written 2026-11-28 (U4, from R00–R02) |
 | `voice.md` | How the app talks: rules, words to use and avoid, sample sentences, privacy line | written 2026-11-28 (U4, from KB-F1–F6 and R00–R03) |
@@ -40,6 +40,14 @@ Claim blocks R00-F1… with sources, implications for D1–D6 and open questions
 | `verdict.md` | The judge's scores, checked claims and recommended ranking |
 | `brief.md`, `rubric.md`, `judge-brief.md`, `candidate-a.md`, `candidate-b.md`, `candidate-c.md` | What each candidate and the judge were given, and the three candidate rankings |
 | `lead-probe.mjs` | Local Node probe for extra 1's contact rule: hand-written cases and saved fixture runs. No network |
+
+## Build plan (U7, 2026-11-28)
+
+| File | What it holds |
+|---|---|
+| `docs/plan.md` | The build plan: settled D1–D4 and D6 contracts (request and response shapes, contact guard, persistence, personal data, abuse and quota), build units B1–B14 and extras E1–E2 in order with checks, verification map for P1–P8 and W, Gemini call budget, access steps, decisions that need Andres |
+| `docs/research/reviews/round1-response.md` | Answers to every objection in the one independent plan review. The raw review is not published |
+| `docs/research/u7/contact-spike.mjs`, `contact-spike.out.txt` | Local probe for the contact detector, masking and guard against fixtures and 50 saved answers. No network |
 
 ## Sources: SilverShield (`silvershield/sources/`, accessed 2026-11-27)
 
@@ -119,3 +127,12 @@ Added in U4, accessed 2026-11-28:
 | `vercel-authentication.md` | https://vercel.com/docs/deployment-protection/methods-to-protect-deployments/vercel-authentication | Who can open protected deployments; Hobby one external user |
 | `vercel-bypass-protection.md` | https://vercel.com/docs/deployment-protection/methods-to-bypass-deployment-protection | Shareable Links, bypass for automation, exceptions |
 | `vercel-hobby-plan.md` | https://vercel.com/docs/plans/hobby | Hobby vs Pro: no team collaboration, 1-hour runtime logs |
+
+Added in U7, accessed 2026-11-28:
+
+| File | URL | Covers |
+|---|---|---|
+| `vercel-waf-rate-limiting.md` | https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting | Rate limiting on all plans; Hobby limits (one rule, 10 s–10 min fixed window, IP or JA4 key) |
+| `vercel-waf-custom-rules.md` | https://vercel.com/docs/vercel-firewall/vercel-waf/custom-rules | Custom rules; `vercel.json` supports only challenge and deny |
+| `vercel-waf-rule-configuration.md` | https://vercel.com/docs/vercel-firewall/vercel-waf/rule-configuration | Rule parameters and operators, including header "Does not exist" |
+| `vercel-request-headers.md` | https://vercel.com/docs/headers/request-headers | `x-forwarded-for` overwritten against spoofing; `x-vercel-ip-country` |

@@ -137,3 +137,13 @@ Full reasoning and options for each of these are in the notes file named in the 
 
 **KB-F35: 79% of US adults 65+ own a smartphone and 14% own only a basic cellphone (Pew, survey Jan–June 2026).**
 - Evidence: [SRC] https://www.pewresearch.org/internet/fact-sheet/mobile/, accessed 2026-11-28. (`scams/sources/pew-mobile-fact-sheet.md`) Notes: R02-F7.
+
+## Added in U7 (2026-11-28)
+
+**KB-F36: Vercel WAF rate limiting is available on Hobby: one rate-limit rule per project (within three custom rules), fixed window of 10 seconds to 10 minutes, keyed by IP or JA4 digest, 1,000,000 allowed requests included. Counters are per region. Conditions can require that a request header does not exist. `vercel.json` routes can only challenge or deny, so a rate-limit rule is set in the dashboard or API.**
+- Reasoning: an edge limit per IP needs no app state and no database (D6 in `docs/plan.md`). It can't stop traffic spread over many IPs.
+- Evidence: [SRC] https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting "Limits" (page updated 2026-08-28); https://vercel.com/docs/vercel-firewall/vercel-waf/rule-configuration "Operators" ("Does not exist"); https://vercel.com/docs/vercel-firewall/vercel-waf/custom-rules "Configuration in vercel.json"; accessed 2026-11-28. (`vendors/sources/vercel-waf-rate-limiting.md`, `vercel-waf-rule-configuration.md`, `vercel-waf-custom-rules.md`)
+
+**KB-F37: Vercel overwrites `X-Forwarded-For` to prevent IP spoofing, and sets `x-vercel-ip-country` to the ISO country code of the requester's IP. The docs don't say whether a client-sent `x-vercel-ip-country` is overwritten.**
+- Reasoning: the app never parses client IPs (the WAF keys on them), and the region gate reads the country header. Whether a client can spoof the country header is checked in build unit B5.
+- Evidence: [SRC] https://vercel.com/docs/headers/request-headers, sections `x-forwarded-for` and `x-vercel-ip-country` (page updated 2025-12-13), accessed 2026-11-28. (`vendors/sources/vercel-request-headers.md`)
