@@ -18,7 +18,7 @@ The first synthesis attempt stopped on a timeout after all three candidate files
 Two limits on independence, stated so nobody reads more into the scores than is there:
 
 - `verdict.md` was already on disk when this synthesis started, and it was read in the same pass as the candidates. The synthesis scores below were set criterion by criterion against `rubric.md` with the candidates open, but they weren't written down before the verdict was read.
-- Candidates A and B both wrote their keyword probe to `/tmp/ss-u6-signs.mjs`, outside their assigned files, and the two runs overwrote each other. The file on disk holds A's patterns. B printed its five patterns inline, and the judge reran them separately and reproduced B's counts (`verdict.md` section 3 item 6). The ranking doesn't depend on those counts: every seat and the judge put the warning-sign feature below the cut or out. This synthesis didn't rerun them and doesn't cite them.
+- Candidates A and B both wrote their keyword probe to `/tmp/ss-u6-signs.mjs`, outside their assigned files, and the two runs overwrote each other. The file on disk holds A's patterns. B printed its five patterns inline, and the judge reran them separately and reproduced B's counts (`verdict.md` section 3 item 6). The ranking doesn't depend on those counts. B did rank the warning-sign feature third, above its cut after three; A and C put it below their cuts, and the judge and this synthesis leave it below the cut because of the false positives the judge found, not because of the match counts. This synthesis didn't rerun the counts and doesn't cite them.
 
 ## Scores
 
