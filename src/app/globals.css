@@ -1,49 +1,332 @@
 @import "tailwindcss";
 
-/* Skeleton styling. The real look is chosen in U5 prototypes. */
+/*
+ * Identity 3, "Talk it over" (approved U5 refinement, docs/research/prototypes/refinement/app.html).
+ * Light is the default. Dark comes from the device (no data-theme) or from the Screen colors
+ * override (data-theme="dark", set before first paint by the script in layout.tsx). The dark
+ * values appear twice because CSS can't share one block between a media query and a selector.
+ */
 :root {
-  --background: #fdfcf9;
-  --foreground: #1c1c1c;
-  --accent: #1d4ed8;
+  color-scheme: light;
+  --paper: #f4f7f6;
+  --surface: #ffffff;
+  --ink: #1b2629;
+  --ink-2: #3b4a4f;
+  --line: #5e6e73;
+  --rule: #c9d3d6;
+  --notice-bg: #e3ecef;
+  --error: #8a2b0c;
+  --focus: #1b2629;
+  --high-bg: #f9e3cf;
+  --high-edge: #9a4a12;
+  --medium-bg: #f6edc4;
+  --medium-edge: #7a6200;
+  --low-bg: #dceedf;
+  --low-edge: #2d6a3e;
+  --none-bg: #e3e9ec;
+  --none-edge: #4a5a62;
+  --on-edge: #ffffff;
+  --brand: #155e63;
+  --brand-hover: #0f4a4e;
+  --brand-soft: #8cc7c4;
+  --on-brand: #ffffff;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: Seravek, "Gill Sans", Calibri, "Trebuchet MS", system-ui, sans-serif;
+  --display-weight: 650;
+  --display-track: 0.01em;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #121a1d;
+    --surface: #1a2428;
+    --ink: #e8eef0;
+    --ink-2: #b6c3c8;
+    --line: #8a9da3;
+    --rule: #34454b;
+    --notice-bg: #1f2d33;
+    --error: #ffb48f;
+    --focus: #e8eef0;
+    --high-bg: #3b2619;
+    --high-edge: #f2a46d;
+    --medium-bg: #342d12;
+    --medium-edge: #e0c45a;
+    --low-bg: #18301f;
+    --low-edge: #84d09a;
+    --none-bg: #222d32;
+    --none-edge: #a9b8bf;
+    --on-edge: #121a1d;
+    --brand: #86d0cc;
+    --brand-hover: #a5dedb;
+    --brand-soft: #3d7c79;
+    --on-brand: #0b2b2d;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #121a1d;
+  --surface: #1a2428;
+  --ink: #e8eef0;
+  --ink-2: #b6c3c8;
+  --line: #8a9da3;
+  --rule: #34454b;
+  --notice-bg: #1f2d33;
+  --error: #ffb48f;
+  --focus: #e8eef0;
+  --high-bg: #3b2619;
+  --high-edge: #f2a46d;
+  --medium-bg: #342d12;
+  --medium-edge: #e0c45a;
+  --low-bg: #18301f;
+  --low-edge: #84d09a;
+  --none-bg: #222d32;
+  --none-edge: #a9b8bf;
+  --on-edge: #121a1d;
+  --brand: #86d0cc;
+  --brand-hover: #a5dedb;
+  --brand-soft: #3d7c79;
+  --on-brand: #0b2b2d;
+}
+
+/* ---------- base: 20 px body, nothing below 18 px ---------- */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
   font-size: 1.25rem;
-  line-height: 1.6;
+  line-height: 1.55;
 }
 
+.shell {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 2rem;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-track);
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 1.875rem;
+}
+
+/* ---------- header and logo ---------- */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin: 0 0 1.25rem;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  color: var(--brand);
+}
+
+/* The name stays on one line at normal sizes and wraps rather than overflowing at 200% text. */
+.logo-word {
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: var(--display-track);
+  font-size: 1.375rem;
+  line-height: 1.2;
+  min-width: 0;
+}
+
+.logo-mark {
+  width: 2.1rem;
+  height: 2.1rem;
+  flex: none;
+  display: block;
+}
+
+.logo-tile {
+  fill: var(--brand);
+}
+
+.logo-back {
+  fill: var(--brand-soft);
+}
+
+.logo-front {
+  fill: var(--paper);
+  stroke: var(--brand);
+  stroke-width: 1.5;
+}
+
+/* ---------- Screen colors control ---------- */
+.colors {
+  margin: 2rem 0 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--rule);
+}
+
+.colors fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.colors legend {
+  font-weight: 650;
+  padding: 0;
+  margin: 0 0 0.5rem;
+}
+
+.seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.seg label {
+  position: relative;
+  margin: 0;
+}
+
+.seg input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.seg span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.3rem 1rem;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 1.125rem;
+}
+
+/* The highlighted pill follows data-theme, which the head script sets before first paint, so it
+   is right before React hydrates and checks the matching radio. */
+:root:not([data-theme]) .seg input[value="device"] + span,
+:root[data-theme="light"] .seg input[value="light"] + span,
+:root[data-theme="dark"] .seg input[value="dark"] + span {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 650;
+}
+
+/* ---------- risk bands (used by the answer screen in B9) ---------- */
+.tone-high {
+  --bg: var(--high-bg);
+  --edge: var(--high-edge);
+}
+
+.tone-medium {
+  --bg: var(--medium-bg);
+  --edge: var(--medium-edge);
+}
+
+.tone-low {
+  --bg: var(--low-bg);
+  --edge: var(--low-edge);
+}
+
+.tone-none {
+  --bg: var(--none-bg);
+  --edge: var(--none-edge);
+}
+
+/* ---------- skeleton form, restyled with the tokens until B8 replaces it ---------- */
 .field {
-  border: 2px solid #6b6b6b;
+  color: var(--ink);
+  background: var(--surface);
+  border: 2px solid var(--line);
   border-radius: 0.5rem;
   padding: 0.75rem;
-  background: #fff;
 }
 
 .button {
-  background: var(--accent);
-  color: #fff;
-  border-radius: 0.5rem;
+  background: var(--brand);
+  color: var(--on-brand);
+  border: 2px solid var(--brand);
+  border-radius: 0.6rem;
   padding: 0.9rem 1.5rem;
-  font-weight: 600;
+  min-height: 3.5rem;
+  font-weight: 650;
   align-self: flex-start;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--brand-hover);
+  border-color: var(--brand-hover);
 }
 
 .button:disabled {
   opacity: 0.6;
 }
 
-.field:focus-visible,
-.button:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
-}
-
 .card {
-  border: 2px solid #d4d0c8;
+  border: 2px solid var(--rule);
   border-radius: 0.75rem;
   padding: 1.5rem;
-  background: #fff;
+  background: var(--surface);
+}
+
+/* ---------- focus rings ---------- */
+.button:focus-visible,
+.seg input:focus-visible + span {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.field:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-color: var(--brand);
+}
+
+/* ---------- motion: only in answer to a tap, none under reduced motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .seg span,
+  .button {
+    transition:
+      background-color 140ms ease-out,
+      border-color 140ms ease-out;
+  }
+
+  /* Added by screen-colors.tsx for 340 ms after someone picks Light or Dark. */
+  html.theme-easing,
+  html.theme-easing * {
+    transition:
+      background-color 300ms ease,
+      color 300ms ease,
+      border-color 300ms ease,
+      fill 300ms ease,
+      stroke 300ms ease !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
