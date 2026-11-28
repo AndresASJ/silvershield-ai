@@ -44,7 +44,7 @@ What happens to a message today:
 - The project uses Gemini's free tier. Google's terms for unpaid use say Google uses what is sent, and the answers, to improve its products, and that human reviewers may read them. Google asks developers not to send sensitive, confidential or personal information. Source: [Gemini API Additional Terms of Service](https://ai.google.dev/gemini-api/terms), "Unpaid Services", effective March 23, 2026. The same terms apply their paid-tier data rules to free use when the developer is in the European Economic Area, Switzerland or the UK. We haven't relied on that exception, so this section describes the less private case.
 - Second Look has no database in use and does not intentionally save pasted messages. When a fallback happens, the server logs the reason and the kind of error (for example a timeout, Gemini's HTTP status, or which answer fields were missing), never the error's text, the message or Gemini's reply. When the output check takes a line out, it logs the field's name only. Vercel's Hobby plan keeps runtime logs for one hour.
 - The output check looks for shapes: a run of three or more digits (dollar amounts aside) or a web address. It misses numbers and addresses written out in words, like "eight seven seven" or "chase dot com". Nothing Gemini writes is ever made into a link, so a miss shows as plain text. It also takes out some harmless lines on purpose: a bare "3,000" without its dollar sign looks like a code. It narrows what a scam message can make the app repeat; it isn't a complete filter.
-- The same terms allow only Gemini's paid tier for apps offered to people in the European Economic Area, Switzerland or the UK. This free-tier demo is for US users, which also matches its US reporting contacts.
+- The same terms allow only Gemini's paid tier for apps offered to people in the European Economic Area, Switzerland or the UK. This free-tier demo is for US users, which also matches its US reporting contacts. So the server reads the country Vercel puts on each request (`x-vercel-ip-country`) and, for the 30 EEA countries, Switzerland and the UK, makes no Gemini call: the person gets fixed safe advice ("Second Look can't check messages sent from your country yet.") with no US contacts (`regionBlocked` in `src/lib/get-guidance.ts`). Only those countries are blocked. Every other country goes through, and so does a request with no country header (local runs, for example).
 
 Gemini limits are per Google Cloud project and shared by every visitor and every test run. On 2026-11-28 AI Studio showed this project's free-tier limits for `gemini-3.5-flash-lite` as 15 requests a minute and 500 a day (the daily count resets at midnight Pacific). Google says limits can change and aren't guaranteed. When a limit is hit, the person gets the safe fallback advice. Notes and sources: `docs/research/notes/r03-gemini-terms-and-limits.md`.
 
@@ -52,7 +52,7 @@ Gemini limits are per Google Cloud project and shared by every visitor and every
 
 ```sh
 npm run typecheck
-npm test                                    # unit tests: advice text, the name rule, what the prompt leaves out, the output check
+npm test                                    # unit tests: advice text, the name rule, what the prompt leaves out, the output check, the region gate (including the real route with no API key)
 npm run check-harness                       # proves the fixture checker catches each defect, using a stub server
 npm run check-fixtures -- <base-url>        # runs the 16 sample messages against a running app
 ```

@@ -12,5 +12,6 @@ export async function POST(request: Request): Promise<Response> {
     );
   }
   const forced = FallbackReason.safeParse(request.headers.get(TEST_FAILURE_HEADER));
-  return Response.json(await getGuidance(parsed.data, forced.success ? forced.data : undefined));
+  const country = request.headers.get("x-vercel-ip-country");
+  return Response.json(await getGuidance(parsed.data, { forced: forced.success ? forced.data : undefined, country }));
 }

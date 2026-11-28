@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { ApiError } from "@google/genai";
-import { describeError, getGuidance, guardAnswer, promptFor } from "./get-guidance.ts";
+import { describeError, getGuidance, guardAnswer, promptFor, regionBlocked } from "./get-guidance.ts";
 import { AiAnswer, FallbackReason, GuidanceRequest, GuidanceResponse } from "./guidance.ts";
 import { contactRecord } from "./playbook.ts";
 
@@ -91,7 +91,7 @@ describe("getGuidance with a forced failure", () => {
   for (const reason of FallbackReason.options) {
     test(`${reason}: a valid fallback with no risk`, async (t) => {
       const log = t.mock.method(console, "error", () => {});
-      const response = await getGuidance(request, reason);
+      const response = await getGuidance(request, { forced: reason });
       assert.deepEqual(GuidanceResponse.parse(response), response);
       assert.equal(response.source, "fallback");
       assert.equal("risk" in response, false);
@@ -104,6 +104,15 @@ describe("getGuidance with a forced failure", () => {
       assert.equal(entry.reason, reason);
       if (entry.error) assert.deepEqual(Object.keys(entry.error).filter((k) => !["name", "status", "issues"].includes(k)), []);
     });
+  }
+});
+
+describe("regionBlocked: the EEA, Switzerland and the UK", () => {
+  for (const country of ["DE", "FR", "IE", "NO", "IS", "LI", "CH", "GB", "de", "gb", "ch"]) {
+    test(`${country} is blocked`, () => assert.equal(regionBlocked(country), true));
+  }
+  for (const country of ["US", "CA", "MX", "us", null, undefined, ""]) {
+    test(`${String(country)} goes through`, () => assert.equal(regionBlocked(country), false));
   }
 });
 

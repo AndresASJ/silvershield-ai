@@ -174,11 +174,29 @@ export function guardAnswer(answer: AiAnswer, helperName: string | undefined): {
   };
 }
 
-export async function getGuidance(request: GuidanceRequest, forced?: FallbackReason): Promise<GuidanceResponse> {
+// Gemini's terms allow only the paid tier for apps offered in the EEA, Switzerland or the
+// UK (KB-F25). The 30 EEA countries (EU 27, Iceland, Liechtenstein, Norway), CH and GB.
+// Every other country, and a request with no country, goes through: the app is for the US.
+const BLOCKED_COUNTRIES = new Set([
+  "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT",
+  "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE",
+  "IS", "LI", "NO",
+  "CH", "GB",
+]);
+
+export function regionBlocked(country: string | null | undefined): boolean {
+  return country != null && BLOCKED_COUNTRIES.has(country.toUpperCase());
+}
+
+// `country` is Vercel's `x-vercel-ip-country`; `forced` is the P6 test hook.
+export async function getGuidance(
+  request: GuidanceRequest,
+  { forced, country }: { forced?: FallbackReason; country?: string | null } = {},
+): Promise<GuidanceResponse> {
   const { helperName } = request.onboarding;
-  if (forced === "region") {
-    console.error(JSON.stringify({ event: "guidance_fallback", reason: forced, forced }));
-    return fallbackResponse(forced, helperName);
+  if (forced === "region" || regionBlocked(country)) {
+    console.error(JSON.stringify({ event: "guidance_fallback", reason: "region", forced: forced ?? null }));
+    return fallbackResponse("region", helperName);
   }
   try {
     const answer = forced ? failAs(forced) : await askGemini(request);
