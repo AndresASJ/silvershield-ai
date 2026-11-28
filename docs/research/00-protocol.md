@@ -20,6 +20,7 @@ Each research area exists to settle specific decisions. Stop researching a decis
 | D4 AI safety | Output schema; prompt injection inside pasted messages; personal data in pastes; Gemini free-tier data use; behavior when Gemini is down or rate-limited | R03 |
 | D5 Go-beyond features | What we build past the baseline, ranked, with a cut line | arena, after R00–R04 |
 | D6 Abuse and cost with no auth | Rate limits, free-tier quotas, whether the free Supabase project is still up when reviewers open it, what "Vercel access" means on Hobby | R04 |
+| D7 Grounding (settled 2026-11-27) | Guidance uses lookup RAG: Gemini classifies the message into a scam type, the server fetches that type's vetted, sourced advice from a curated file and passes it to Gemini to word the answer; an unknown type gets generic safe advice. No RAG in the build process. Vector RAG goes in the README as a next step. Still to prove: run the sample messages with and without the lookup and keep it only if it gives fewer wrong answers | Andres, planning chat |
 
 Research areas, run in this order, one at a time:
 
