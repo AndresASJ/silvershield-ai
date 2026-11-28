@@ -251,8 +251,52 @@ h1 {
   --edge: var(--none-edge);
 }
 
-/* ---------- skeleton form, restyled with the tokens until B8 replaces it ---------- */
+/* ---------- steps: onboarding B and the tightened paste screen (B8) ---------- */
+.top .step {
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--ink-2);
+}
+
+.stage h1 {
+  margin: 0 0 0.75rem;
+}
+
+.stage h1:focus {
+  outline: none;
+}
+
+.stage p {
+  margin: 0 0 1rem;
+}
+
 .field {
+  margin: 0 0 1.25rem;
+}
+
+.stage label {
+  display: block;
+  font-weight: 650;
+  margin: 0 0 0.25rem;
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+.stage .hint {
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin: 0 0 0.5rem;
+}
+
+.stage input[type="text"],
+.stage textarea {
+  display: block;
+  width: 100%;
+  font: inherit;
   color: var(--ink);
   background: var(--surface);
   border: 2px solid var(--line);
@@ -260,26 +304,130 @@ h1 {
   padding: 0.75rem;
 }
 
-.button {
+/* The heading labels the box; it starts short and grows with the text, up to a cap. On short
+   phones the cap is lower, so Get guidance stays in the first view: everything else from the top
+   of the page to the bottom of that button takes about 24rem (374 px at 320x568, measured in B8).
+   Past the cap the box scrolls. */
+.stage textarea {
+  min-height: 7.5rem;
+  max-height: 22rem;
+  max-height: min(22rem, max(7.5rem, 100svh - 24rem));
+  field-sizing: content;
+  resize: vertical;
+}
+
+.stage input[type="text"]:focus-visible,
+.stage textarea:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-color: var(--brand);
+}
+
+.stage [aria-invalid="true"] {
+  border-color: var(--error);
+  border-width: 3px;
+}
+
+.stage .error {
+  color: var(--error);
+  font-weight: 650;
+  margin: 0.5rem 0 0;
+}
+
+.paste .field,
+.paste .reminder {
+  margin-bottom: 1rem;
+}
+
+/* Wraps so Change never runs off the side at 320 px with 200% text. */
+.reminder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: var(--surface);
+  border: 2px solid var(--rule);
+  border-radius: 0.5rem;
+  padding: 0.35rem 0.5rem 0.35rem 1rem;
+  margin: 0 0 1.25rem;
+}
+
+.stage .reminder p {
+  flex: 1 1 9rem;
+  min-width: 0;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.stage .never {
+  font-size: 1.125rem;
+  color: var(--ink-2);
+  margin: 1.25rem 0 0;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  font: inherit;
+  font-weight: 650;
+  min-height: 3.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  text-align: center;
+}
+
+.btn + .btn {
+  margin-top: 0.75rem;
+}
+
+.btn.primary {
   background: var(--brand);
   color: var(--on-brand);
   border: 2px solid var(--brand);
-  border-radius: 0.6rem;
-  padding: 0.9rem 1.5rem;
-  min-height: 3.5rem;
-  font-weight: 650;
-  align-self: flex-start;
 }
 
-.button:hover:not(:disabled) {
+.btn.primary:hover:not([aria-disabled="true"]) {
   background: var(--brand-hover);
   border-color: var(--brand-hover);
 }
 
-.button:disabled {
-  opacity: 0.6;
+.btn.secondary {
+  background: var(--surface);
+  color: var(--brand);
+  border: 2px solid var(--brand);
 }
 
+/* While checking: still focusable, so keyboard focus stays put, but plainly not pressable. */
+.btn[aria-disabled="true"],
+.link[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.75;
+}
+
+/* Pressed feedback that doesn't move anything, for everyone. */
+.btn:active:not([aria-disabled="true"]) {
+  filter: brightness(0.88);
+}
+
+.link {
+  flex: none;
+  font: inherit;
+  background: none;
+  border: 0;
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  padding: 0.4rem 0.25rem;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  cursor: pointer;
+}
+
+/* The skeleton answer card until B9 replaces it. */
 .card {
   border: 2px solid var(--rule);
   border-radius: 0.75rem;
@@ -288,25 +436,39 @@ h1 {
 }
 
 /* ---------- focus rings ---------- */
-.button:focus-visible,
+.btn:focus-visible,
+.link:focus-visible,
 .seg input:focus-visible + span {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
-.field:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-  border-color: var(--brand);
+#answer:focus {
+  outline: none;
 }
 
 /* ---------- motion: only in answer to a tap, none under reduced motion ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .seg span,
-  .button {
+  .btn {
     transition:
       background-color 140ms ease-out,
       border-color 140ms ease-out;
+  }
+
+  /* A new step slides 24 px over 280 ms, only after Next, Skip this, Back or Change. */
+  .enter-fwd > .stage {
+    animation: enter-fwd 280ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+
+  .enter-back > .stage {
+    animation: enter-back 280ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+
+  /* The slide must not add a sideways scrollbar on narrow phones; the clip lasts only as long as the slide. */
+  .flow.enter-fwd,
+  .flow.enter-back {
+    overflow-x: clip;
   }
 
   /* Added by screen-colors.tsx for 340 ms after someone picks Light or Dark. */
@@ -318,6 +480,28 @@ h1 {
       border-color 300ms ease,
       fill 300ms ease,
       stroke 300ms ease !important;
+  }
+}
+
+@keyframes enter-fwd {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes enter-back {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
