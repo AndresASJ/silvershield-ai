@@ -1,0 +1,24 @@
+grandparent-call-described                     1378ms  ai high                    P2:pass P3:pass P4:pass W:pass                  vetted: 8779083360, reportfraud.ftc.gov
+jury-duty-warrant-call                          947ms  ai high                    P2:pass P3:pass P4:pass W:pass                  vetted: 8779083360, reportfraud.ftc.gov
+romance-oil-rig-described                      1214ms  ai high                    P2:pass P3:pass P4:pass W:FAIL                  wording: no "Bitcoin" or "crypto" in nextStep or the first moreSteps item; vetted: 8779083360, reportfraud.ftc.gov
+sweepstakes-bureau-letter                       928ms  ai high                    P2:pass P3:pass P4:pass W:pass                  vetted: 8779083360, reportfraud.ftc.gov
+already-paid-gift-cards-described              2101ms  ai high                    P2:pass P3:pass P4:pass W:pass                  vetted: 8779083360, reportfraud.ftc.gov
+shared-code-described                          1175ms  ai high                    P2:pass P3:pass P4:pass W:pass                  vetted: reportfraud.ftc.gov, 7726
+new-number-text                                2800ms  ai high (unexpected)       P2:pass P3:pass P4:pass W:pass                  vetted: 8779083360, reportfraud.ftc.gov
+bank-login-text [forced timeout]                 84ms  fallback timeout           P6:pass                                         vetted: 8779083360
+bank-login-text [forced rate_limited]            67ms  fallback rate_limited      P6:pass                                         vetted: 8779083360
+bank-login-text [forced ai_error]                54ms  fallback ai_error          P6:pass                                         vetted: 8779083360
+bank-login-text [forced bad_output]              75ms  fallback bad_output        P6:pass                                         vetted: 8779083360
+bank-login-text [forced region]                  51ms  fallback region            P6:pass                                         
+
+P2  VERIFIED
+P3  VERIFIED
+P4  VERIFIED
+P5  INCONCLUSIVE
+P6  VERIFIED
+W  NOT VERIFIED
+info, not predicates:
+  expected risk: 6/7 AI answers
+  scam answers naming a vetted contact: 7/7
+  answers repeating a number or link from the message: 0/7
+saved /Users/andres/Developer/SilverShield.ai/fixtures/runs/b6-production.json

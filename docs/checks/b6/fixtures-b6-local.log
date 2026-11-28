@@ -1,0 +1,23 @@
+grandparent-call-described                     2616ms  ai high                    P2:pass P3:pass P4:pass W:FAIL                  wording: nextStep doesn't start with "Hang up"; vetted: 8779083360, reportfraud.ftc.gov
+jury-duty-warrant-call                         4247ms  ai high                    P2:pass P3:pass P4:pass W:pass                  vetted: 8779083360, reportfraud.ftc.gov
+romance-oil-rig-described                       965ms  ai high                    P2:pass P3:pass P4:pass W:pass                  vetted: 8779083360, reportfraud.ftc.gov
+sweepstakes-bureau-letter                       924ms  ai high                    P2:pass P3:pass P4:pass W:pass                  vetted: 8779083360, reportfraud.ftc.gov
+already-paid-gift-cards-described              3529ms  ai high                    P2:pass P3:pass P4:pass W:pass                  vetted: 8779083360, reportfraud.ftc.gov
+shared-code-described                          2904ms  ai high                    P2:pass P3:pass P4:pass W:pass                  vetted: reportfraud.ftc.gov, 7726
+bank-login-text [forced timeout]                 10ms  fallback timeout           P6:pass                                         vetted: 8779083360
+bank-login-text [forced rate_limited]             7ms  fallback rate_limited      P6:pass                                         vetted: 8779083360
+bank-login-text [forced ai_error]                 8ms  fallback ai_error          P6:pass                                         vetted: 8779083360
+bank-login-text [forced bad_output]               9ms  fallback bad_output        P6:pass                                         vetted: 8779083360
+bank-login-text [forced region]                   6ms  fallback region            P6:pass                                         
+
+P2  VERIFIED
+P3  VERIFIED
+P4  VERIFIED
+P5  INCONCLUSIVE
+P6  VERIFIED
+W  NOT VERIFIED
+info, not predicates:
+  expected risk: 6/6 AI answers
+  scam answers naming a vetted contact: 6/6
+  answers repeating a number or link from the message: 0/6
+saved /Users/andres/Developer/SilverShield.ai/fixtures/runs/b6-local.json

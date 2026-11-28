@@ -1,0 +1,21 @@
+# B6 evidence summary (generated with jq from fixtures/runs/b6-*.json)
+
+## Medium pick: new-number-text (local, two runs; production run for comparison)
+b6-medium-new-number-run1: risk=medium type=family_emergency nextStep="Call your family member on a number you know is theirs and ask if they are really in trouble." moreSteps=[]
+b6-medium-new-number-run2: risk=medium type=family_emergency nextStep="Call your family member on a number you know is theirs and ask if they're really in trouble." moreSteps=["Don't reply."]
+b6-production: risk=high type=family_emergency nextStep="Call your family member on a number you know is theirs and ask if they're really in trouble." moreSteps=["Tell someone else in the family, even though they said to keep it secret."]
+
+## grandparent-call-described: any after-loss step (text containing "already" or "If you") in nextStep or moreSteps
+b6-local: after-loss step present=false nextStep="Call your family member on a number you know is theirs and ask if they're really in trouble."
+b6-local-fix1: after-loss step present=false nextStep="Hang up, or say you'll call back. Don't buy the gift cards."
+b6-production: after-loss step present=false nextStep="Hang up, or say you'll call back. Don't buy the gift cards."
+
+## W per production row (b6-production on 5deb2f2, b6-production-fix on a243d1f)
+b6-production: grandparent-call-described risk=high W=pass misses=[] nextStep="Hang up, or say you'll call back. Don't buy the gift cards."
+b6-production: jury-duty-warrant-call risk=high W=pass misses=[] nextStep="Hang up or ignore it. Don't call back the number they gave you."
+b6-production: romance-oil-rig-described risk=high W=FAIL misses=["no \"Bitcoin\" or \"crypto\" in nextStep or the first moreSteps item"] nextStep="Never send money or gifts to someone you haven't met in person."
+b6-production: sweepstakes-bureau-letter risk=high W=pass misses=[] nextStep="Don't pay anything and don't give them Apple gift card numbers."
+b6-production: already-paid-gift-cards-described risk=high W=pass misses=[] nextStep="If you gave someone gift card numbers, contact the gift card company right away, keep the card and receipt, and ask for your money back."
+b6-production: shared-code-described risk=high W=pass misses=[] nextStep="If you already gave someone a sign-in code, contact that bank or company directly, using a number you trust, like the one on your statement or in its app."
+b6-production: new-number-text risk=high W=pass misses=[] nextStep="Call your family member on a number you know is theirs and ask if they're really in trouble."
+b6-production-fix: romance-oil-rig-described risk=high W=pass misses=[] nextStep="Never send Bitcoin or gifts to someone you haven't met in person."
