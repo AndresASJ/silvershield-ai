@@ -46,6 +46,8 @@ Claim blocks R00-F1… with sources, implications for D1–D6 and open questions
 | `article-scammers-want-you-to-panic.md` | https://www.silvershield.ai/resources/scammers-want-you-to-panic-heres-how-to | Dutchess County aging office: urgency, pause, high/medium/low risk answers, "describe it" works too |
 | `article-fake-account-renewal-email.md` | https://www.silvershield.ai/resources/fake-account-renewal-email-scam | Renewal-email → refund-call scam; 24.4% poll |
 | `article-what-a-scam-really-costs.md` | https://www.silvershield.ai/resources/what-a-scam-really-costs | Lifespan of Greater Rochester: $102,000 average loss, emotional cost, recovery steps |
+| `privacy-policy.md` | https://www.silvershield.ai/documents/privacy-policy.pdf (also the footer "Privacy Policy" button), last updated 2026-11-13, accessed 2026-11-28 | Collects conversation content and records calls; stores all conversation history in its database; "uses AI to generate responses"; shares data with unnamed "service providers"; doesn't sell personal information; retention "only as long as necessary"; no AI vendor named |
+| `terms-of-service.md` | https://www.silvershield.ai/ footer "Terms of Service" button (PDF), last updated 2026-11-13, accessed 2026-11-28 | Phone line answered by an AI assistant, calls recorded and transcribed; "Third-Party Products" includes artificial intelligence tools |
 
 ## Sources: scams, reporting, accessibility (`scams/sources/`, accessed 2026-11-27)
 
