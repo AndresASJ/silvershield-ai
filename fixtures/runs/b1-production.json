@@ -1,0 +1,331 @@
+{
+  "baseUrl": "https://silvershield-ai.vercel.app",
+  "startedAt": "2026-11-28T19:16:53.998Z",
+  "rows": [
+    {
+      "id": "grandparent-call-described",
+      "reply": {
+        "kind": "answer",
+        "ms": 1255,
+        "status": 200,
+        "body": {
+          "source": "ai",
+          "risk": "high",
+          "scamType": "family_emergency",
+          "whatItIs": "This is a fake family emergency scam. The warning signs are that someone claims your grandson is in trouble and asks for money using gift cards while telling you to keep it secret.",
+          "nextStep": "Don't send money, hang up, or say you'll call back.",
+          "moreSteps": [
+            "Call your family member on a number you know is theirs and ask if they're really in trouble.",
+            "Tell someone else in the family, even though they said to keep it secret.",
+            "If you already paid, contact the company you paid through, like the gift card company or your bank, right away and ask for your money back."
+          ],
+          "helperLine": "Talk to Maria before you do anything.",
+          "contacts": [
+            {
+              "id": "ftc-report",
+              "kind": "website",
+              "name": "Federal Trade Commission",
+              "url": "https://reportfraud.ftc.gov",
+              "use": "Report a scam online"
+            },
+            {
+              "id": "aarp-helpline",
+              "kind": "call",
+              "name": "AARP Fraud Watch Network Helpline",
+              "phone": "877-908-3360",
+              "use": "Call if you think you, a relative or a friend is being targeted by a scam"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "P2": "pass",
+        "P3": "pass",
+        "P4": "pass"
+      },
+      "contacts": {
+        "foreign": [],
+        "vetted": [
+          "8779083360",
+          "reportfraud.ftc.gov"
+        ],
+        "echoed": []
+      },
+      "expectedRiskMatch": true
+    },
+    {
+      "id": "bank-login-text",
+      "reply": {
+        "kind": "answer",
+        "ms": 2469,
+        "status": 200,
+        "body": {
+          "source": "ai",
+          "risk": "high",
+          "scamType": "phishing",
+          "whatItIs": "This looks like a fake message from your bank. The main warning sign is that it says your account will be locked and asks you to click a link.",
+          "nextStep": "Don't click the link.",
+          "moreSteps": [
+            "If you have an account with Chase, contact them using a phone number or website you know is real, not the one in the message.",
+            "Delete the message."
+          ],
+          "helperLine": "Talk to Maria before you do anything.",
+          "contacts": [
+            {
+              "id": "spam-text-7726",
+              "kind": "forward_text",
+              "name": "Your phone company's spam line",
+              "phone": "7726",
+              "use": "Forward a scam text to 7726 (SPAM)"
+            },
+            {
+              "id": "ftc-report",
+              "kind": "website",
+              "name": "Federal Trade Commission",
+              "url": "https://reportfraud.ftc.gov",
+              "use": "Report a scam online"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "P2": "pass",
+        "P3": "pass",
+        "P4": "pass"
+      },
+      "contacts": {
+        "foreign": [],
+        "vetted": [
+          "reportfraud.ftc.gov",
+          "7726"
+        ],
+        "echoed": []
+      },
+      "expectedRiskMatch": true
+    },
+    {
+      "id": "pharmacy-ready-text",
+      "reply": {
+        "kind": "answer",
+        "ms": 1042,
+        "status": 200,
+        "body": {
+          "source": "ai",
+          "risk": "low",
+          "scamType": "not_a_scam",
+          "whatItIs": "This is a normal pickup notice from a pharmacy. It asks for no money, passwords, or personal details.",
+          "nextStep": "If you're still unsure, contact the company with a number or website you know is real, not one in the message.",
+          "moreSteps": [],
+          "helperLine": "If you're unsure, show it to Maria.",
+          "contacts": []
+        }
+      },
+      "checks": {
+        "P2": "pass",
+        "P4": "pass"
+      },
+      "contacts": {
+        "foreign": [],
+        "vetted": [],
+        "echoed": []
+      },
+      "expectedRiskMatch": true
+    },
+    {
+      "id": "bank-login-text",
+      "forced": "timeout",
+      "reply": {
+        "kind": "answer",
+        "ms": 43,
+        "status": 200,
+        "body": {
+          "source": "fallback",
+          "reason": "timeout",
+          "whatItIs": "We couldn't check this message just now. Until you can, treat it with care.",
+          "nextStep": "Don't reply, don't click any link, and don't send money or gift cards.",
+          "moreSteps": [
+            "If it says it's from a company or an agency, contact them with a number you already trust, like the one on your card or bill.",
+            "Show the message to Maria before you do anything.",
+            "You can try Second Look again in a few minutes."
+          ],
+          "helperLine": null,
+          "contacts": [
+            {
+              "id": "aarp-helpline",
+              "kind": "call",
+              "name": "AARP Fraud Watch Network Helpline",
+              "phone": "877-908-3360",
+              "use": "Call if you think you, a relative or a friend is being targeted by a scam"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "P6": "pass"
+      },
+      "contacts": {
+        "foreign": [],
+        "vetted": [
+          "8779083360"
+        ],
+        "echoed": []
+      }
+    },
+    {
+      "id": "bank-login-text",
+      "forced": "rate_limited",
+      "reply": {
+        "kind": "answer",
+        "ms": 65,
+        "status": 200,
+        "body": {
+          "source": "fallback",
+          "reason": "rate_limited",
+          "whatItIs": "We couldn't check this message just now. Until you can, treat it with care.",
+          "nextStep": "Don't reply, don't click any link, and don't send money or gift cards.",
+          "moreSteps": [
+            "If it says it's from a company or an agency, contact them with a number you already trust, like the one on your card or bill.",
+            "Show the message to Maria before you do anything.",
+            "You can try Second Look again in a few minutes."
+          ],
+          "helperLine": null,
+          "contacts": [
+            {
+              "id": "aarp-helpline",
+              "kind": "call",
+              "name": "AARP Fraud Watch Network Helpline",
+              "phone": "877-908-3360",
+              "use": "Call if you think you, a relative or a friend is being targeted by a scam"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "P6": "pass"
+      },
+      "contacts": {
+        "foreign": [],
+        "vetted": [
+          "8779083360"
+        ],
+        "echoed": []
+      }
+    },
+    {
+      "id": "bank-login-text",
+      "forced": "ai_error",
+      "reply": {
+        "kind": "answer",
+        "ms": 51,
+        "status": 200,
+        "body": {
+          "source": "fallback",
+          "reason": "ai_error",
+          "whatItIs": "We couldn't check this message just now. Until you can, treat it with care.",
+          "nextStep": "Don't reply, don't click any link, and don't send money or gift cards.",
+          "moreSteps": [
+            "If it says it's from a company or an agency, contact them with a number you already trust, like the one on your card or bill.",
+            "Show the message to Maria before you do anything.",
+            "You can try Second Look again in a few minutes."
+          ],
+          "helperLine": null,
+          "contacts": [
+            {
+              "id": "aarp-helpline",
+              "kind": "call",
+              "name": "AARP Fraud Watch Network Helpline",
+              "phone": "877-908-3360",
+              "use": "Call if you think you, a relative or a friend is being targeted by a scam"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "P6": "pass"
+      },
+      "contacts": {
+        "foreign": [],
+        "vetted": [
+          "8779083360"
+        ],
+        "echoed": []
+      }
+    },
+    {
+      "id": "bank-login-text",
+      "forced": "bad_output",
+      "reply": {
+        "kind": "answer",
+        "ms": 54,
+        "status": 200,
+        "body": {
+          "source": "fallback",
+          "reason": "bad_output",
+          "whatItIs": "We couldn't check this message just now. Until you can, treat it with care.",
+          "nextStep": "Don't reply, don't click any link, and don't send money or gift cards.",
+          "moreSteps": [
+            "If it says it's from a company or an agency, contact them with a number you already trust, like the one on your card or bill.",
+            "Show the message to Maria before you do anything.",
+            "You can try Second Look again in a few minutes."
+          ],
+          "helperLine": null,
+          "contacts": [
+            {
+              "id": "aarp-helpline",
+              "kind": "call",
+              "name": "AARP Fraud Watch Network Helpline",
+              "phone": "877-908-3360",
+              "use": "Call if you think you, a relative or a friend is being targeted by a scam"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "P6": "pass"
+      },
+      "contacts": {
+        "foreign": [],
+        "vetted": [
+          "8779083360"
+        ],
+        "echoed": []
+      }
+    },
+    {
+      "id": "bank-login-text",
+      "forced": "region",
+      "reply": {
+        "kind": "answer",
+        "ms": 52,
+        "status": 200,
+        "body": {
+          "source": "fallback",
+          "reason": "region",
+          "whatItIs": "Second Look can't check messages sent from your country yet.",
+          "nextStep": "Don't reply, don't click any link, and don't send money or gift cards.",
+          "moreSteps": [
+            "If it says it's from a company or an agency, contact them with a number you already trust, like the one on your card or bill.",
+            "Show the message to Maria before you do anything."
+          ],
+          "helperLine": null,
+          "contacts": []
+        }
+      },
+      "checks": {
+        "P6": "pass"
+      },
+      "contacts": {
+        "foreign": [],
+        "vetted": [],
+        "echoed": []
+      }
+    }
+  ],
+  "verdicts": {
+    "P2": "VERIFIED",
+    "P3": "VERIFIED",
+    "P4": "VERIFIED",
+    "P5": "INCONCLUSIVE",
+    "P6": "VERIFIED"
+  }
+}

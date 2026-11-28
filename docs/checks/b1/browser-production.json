@@ -1,0 +1,37 @@
+[
+  {
+    "step": "fresh",
+    "url": "https://silvershield-ai.vercel.app/",
+    "labels": [
+      "Someone you trust, like a son, daughter or friend (you can skip this)",
+      "Paste the message here, or describe it in your own words"
+    ],
+    "fields": 2
+  },
+  {
+    "step": "invalid name",
+    "error": "Use just a first name, like Maria.",
+    "requestsSent": 0
+  },
+  {
+    "step": "forced timeout via header interception (no Gemini call)",
+    "sentOnboarding": {
+      "helperName": "Maria"
+    },
+    "card": "We couldn't check this message just now. Until you can, treat it with care.\n\nDon't reply, don't click any link, and don't send money or gift cards.\n\nIf it says it's from a company or an agency, contact them with a number you already trust, like the one on your card or bill.\nShow the message to Maria before you do anything.\nYou can try Second Look again in a few minutes.\nAARP Fraud Watch Network Helpline\n877-908-3360\nCall if you think you, a relative or a friend is being targeted by a scam"
+  },
+  {
+    "step": "forced region via header interception (no Gemini call)",
+    "sentOnboarding": {
+      "helperName": "Maria"
+    },
+    "card": "Second Look can't check messages sent from your country yet.\n\nDon't reply, don't click any link, and don't send money or gift cards.\n\nIf it says it's from a company or an agency, contact them with a number you already trust, like the one on your card or bill.\nShow the message to Maria before you do anything."
+  },
+  {
+    "step": "REPLAY of b1-production grandparent-call-described (no Gemini call)",
+    "sentOnboarding": {
+      "helperName": "Maria"
+    },
+    "card": "High risk. This is very likely a scam.\n\nThis is a fake family emergency scam. The warning signs are that someone claims your grandson is in trouble and asks for money using gift cards while telling you to keep it secret.\n\nDon't send money, hang up, or say you'll call back.\n\nCall your family member on a number you know is theirs and ask if they're really in trouble.\nTell someone else in the family, even though they said to keep it secret.\nIf you already paid, contact the company you paid through, like the gift card company or your bank, right away and ask for your money back.\n\nTalk to Maria before you do anything.\n\nFederal Trade Commission\nreportfraud.ftc.gov\nReport a scam online\nAARP Fraud Watch Network Helpline\n877-908-3360\nCall if you think you, a relative or a friend is being targeted by a scam"
+  }
+]

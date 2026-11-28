@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testsuite name="helperLine" time="0.001165" disabled="0" errors="0" tests="2" failures="0" skipped="0" hostname="Andress-MBP-2">
+		<testcase name="names Maria" time="0.000481" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/advice.test.ts"/>
+		<testcase name="names someone you trust" time="0.000052" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/advice.test.ts"/>
+	</testsuite>
+	<testsuite name="fallbackAdvice" time="0.001672" disabled="0" errors="0" tests="10" failures="0" skipped="0" hostname="Andress-MBP-2">
+		<testcase name="timeout: makes no risk claim and keeps the safe steps" time="0.000205" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/advice.test.ts"/>
+		<testcase name="rate_limited: makes no risk claim and keeps the safe steps" time="0.000048" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/advice.test.ts"/>
+		<testcase name="ai_error: makes no risk claim and keeps the safe steps" time="0.000046" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/advice.test.ts"/>
+		<testcase name="bad_output: makes no risk claim and keeps the safe steps" time="0.000052" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/advice.test.ts"/>
+		<testcase name="region: makes no risk claim and keeps the safe steps" time="0.000048" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/advice.test.ts"/>
+		<testcase name="timeout: offers the AARP helpline and trying again" time="0.000800" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/advice.test.ts"/>
+		<testcase name="rate_limited: offers the AARP helpline and trying again" time="0.000065" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/advice.test.ts"/>
+		<testcase name="ai_error: offers the AARP helpline and trying again" time="0.000090" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/advice.test.ts"/>
+		<testcase name="bad_output: offers the AARP helpline and trying again" time="0.000054" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/advice.test.ts"/>
+		<testcase name="region: no US contact and no try again" time="0.000062" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/advice.test.ts"/>
+	</testsuite>
+	<testsuite name="contactsFor" time="0.007563" disabled="0" errors="0" tests="2" failures="0" skipped="0" hostname="Andress-MBP-2">
+		<testcase name="every type's contacts are its first two playbook records, without kb or source" time="0.007379" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/advice.test.ts"/>
+		<testcase name="only the AARP and DOJ helplines are phone calls" time="0.000110" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/advice.test.ts"/>
+	</testsuite>
+	<testsuite name="request: the trusted person's name" time="0.003611" disabled="0" errors="0" tests="11" failures="0" skipped="0" hostname="Andress-MBP-2">
+		<testcase name="rejects &amp;quot;Maria 555-0100&amp;quot;" time="0.001337" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="rejects &amp;quot;maria.com&amp;quot;" time="0.000099" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="rejects &amp;quot;J. R.&amp;quot;" time="0.000068" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="rejects &amp;quot;MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM&amp;quot;" time="0.000108" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="rejects &amp;quot;&lt;b>&amp;quot;" time="0.000068" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="accepts &amp;quot;María José&amp;quot;" time="0.000069" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="accepts &amp;quot;O'Neil&amp;quot;" time="0.000065" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="accepts &amp;quot;O’Neil&amp;quot;" time="0.000661" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="accepts &amp;quot;Anne-Marie&amp;quot;" time="0.000084" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="accepts &amp;quot;MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM&amp;quot;" time="0.000112" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="trims, and treats a blank name as no name" time="0.000095" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+	</testsuite>
+	<testsuite name="promptFor" time="0.000984" disabled="0" errors="0" tests="1" failures="0" skipped="0" hostname="Andress-MBP-2">
+		<testcase name="sends the message but not the trusted person's name" time="0.000927" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+	</testsuite>
+	<testsuite name="getGuidance with a forced failure" time="0.003001" disabled="0" errors="0" tests="5" failures="0" skipped="0" hostname="Andress-MBP-2">
+		<testcase name="timeout: a valid fallback with no risk" time="0.001911" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="rate_limited: a valid fallback with no risk" time="0.000137" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="ai_error: a valid fallback with no risk" time="0.000116" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="bad_output: a valid fallback with no risk" time="0.000646" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="region: a valid fallback with no risk" time="0.000078" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+	</testsuite>
+	<!-- tests 31 -->
+	<!-- suites 6 -->
+	<!-- pass 31 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 245.461 -->
+</testsuites>
