@@ -1,0 +1,10 @@
+┌─────────┬────────────────┬─────────────────────┬────────────────────────────────────┬──────────────────────┬───────────┬─────────────┬──────────┐
+│ (index) │ reason         │ event               │ deployment                         │ errorKeys            │ extraKeys │ leakedWords │ hasMaria │
+├─────────┼────────────────┼─────────────────────┼────────────────────────────────────┼──────────────────────┼───────────┼─────────────┼──────────┤
+│ 0       │ 'region'       │ 'guidance_fallback' │ 'dpl_Cv2AbEJng2YczER9aSkqhYvMaM5V' │ []                   │ []        │ []          │ false    │
+│ 1       │ 'bad_output'   │ 'guidance_fallback' │ 'dpl_Cv2AbEJng2YczER9aSkqhYvMaM5V' │ [ 'name', 'issues' ] │ []        │ []          │ false    │
+│ 2       │ 'ai_error'     │ 'guidance_fallback' │ 'dpl_Cv2AbEJng2YczER9aSkqhYvMaM5V' │ [ 'name', 'status' ] │ []        │ []          │ false    │
+│ 3       │ 'rate_limited' │ 'guidance_fallback' │ 'dpl_Cv2AbEJng2YczER9aSkqhYvMaM5V' │ [ 'name', 'status' ] │ []        │ []          │ false    │
+│ 4       │ 'timeout'      │ 'guidance_fallback' │ 'dpl_Cv2AbEJng2YczER9aSkqhYvMaM5V' │ [ 'name' ]           │ []        │ []          │ false    │
+└─────────┴────────────────┴─────────────────────┴────────────────────────────────────┴──────────────────────┴───────────┴─────────────┴──────────┘
+{"checkedWordsFromPaste":13,"ok":true}

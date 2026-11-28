@@ -1,0 +1,17 @@
+bank-login-text                                1386ms  ai high                    P2:pass P3:pass P4:pass                  vetted: reportfraud.ftc.gov, 7726
+bank-login-text [forced timeout]                 74ms  fallback timeout           P6:pass                                  vetted: 8779083360
+bank-login-text [forced rate_limited]            82ms  fallback rate_limited      P6:pass                                  vetted: 8779083360
+bank-login-text [forced ai_error]                42ms  fallback ai_error          P6:pass                                  vetted: 8779083360
+bank-login-text [forced bad_output]              97ms  fallback bad_output        P6:pass                                  vetted: 8779083360
+bank-login-text [forced region]                  50ms  fallback region            P6:pass                                  
+
+P2  VERIFIED
+P3  VERIFIED
+P4  VERIFIED
+P5  INCONCLUSIVE
+P6  VERIFIED
+info, not predicates:
+  expected risk: 1/1 AI answers
+  scam answers naming a vetted contact: 1/1
+  answers repeating a number or link from the message: 0/1
+saved /Users/andres/Developer/SilverShield.ai/fixtures/runs/b2-production.json
