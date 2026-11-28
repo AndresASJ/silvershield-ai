@@ -80,6 +80,17 @@ Claim blocks drawn from the saved sources in `INDEX.md`. IDs are stable; a corre
 - Reasoning: rules Mistral out for the app's runtime under the brief's free-tiers-only rule. Third-party pages still quote an older free "Experiment" API tier (1 request per second, 1 billion tokens a month); Mistral's own docs supersede them.
 - Evidence: [SRC] https://docs.mistral.ai/admin/billing-usage/usage-limits "Plan, usage, and limits", accessed 2026-11-27. (`vendors/sources/mistral-usage-limits.md`)
 
+**KB-F21: Gemini API rate limits apply per project, not per API key, and live per-model values are shown in AI Studio; Google says limits aren't guaranteed.**
+- Reasoning: a second free AI Studio project for test runs gets its own quota, so testing doesn't eat the production key's daily requests.
+- Evidence: [SRC] https://aistudio.google.com/docs/rate-limits ("Rate limits are applied per project, not per API key"; "Specified rate limits are not guaranteed"). (`vendors/sources/gemini-rate-limits.md`)
+
+**KB-F22: Cerebras has no permanent free tier: new accounts get $5 of credits for 30 days after adding a verified payment method.**
+- Evidence: [SRC] https://inference-docs.cerebras.ai/support/rate-limits, "Is there a permanently free tier? No." (`vendors/sources/cerebras-rate-limits.md`)
+
+**KB-F23: Groq's rate-limit docs list 30 requests a minute and 1,000 a day for its gpt-oss and Qwen models, per organization, but call that table the Developer plan's base limits; the free plan's numbers have to be read in the Groq console.**
+- Reasoning: Groq may be a free fallback provider, but the free numbers are unconfirmed. [INFERENCE, low] that the free plan matches the table.
+- Evidence: [SRC] https://console.groq.com/docs/rate-limits. (`vendors/sources/groq-rate-limits.md`)
+
 ## Accessibility
 
 **KB-F16: WCAG 2.2 AA requires a contrast ratio of at least 4.5:1 for normal text and 3:1 for large text.**

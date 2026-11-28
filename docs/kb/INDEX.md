@@ -60,3 +60,6 @@ Tried and not saved: `consumer.ftc.gov/articles/family-emergency-scams` and `con
 | File | URL | Covers |
 |---|---|---|
 | `mistral-usage-limits.md` | https://docs.mistral.ai/admin/billing-usage/usage-limits | Mistral's free mode has no API access; the API needs billing (pay-as-you-go) |
+| `gemini-rate-limits.md` | https://aistudio.google.com/docs/rate-limits | Gemini limits apply per project, not per API key; RPM, TPM and RPD; live values per model in AI Studio |
+| `groq-rate-limits.md` | https://console.groq.com/docs/rate-limits | Groq limits per organization; table lists 30 RPM and 1K RPD for gpt-oss and Qwen models, described as Developer plan base limits |
+| `cerebras-rate-limits.md` | https://inference-docs.cerebras.ai/support/rate-limits | Cerebras has no permanent free tier: $5 trial credits for 30 days, after adding a payment method |
