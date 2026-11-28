@@ -9,6 +9,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --conditions=react-server --test \"src/**/*.test.ts\"",
     "check-fixtures": "node scripts/check-fixtures.ts",
     "check-harness": "node scripts/check-harness.ts"
   },

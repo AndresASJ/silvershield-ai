@@ -21,10 +21,21 @@ export const ScamType = z.enum([
 ]);
 export type ScamType = z.infer<typeof ScamType>;
 
-// Skeleton onboarding. What it really collects is decision D1 (U5).
+// D1: the trusted person's first name. The server writes it into the helper line without
+// the model guard, so the pattern itself keeps digits, periods and markup out. The curly
+// apostrophe is what phone keyboards type for "O'Neil".
+const HELPER_NAME = /^[\p{L}\p{M}][\p{L}\p{M}'’ -]*$/u;
+export const HELPER_NAME_ERROR = "Use just a first name, like Maria.";
+
 export const Onboarding = z.object({
-  firstName: z.string().trim().max(60).optional(),
-  helperName: z.string().trim().max(60).optional(),
+  // A blank name is the same as skipping the question.
+  helperName: z
+    .string()
+    .trim()
+    .max(40, HELPER_NAME_ERROR)
+    .refine((name) => name === "" || HELPER_NAME.test(name), HELPER_NAME_ERROR)
+    .transform((name) => name || undefined)
+    .optional(),
 });
 export type Onboarding = z.infer<typeof Onboarding>;
 
@@ -34,28 +45,51 @@ export const GuidanceRequest = z.object({
 });
 export type GuidanceRequest = z.infer<typeof GuidanceRequest>;
 
-const advice = {
-  whatItIs: z.string().min(1).max(300),
-  nextStep: z.string().min(1).max(200),
-  moreSteps: z.array(z.string().min(1).max(200)).max(3),
-  whoCanHelp: z.string().min(1).max(300),
-};
-
-// What Gemini must return. The length caps keep the first action on a phone screen.
+// What Gemini must return, and nothing else. The length caps keep the first action on a phone screen.
 export const AiAnswer = z.object({
   risk: Risk,
   scamType: ScamType,
-  ...advice,
+  whatItIs: z.string().min(1).max(300),
+  nextStep: z.string().min(1).max(200),
+  moreSteps: z.array(z.string().min(1).max(200)).max(3),
 });
 export type AiAnswer = z.infer<typeof AiAnswer>;
 
-export const FallbackReason = z.enum(["timeout", "rate_limited", "ai_error", "bad_output"]);
+// A vetted contact, copied by the server from docs/kb/scam-playbook.json (contactRecord in playbook.ts).
+// Strict, so a response can't carry fields the playbook record doesn't have.
+export const ContactKind = z.enum(["call", "forward_text", "website"]);
+export type ContactKind = z.infer<typeof ContactKind>;
+
+export const Contact = z.strictObject({
+  id: z.string(),
+  kind: ContactKind,
+  name: z.string(),
+  phone: z.string().optional(),
+  url: z.string().optional(),
+  hours: z.string().optional(),
+  use: z.string(),
+});
+export type Contact = z.infer<typeof Contact>;
+
+const advice = {
+  whatItIs: AiAnswer.shape.whatItIs,
+  nextStep: AiAnswer.shape.nextStep,
+  moreSteps: AiAnswer.shape.moreSteps,
+  // Written by the server from the trusted person's name; null when the steps already name them.
+  helperLine: z.string().min(1).max(200).nullable(),
+  contacts: z.array(Contact).max(2),
+};
+const Advice = z.object(advice);
+export type Advice = z.infer<typeof Advice>;
+
+// "region": the request came from where the free Gemini tier may not be offered (D4, gate added in B5).
+export const FallbackReason = z.enum(["timeout", "rate_limited", "ai_error", "bad_output", "region"]);
 export type FallbackReason = z.infer<typeof FallbackReason>;
 
-// A fallback makes no risk claim: nothing was assessed.
+// A fallback makes no risk claim: nothing was assessed. Strict, so it can't carry a risk field.
 export const GuidanceResponse = z.discriminatedUnion("source", [
-  AiAnswer.extend({ source: z.literal("ai") }),
-  z.object({ source: z.literal("fallback"), reason: FallbackReason, ...advice }),
+  z.strictObject({ source: z.literal("ai"), risk: Risk, scamType: ScamType, ...advice }),
+  z.strictObject({ source: z.literal("fallback"), reason: FallbackReason, ...advice }),
 ]);
 export type GuidanceResponse = z.infer<typeof GuidanceResponse>;
 

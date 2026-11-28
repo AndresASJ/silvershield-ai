@@ -1,27 +1,20 @@
 import "server-only";
 import { ApiError, GoogleGenAI, ThinkingLevel } from "@google/genai";
 import { z } from "zod";
-import {
-  AiAnswer,
-  type FallbackReason,
-  type GuidanceRequest,
-  type GuidanceResponse,
-  type Onboarding,
-  type Risk,
-} from "./guidance";
-import { contact, playbook, playbookType, type PlaybookType } from "./playbook";
+import { contactsFor, fallbackAdvice, helperLine } from "./advice.ts";
+import { AiAnswer, type FallbackReason, type GuidanceRequest, type GuidanceResponse } from "./guidance.ts";
+import { playbook } from "./playbook.ts";
 
 // P2 allows 10 s. On the free tier gemini-3.8-flash took 11-54 s per call, even for "hi";
 // gemini-3.5-flash-lite answered this request in about 1 s (measured 2026-11-27).
 const GEMINI_MODEL = "gemini-3.5-flash-lite";
-// Shared by both calls. Leaves room under the 10 s budget (P2) for the function's own start-up.
+// Leaves room under the 10 s budget (P2) for the function's own start-up.
 const GEMINI_TIMEOUT_MS = 8_000;
 
 // Lookup grounding (D7), one call: the prompt carries every playbook type's vetted advice;
-// Gemini picks the type and words that type's steps. The server writes who can help from
+// Gemini picks the type and words that type's steps. The server adds who can help from
 // the chosen type's contacts, so every phone number and link comes from the playbook (P4).
-const GroundedAnswer = AiAnswer.omit({ whoCanHelp: true });
-const GROUNDED_ANSWER_JSON_SCHEMA = z.toJSONSchema(GroundedAnswer);
+const AI_ANSWER_JSON_SCHEMA = z.toJSONSchema(AiAnswer);
 
 const PLAYBOOK_PROMPT = playbook.types
   .map((t) =>
@@ -85,35 +78,25 @@ async function generate<T>(args: {
   return args.schema.parse(JSON.parse(response.text ?? ""));
 }
 
-function whoCanHelp(advice: PlaybookType, risk: Risk, helperName: string | undefined): string {
-  const person = helperName ?? "someone you trust";
-  const first = risk === "low" ? `If you're unsure, show it to ${person}.` : `Talk to ${person} before you do anything.`;
-  const contacts = advice.contacts.slice(0, 2).map((id) => {
-    const c = contact(id);
-    return c.id === "spam-text-7726" ? `${c.use}.` : `${c.name}: ${c.phone ?? c.url?.replace(/^https?:\/\//, "")}.`;
-  });
-  return [first, ...contacts].join(" ");
+// Everything Gemini receives besides the system instruction: the message alone.
+// The trusted person's name stays on our server (D1, D4).
+export function promptFor({ message }: GuidanceRequest): string {
+  return messageBlock(message).join("\n");
 }
 
-async function askGemini({ onboarding, message }: GuidanceRequest): Promise<AiAnswer> {
-  const answer = await generate({
-    schema: GroundedAnswer,
-    jsonSchema: GROUNDED_ANSWER_JSON_SCHEMA,
+function askGemini(request: GuidanceRequest): Promise<AiAnswer> {
+  return generate({
+    schema: AiAnswer,
+    jsonSchema: AI_ANSWER_JSON_SCHEMA,
     system: SYSTEM_INSTRUCTION,
-    prompt: [
-      `Their first name: ${onboarding.firstName || "not given"}`,
-      `Someone they trust: ${onboarding.helperName || "not given"}`,
-      "",
-      ...messageBlock(message),
-    ].join("\n"),
+    prompt: promptFor(request),
     signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS),
   });
-  return { ...answer, whoCanHelp: whoCanHelp(playbookType(answer.scamType), answer.risk, onboarding.helperName || undefined) };
 }
 
 // Throws the same errors a real failure throws, so a forced failure (P6 test hook)
 // runs through the same classification as a real one.
-function failAs(reason: FallbackReason): never {
+function failAs(reason: Exclude<FallbackReason, "region">): never {
   switch (reason) {
     case "timeout":
       throw new DOMException("This operation was aborted", "AbortError");
@@ -138,31 +121,20 @@ function reasonFor(error: unknown): FallbackReason {
   return "ai_error";
 }
 
-// Safe advice that needs no AI: nobody is left without a next step (P6).
-function fallbackAdvice({ helperName }: Onboarding) {
-  const aarp = contact("aarp-helpline");
-  return {
-    whatItIs: "We couldn't check this message just now. Until you can, treat it with care.",
-    nextStep: "Don't reply, don't click any link, and don't send money or gift cards.",
-    moreSteps: [
-      "If it says it's from a company or an agency, contact them with a number you already trust, like the one on your card or bill.",
-      helperName
-        ? `Show the message to ${helperName} before you do anything.`
-        : "Show the message to someone you trust before you do anything.",
-      "You can try Second Look again in a few minutes.",
-    ],
-    whoCanHelp: `Call the ${aarp.name} at ${aarp.phone}. The call is free.`,
-  };
-}
-
 export async function getGuidance(request: GuidanceRequest, forced?: FallbackReason): Promise<GuidanceResponse> {
+  const { helperName } = request.onboarding;
+  const fallback = (reason: FallbackReason): GuidanceResponse => ({ source: "fallback", reason, ...fallbackAdvice(reason, helperName) });
+  if (forced === "region") {
+    console.error(JSON.stringify({ event: "guidance_fallback", reason: forced, forced }));
+    return fallback(forced);
+  }
   try {
     const answer = forced ? failAs(forced) : await askGemini(request);
-    return { source: "ai", ...answer };
+    return { source: "ai", ...answer, helperLine: helperLine(answer.risk, helperName), contacts: contactsFor(answer.scamType) };
   } catch (error) {
     const reason = reasonFor(error);
     // No message text in logs: people paste personal details.
     console.error(JSON.stringify({ event: "guidance_fallback", reason, forced: forced ?? null, error: String(error).slice(0, 300) }));
-    return { source: "fallback", reason, ...fallbackAdvice(request.onboarding) };
+    return fallback(reason);
   }
 }

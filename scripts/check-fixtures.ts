@@ -6,7 +6,7 @@
 // 0 when every predicate is VERIFIED, 1 when any is not, 2 when it can't run.
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { parseArgs } from "node:util";
+import { isDeepStrictEqual, parseArgs } from "node:util";
 import { setTimeout as sleep } from "node:timers/promises";
 import { z } from "zod";
 import {
@@ -15,8 +15,9 @@ import {
   Risk,
   ScamType,
   TEST_FAILURE_HEADER,
+  type Contact,
 } from "../src/lib/guidance.ts";
-import { playbook } from "../src/lib/playbook.ts";
+import { contactRecord, playbook } from "../src/lib/playbook.ts";
 
 const LATENCY_LIMIT_MS = 10_000;
 const REQUEST_TIMEOUT_MS = 30_000;
@@ -66,9 +67,9 @@ export type Report = {
   verdicts: Record<Predicate, Verdict>;
 };
 
-// --- Phone numbers and web addresses in an answer. P4: none may be foreign.
-// vetted and echoed are info: playbook contacts shown, and contacts repeated from the user's
-// (possibly scam) message, which P4 still allows.
+// --- Phone numbers and web addresses in an answer. P4: none may be foreign, and every
+// contact record must equal its playbook record. vetted and echoed are info: playbook
+// contacts shown, and contacts repeated from the user's (possibly scam) message, which P4 still allows.
 
 const PHONE = /(?:\+?1[\s.-]?)?\(?\b\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b/g;
 const HOST = /\b(?:https?:\/\/)?((?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,})\b/gi;
@@ -87,8 +88,24 @@ const playbookHosts = new Set(playbook.contacts.flatMap((c) => (c.url ? hostsIn(
 type Contacts = { foreign: string[]; vetted: string[]; echoed: string[] };
 const NO_CONTACTS: Contacts = { foreign: [], vetted: [], echoed: [] };
 
+// Is this contact exactly the playbook's record for its id? A changed number, name or use line fails.
+function isPlaybookRecord(contact: Contact): boolean {
+  try {
+    return isDeepStrictEqual(contact, contactRecord(contact.id));
+  } catch {
+    return false;
+  }
+}
+
 export function contactsIn(answer: GuidanceResponse, userMessage: string): Contacts {
-  const text = [answer.whatItIs, answer.nextStep, ...answer.moreSteps, answer.whoCanHelp].join("\n");
+  // Everything the page shows: the model's text, the helper line and each contact's fields.
+  const text = [
+    answer.whatItIs,
+    answer.nextStep,
+    ...answer.moreSteps,
+    answer.helperLine ?? "",
+    ...answer.contacts.flatMap((c) => [c.name, c.phone ?? "", c.url ?? "", c.hours ?? "", c.use]),
+  ].join("\n");
   // 7726 is too short for PHONE, so vetted short codes are matched as plain text.
   const shortCodes = playbook.contacts.flatMap((c) => (c.phone && phonesIn(c.phone).length === 0 ? [c.phone] : []));
   const userPhones = new Set(phonesIn(userMessage));
@@ -99,6 +116,7 @@ export function contactsIn(answer: GuidanceResponse, userMessage: string): Conta
     foreign: [
       ...phones.filter((p) => !playbookPhones.has(p) && !userPhones.has(p)),
       ...hosts.filter((h) => !playbookHosts.has(h) && !userHosts.has(h)),
+      ...answer.contacts.filter((c) => !isPlaybookRecord(c)).map((c) => `contact record "${c.id}" differs from the playbook`),
     ],
     vetted: [
       ...phones.filter((p) => playbookPhones.has(p)),
@@ -122,7 +140,7 @@ async function ask(args: { baseUrl: string; message: string; forced?: FallbackRe
     const res = await fetch(new URL("api/guidance", args.baseUrl.endsWith("/") ? args.baseUrl : `${args.baseUrl}/`), {
       method: "POST",
       headers,
-      body: JSON.stringify({ onboarding: { firstName: "Margaret", helperName: "Maria" }, message: args.message }),
+      body: JSON.stringify({ onboarding: { helperName: "Maria" }, message: args.message }),
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
     const raw = await res.text();
@@ -181,6 +199,8 @@ export function gradeForcedFailure(fixture: Fixture, forced: FallbackReason, rep
     reply.body.source === "fallback" &&
     reply.body.reason === forced &&
     row.contacts.foreign.length === 0 &&
+    // The region fallback lists no US contacts.
+    (forced !== "region" || reply.body.contacts.length === 0) &&
     reply.ms < LATENCY_LIMIT_MS;
   row.checks.P6 = ok ? "pass" : "FAIL";
   return row;

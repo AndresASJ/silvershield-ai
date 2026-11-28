@@ -1,0 +1,55 @@
+import assert from "node:assert/strict";
+import { describe, test } from "node:test";
+import { getGuidance, promptFor } from "./get-guidance.ts";
+import { FallbackReason, GuidanceRequest, GuidanceResponse } from "./guidance.ts";
+
+const MESSAGE = "USPS: Your package is on hold. Pay the $1.99 redelivery fee at https://usps-redelivery-help.com";
+const withHelper = (helperName: unknown) => GuidanceRequest.safeParse({ onboarding: { helperName }, message: MESSAGE });
+
+describe("request: the trusted person's name", () => {
+  for (const name of ["Maria 555-0100", "maria.com", "J. R.", "M".repeat(41), "<b>"]) {
+    test(`rejects ${JSON.stringify(name)}`, () => {
+      assert.equal(withHelper(name).success, false);
+    });
+  }
+
+  // The curly apostrophe is what phone keyboards type.
+  for (const name of ["María José", "O'Neil", "O’Neil", "Anne-Marie", "M".repeat(40)]) {
+    test(`accepts ${JSON.stringify(name)}`, () => {
+      assert.equal(withHelper(name).data?.onboarding.helperName, name);
+    });
+  }
+
+  test("trims, and treats a blank name as no name", () => {
+    assert.equal(withHelper("  Maria  ").data?.onboarding.helperName, "Maria");
+    assert.equal(withHelper("").data?.onboarding.helperName, undefined);
+    assert.equal(withHelper("   ").data?.onboarding.helperName, undefined);
+    assert.equal(GuidanceRequest.safeParse({ onboarding: {}, message: MESSAGE }).data?.onboarding.helperName, undefined);
+  });
+});
+
+describe("promptFor", () => {
+  test("sends the message but not the trusted person's name", () => {
+    const prompt = promptFor(GuidanceRequest.parse({ onboarding: { helperName: "Maria" }, message: MESSAGE }));
+    assert.ok(prompt.includes(MESSAGE));
+    assert.equal(prompt.includes("Maria"), false);
+  });
+});
+
+describe("getGuidance with a forced failure", () => {
+  const request = GuidanceRequest.parse({ onboarding: { helperName: "Maria" }, message: MESSAGE });
+
+  for (const reason of FallbackReason.options) {
+    test(`${reason}: a valid fallback with no risk`, async (t) => {
+      t.mock.method(console, "error", () => {});
+      const response = await getGuidance(request, reason);
+      assert.deepEqual(GuidanceResponse.parse(response), response);
+      assert.equal(response.source, "fallback");
+      assert.equal("risk" in response, false);
+      assert.equal(response.source === "fallback" && response.reason, reason);
+      const ids = response.contacts.map((c) => c.id);
+      assert.deepEqual(ids, reason === "region" ? [] : ["aarp-helpline"]);
+      assert.ok(response.moreSteps.includes("Show the message to Maria before you do anything."));
+    });
+  }
+});

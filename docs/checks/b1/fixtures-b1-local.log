@@ -1,0 +1,19 @@
+grandparent-call-described                     2330ms  ai high                    P2:pass P3:pass P4:pass                  vetted: 8779083360, reportfraud.ftc.gov
+bank-login-text                                2210ms  ai high                    P2:pass P3:pass P4:pass                  vetted: reportfraud.ftc.gov, 7726
+pharmacy-ready-text                             820ms  ai low                     P2:pass P4:pass                          
+bank-login-text [forced timeout]                 15ms  fallback timeout           P6:pass                                  vetted: 8779083360
+bank-login-text [forced rate_limited]            13ms  fallback rate_limited      P6:pass                                  vetted: 8779083360
+bank-login-text [forced ai_error]                 8ms  fallback ai_error          P6:pass                                  vetted: 8779083360
+bank-login-text [forced bad_output]               7ms  fallback bad_output        P6:pass                                  vetted: 8779083360
+bank-login-text [forced region]                   6ms  fallback region            P6:pass                                  
+
+P2  VERIFIED
+P3  VERIFIED
+P4  VERIFIED
+P5  INCONCLUSIVE
+P6  VERIFIED
+info, not predicates:
+  expected risk: 3/3 AI answers
+  scam answers naming a vetted contact: 2/2
+  answers repeating a number or link from the message: 0/3
+saved /Users/andres/Developer/SilverShield.ai/fixtures/runs/b1-local.json

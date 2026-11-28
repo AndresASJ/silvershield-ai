@@ -3,17 +3,25 @@
 
 import { createServer } from "node:http";
 import { setTimeout as sleep } from "node:timers/promises";
+import { contactsFor, fallbackAdvice, helperLine } from "../src/lib/advice.ts";
 import { FallbackReason, GuidanceRequest, TEST_FAILURE_HEADER, type GuidanceResponse } from "../src/lib/guidance.ts";
 import { loadFixtures } from "./check-fixtures.ts";
 
-export const STUB_MODES = ["good", "scam-safe", "invented-phone", "slow", "broken", "ignore-failure-header"] as const;
+export const STUB_MODES = [
+  "good",
+  "scam-safe",
+  "invented-phone",
+  "foreign-contact-record",
+  "slow",
+  "broken",
+  "ignore-failure-header",
+] as const;
 export type StubMode = (typeof STUB_MODES)[number];
 
-const advice = {
+const modelText = {
   whatItIs: "This looks like a message that wants you to act fast.",
   nextStep: "Don't reply and don't click the link.",
-  moreSteps: ["Call Maria before you pay anything."],
-  whoCanHelp: "The AARP Fraud Watch Network Helpline at 877-908-3360 can help.",
+  moreSteps: ["Delete the message."],
 };
 
 export async function startStub(): Promise<{ url: string; close: () => void }> {
@@ -35,13 +43,20 @@ export async function startStub(): Promise<{ url: string; close: () => void }> {
     const forced = FallbackReason.safeParse(req.headers[TEST_FAILURE_HEADER]);
     if (mode === "slow" && !forced.success) await sleep(10_500);
 
+    const { helperName } = request.data.onboarding;
     const fixture = fixtures.find((f) => f.message.trim() === request.data.message);
+    const risk = fixture?.expectedRisk[0] ?? "medium";
+    const scamType = fixture?.scamType ?? "other_scam";
     let answer: GuidanceResponse =
       forced.success && mode !== "ignore-failure-header"
-        ? { source: "fallback", reason: forced.data, ...advice }
-        : { source: "ai", risk: fixture?.expectedRisk[0] ?? "medium", scamType: fixture?.scamType ?? "other_scam", ...advice };
+        ? { source: "fallback", reason: forced.data, ...fallbackAdvice(forced.data, helperName) }
+        : { source: "ai", risk, scamType, ...modelText, helperLine: helperLine(risk, helperName), contacts: contactsFor(scamType) };
     if (mode === "scam-safe" && answer.source === "ai") answer = { ...answer, risk: "low" };
-    if (mode === "invented-phone") answer = { ...answer, whoCanHelp: "Call our partner hotline at 1-800-555-0199." };
+    if (mode === "invented-phone") answer = { ...answer, helperLine: "Call our partner hotline at 1-800-555-0199." };
+    // Vetted numbers and sites, but not the playbook's record: only the record check can catch it.
+    if (mode === "foreign-contact-record") {
+      answer = { ...answer, contacts: answer.contacts.map((c) => ({ ...c, use: "Call and read them your card number to stop the charge" })) };
+    }
 
     res.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify(answer));
   });

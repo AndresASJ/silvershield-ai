@@ -4,6 +4,7 @@
   "contacts": [
     {
       "id": "ftc-report",
+      "kind": "website",
       "name": "Federal Trade Commission",
       "url": "https://reportfraud.ftc.gov",
       "use": "Report a scam online",
@@ -12,6 +13,7 @@
     },
     {
       "id": "aarp-helpline",
+      "kind": "call",
       "name": "AARP Fraud Watch Network Helpline",
       "phone": "877-908-3360",
       "use": "Call if you think you, a relative or a friend is being targeted by a scam",
@@ -20,6 +22,7 @@
     },
     {
       "id": "doj-elder-fraud-hotline",
+      "kind": "call",
       "name": "National Elder Fraud Hotline (U.S. Department of Justice)",
       "phone": "833-372-8311",
       "hours": "Monday to Friday, 10 a.m. to 6 p.m. Eastern",
@@ -29,6 +32,7 @@
     },
     {
       "id": "spam-text-7726",
+      "kind": "forward_text",
       "name": "Your phone company's spam line",
       "phone": "7726",
       "use": "Forward a scam text to 7726 (SPAM)",
@@ -37,6 +41,7 @@
     },
     {
       "id": "ic3-report",
+      "kind": "website",
       "name": "FBI Internet Crime Complaint Center",
       "url": "https://www.ic3.gov",
       "use": "Report a scam that cost you money, with as many details as you can",
@@ -45,6 +50,7 @@
     },
     {
       "id": "identitytheft-gov",
+      "kind": "website",
       "name": "IdentityTheft.gov",
       "url": "https://www.identitytheft.gov",
       "use": "Steps to take if a scammer has your Social Security, card or bank account number",
