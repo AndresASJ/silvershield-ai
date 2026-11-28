@@ -2,7 +2,7 @@
 
 Throwaway HTML, like the rest of `docs/research/prototypes/`. Nothing here is imported into `src/`. Nothing calls `/api/guidance`, Gemini or any other service, and nothing is stored in the browser.
 
-Status: Andres chose onboarding B and guidance A on 2026-11-28 and asked for a stronger logo, a livelier feel and dark mode. This folder compares three identity directions inside those two screens. The identity choice is his. The recommendation below is not an approval, and the two layout changes marked "proposal" were not approved either.
+Status: Andres chose onboarding B and guidance A on 2026-11-28 and asked for a stronger logo, a livelier feel and dark mode. This folder compares three identity directions inside those two screens. After reviewing it, Andres chose **Identity 3, Talk it over**, the tightened paste screen and compact A, including its closing line (2026-11-28). The recommendation below is kept as the record of what was proposed.
 
 ## Open it
 
@@ -48,13 +48,15 @@ Each direction sets the logo, the brand color used by buttons, links and contact
 | For it | The symbol works alone at icon size. Keeps the blue the chosen prototypes used | The calmest of the three. Nothing in it can be mistaken for a button or a badge. The serif headings make the answer read like a note from a person | Puts the trusted person, the field with the strongest evidence (R01-F7), into the mark. The tile works as an app icon |
 | Against it | Reads like a generic document icon. The fold and the back note are faint in light mode (2.06:1) and disappear below about 24 px | No symbol for a browser tab or home-screen icon, so the build needs a small mark later. The serif depends on the system | Speech bubbles are the usual chat-app icon, so it can suggest a texting service. The tile is the heaviest thing in the header. Teal is the brand color closest to the green used for low risk |
 
-### Recommendation (pending Andres's choice)
+### Recommendation (before Andres's choice)
 
 **2. Underlined.** The app's job is to slow someone down, and this is the only direction with no symbol to decode. The serif heading face is where the identity shows, and body text stays in the system sans at 18 px or more. The serif headings also bring back some of the calm-note feel from guidance B without changing A's labeled sections. Aubergine sits further from the risk colors than teal does.
 
 The cost is a missing symbol. A browser tab and a home-screen icon need one, so the build would add a small "S" with the same double rule. That mark has not been drawn or tested here. If Andres wants a symbol now, 1. Two notes is the safer second choice. Its colors already match every screen he has seen.
 
 These are judgments from the screenshots. Contrast, size and reflow pass for all three directions (see Measured results), so the measurements don't separate them.
+
+**Andres's choice: Identity 3, Talk it over.** It wasn't the recommendation. Its costs, listed in the table above, become build checks: the teal brand must stay distinct from the low-risk green, and the tile is the heaviest thing in the header. The low answer always says "Low risk." in words, so color is never the only signal.
 
 ## What changed inside B and A
 
@@ -158,8 +160,8 @@ At 320x568 the next step of the high and AI-unavailable answers is above the fol
 
 ## Carry to the build (U7)
 
-- The identity choice, and if it is Identity 2, a small symbol for the browser tab and home screen.
-- Whether to adopt the tightened paste screen and compact A. Andres has seen these as proposals only.
+- Build Identity 3, Talk it over: the speech-bubble tile, deep teal `#155e63` (dark `#86d0cc`) and a humanist sans for headings. The tile doubles as the browser tab and home-screen icon. Check that the teal brand and the low-risk green (`#2d6a3e` edge, `#dceedf` band) read as different colors on a real phone. Seravek is an Apple font, so check the heading fallback on Android and Windows.
+- Adopt the tightened paste screen and compact A with "You did the right thing by checking." (chosen by Andres). The build should measure **Get guidance** after a real paste, not only on an empty screen.
 - Persisting **Screen colors** across visits needs storage, and that is a D3 persistence question. The prototype deliberately forgets the choice on reload.
 - A calm, static waiting message for the real request (R02-F6).
 - Privacy is unchanged by this pass. The notice still describes the deployed app: the message and the trusted person's name go to Gemini's free tier, Google may use them, and people at Google may read them. Removing names from the prompt, error-log snippets, personal data in pastes and regional availability remain U7 release decisions (R03-F1, R03-F6, R03-F8).

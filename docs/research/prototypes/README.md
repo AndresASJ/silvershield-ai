@@ -96,7 +96,7 @@ These are judgments from the screenshots, not measurements.
 - Change 2: take B's closing line, "You did the right thing by checking." (voice.md rule 5).
 - Tradeoff: B is calmer and kept its action above the fold everywhere except text at 200%. C keeps the action visible even there. Andres may weigh feel over scanning.
 
-**Andres's choice (2026-11-28): onboarding B, guidance A.** He then asked for a stronger logo, a livelier feel and dark mode. Those are compared in [`refinement/`](refinement/README.md), inside B and A, with the original files here left as they were.
+**Andres's choice (2026-11-28): onboarding B, guidance A.** He then asked for a stronger logo, a livelier feel and dark mode. Those are compared in [`refinement/`](refinement/README.md), inside B and A, with the original files here left as they were. From the refinement he chose Identity 3 (Talk it over), the tightened paste screen and compact A, which drops the scale and adds the closing line.
 
 ## Carry to U6 and U7
 
