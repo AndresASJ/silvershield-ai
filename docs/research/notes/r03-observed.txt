@@ -1,0 +1,17 @@
+# R03 observed account limits, 2026-11-28 (read-only view, no settings changed)
+
+Page: https://aistudio.google.com/rate-limit?timeRange=last-28-days&project=gen-lang-client-0588481853
+Viewed in a Chromium browser, signed in to the Google account that owns the project. Account name and email omitted here.
+Header: "Gemini API Rate Limit" / "Free tier" / Project: silvershield-ai / Time Range: 28 Days
+Banner: "You have reached a rate limit. Set up billing to increase your limits and unblock your work."
+Table "Rate limits by model" ("Peak usage per model compared to its limit over the last 28 days"; "Usage data may take up to 15 minutes to update."):
+
+| Model                 | Category         | RPM (peak / limit) | TPM (peak / limit) | RPD (peak / limit) |
+|-----------------------|------------------|--------------------|--------------------|--------------------|
+| Gemini 3.5 Flash Lite | Text-out models  | 20 / 15            | 26.58K / 250K      | 170 / 500          |
+| Gemini 3.8 Flash      | Text-out models  | 3 / 5              | 78 / 250K          | 13 / 20            |
+| Gemini 3.6 Flash      | Text-out models  | 2 / 5              | 37 / 250K          | 2 / 20             |
+| Genie 4               | Multi-modal      | 0 / 0              | 0 / 0              | 0 / 0              |
+
+Read: the peak RPM for 3.5 Flash Lite (20) is above its limit (15), so at least one minute in the window was rate limited.
+The banner is consistent with that. Peak RPD (170) stayed under 500.

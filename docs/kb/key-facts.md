@@ -96,3 +96,44 @@ Claim blocks drawn from the saved sources in `INDEX.md`. IDs are stable; a corre
 **KB-F16: WCAG 2.2 AA requires a contrast ratio of at least 4.5:1 for normal text and 3:1 for large text.**
 - Reasoning: the floor for P7; older eyes may need more.
 - Evidence: [SRC] https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html, SC 1.4.3. (`wcag22-contrast-minimum.md`)
+
+## Added in U4 (2026-11-28)
+
+Full reasoning and options for each of these are in the notes file named in the claim.
+
+**KB-F24: On Gemini's unpaid tier, Google uses prompts and responses to improve its products, human reviewers may read them, and Google asks developers not to submit sensitive, confidential or personal information. Our project is on the unpaid tier.**
+- Evidence: [SRC] https://ai.google.dev/gemini-api/terms, "Unpaid Services" > "How Google Uses Your Data", effective 2026-03-23, accessed 2026-11-28. (`vendors/sources/gemini-api-terms.md`) [EXP] AI Studio shows project `silvershield-ai` as "Free tier", 2026-11-28 (`docs/research/notes/r03-observed.txt`). Notes: R03-F1, R03-F2.
+
+**KB-F25: Apps offered to users in the EEA, Switzerland or the UK may use only Gemini's paid tier.**
+- Evidence: [SRC] same terms, "Use Restrictions". Notes: R03-F3.
+
+**KB-F26: Observed 2026-11-28: the project's free-tier limits for Gemini 3.5 Flash-Lite are 15 requests a minute, 250K input tokens a minute and 500 requests a day; peak use over 28 days was 20 a minute (over the limit) and 170 a day.**
+- Reasoning: an account observation on one date, not a published limit. Google says limits aren't guaranteed (KB-F21). Daily counts reset at midnight Pacific.
+- Evidence: [EXP] read-only view of https://aistudio.google.com/rate-limit (`docs/research/notes/r03-observed.txt`). [SRC] https://ai.google.dev/gemini-api/docs/rate-limits, "How rate limits work". Notes: R03-F9, R03-F10.
+
+**KB-F27: Supabase pauses Free plan projects after about a week of low database activity and lets the owner restore them from the dashboard for up to a year; paid plans are never paused. Free projects get no automatic backups.**
+- Evidence: [SRC] https://supabase.com/docs/guides/platform/free-project-pausing; https://supabase.com/pricing feature table; accessed 2026-11-28. (`vendors/sources/supabase-free-project-pausing.md`, `supabase-pricing.md`) Notes: R04-F1 to R04-F3.
+
+**KB-F28: Vercel Standard Protection (all plans) requires a Vercel login for every deployment URL except production domains. Our project uses it: the production URL is public and per-deployment URLs redirect to Vercel login.**
+- Evidence: [SRC] https://vercel.com/docs/deployment-protection, "Standard Protection", accessed 2026-11-28. [EXP] `vercel api /v9/projects/silvershield-ai` and `curl` status codes, 2026-11-28 (`docs/research/notes/r04-observed.txt`). Notes: R04-F5, R04-F8.
+
+**KB-F29: Vercel Hobby has no team members or roles, allows one approved external user for protected deployments, offers Shareable Links but not Password Protection, and keeps runtime logs for one hour.**
+- Evidence: [SRC] https://vercel.com/docs/plans/hobby comparison table; https://vercel.com/docs/deployment-protection/methods-to-protect-deployments/vercel-authentication, "Access requests"; accessed 2026-11-28. Notes: R04-F6, R04-F7.
+
+**KB-F30: For people 60+, scams that start with a phone call have the highest median loss ($3,000, against $599 on social media), and people 80+ report the most losses from calls.**
+- Evidence: [SRC] FTC, Protecting Older Consumers 2025–2026, pp. 27–28, https://www.govinfo.gov/content/pkg/CMR-FT1-00203240/pdf/CMR-FT1-00203240.pdf, accessed 2026-11-28. (`scams/sources/ftc-protecting-older-consumers-2025-2026.md`) Notes: R01-F3.
+
+**KB-F31: People 60+ are more likely than younger adults to report losing money to tech support (+324%), prize and lottery (+112%), romance (+48%), government impersonation (+15%) and friend-or-family impersonation (+15%) scams.**
+- Evidence: [SRC] same report, pp. 24–25. Notes: R01-F2.
+
+**KB-F32: Bank transfers and cryptocurrency carry the largest total losses for people 60+; gift cards are their most frequent payment method on tech support, romance, family-impersonation and prize scams.**
+- Evidence: [SRC] same report, p. 29. Notes: R01-F4.
+
+**KB-F33: Scammers keep older adults on the phone, coach them on what to tell the bank, and tell them not to speak to friends or family.**
+- Evidence: [SRC] same report, pp. 32–33. Notes: R01-F7.
+
+**KB-F34: WCAG 2.2 AA needs pointer targets of at least 24 by 24 CSS pixels (AAA: 44 by 44) and text that resizes to 200% without loss; WCAG sets no minimum font size.**
+- Evidence: [SRC] https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html (SC 2.5.8); https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html (SC 1.4.4); accessed 2026-11-28. Notes: R02-F2, R02-F3.
+
+**KB-F35: 79% of US adults 65+ own a smartphone and 14% own only a basic cellphone (Pew, survey Jan–June 2026).**
+- Evidence: [SRC] https://www.pewresearch.org/internet/fact-sheet/mobile/, accessed 2026-11-28. (`scams/sources/pew-mobile-fact-sheet.md`) Notes: R02-F7.

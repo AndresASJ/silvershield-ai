@@ -12,11 +12,24 @@ Rules:
 
 | File | What it holds | Status |
 |---|---|---|
-| `key-facts.md` | Facts from the saved sources as claim blocks (KB-F1…): what SilverShield does and how it talks, elder-fraud numbers, verified reporting contacts | started 2026-11-27 |
+| `key-facts.md` | Facts from the saved sources as claim blocks (KB-F1…): what SilverShield does and how it talks, elder-fraud numbers, verified reporting contacts; KB-F24–F35 added in U4 (Gemini terms and limits, Supabase, Vercel, FTC 2025 data, WCAG sizes, phone ownership) | started 2026-11-27; U4 additions 2026-11-28 |
 | `vision.md` | Who the app is for, how it must feel, what we won't build | written 2026-11-27; name still open |
-| `users.md` | Older adults' reading needs, fears, how scams reach them | U4 (R01, R02) |
-| `voice.md` | How the app talks: tone, words to use and avoid, sample sentences | U4, from KB-F1–F6 |
+| `users.md` | Who checks a message, how scams reach them, what they need from the screen, evidence for each onboarding field | written 2026-11-28 (U4, from R00–R02) |
+| `voice.md` | How the app talks: rules, words to use and avoid, sample sentences, privacy line | written 2026-11-28 (U4, from KB-F1–F6 and R00–R03) |
 | `scam-playbook.json` | Contacts plus 11 scam types (matching `ScamType` in `src/lib/guidance.ts`): warning signs, vetted steps, what to do if already caught, which contacts apply, each sourced. The app's lookup RAG reads this same file | types written 2026-11-27 (U3 prep) |
+
+## Research notes (`docs/research/notes/`, U4, 2026-11-28)
+
+Claim blocks R00-F1… with sources, implications for D1–D6 and open questions. The two `*-observed.txt` files hold read-only account observations.
+
+| File | Covers |
+|---|---|
+| `r00-silvershield.md` | Who SilverShield serves, shame-free tone, "we will never" lines, describe-it input |
+| `r01-scams-and-advice.md` | Costliest scams for 60+, phone vs text vs social, payment methods, advice that prevents a loss |
+| `r02-accessibility.md` | Older readers' needs, WCAG sizes, motion, forms, phone ownership |
+| `r03-gemini-terms-and-limits.md` | Gemini free-tier data use, EEA/UK rule, what the app sends, observed limits |
+| `r04-supabase-and-vercel.md` | Supabase pausing, Vercel protection and Hobby access, D3 options |
+| `r03-observed.txt`, `r04-observed.txt` | AI Studio rate-limit table; Vercel protection settings, URL status codes, Supabase status |
 
 ## Sources: SilverShield (`silvershield/sources/`, accessed 2026-11-27)
 
@@ -53,6 +66,19 @@ Rules:
 | `ftc-verification-code-alert.md` | https://consumer.ftc.gov/consumer-alerts/2024/03/whats-verification-code-why-would-someone-ask-me-it | Sign-in (verification) codes: never share one; anyone who asks is a scammer |
 | `wcag22-contrast-minimum.md` | https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html | WCAG 2.2 SC 1.4.3 contrast |
 
+Added in U4, accessed 2026-11-28:
+
+| File | URL | Covers |
+|---|---|---|
+| `ftc-protecting-older-consumers-2025-2026.md` | https://www.govinfo.gov/content/pkg/CMR-FT1-00203240/pdf/CMR-FT1-00203240.pdf (landing page https://www.ftc.gov/reports/protecting-older-consumers-2025-2026-report-federal-trade-commission) | FTC report to Congress, Oct 2026: 2025 Sentinel data for 60+ by fraud type, contact method, payment method; FTC impersonator accounts. PDF text; cite printed page numbers |
+| `ftc-older-consumers-2026-press-release.md` | https://www.ftc.gov/news-events/news/press-releases/2026/10/ftc-issues-annual-report-congress-agencys-actions-protect-older-adults | Press release summarising the report |
+| `wai-older-users.md` | https://www.w3.org/WAI/older-users/ | Age-related impairments; WCAG covers most older-user needs |
+| `wai-developing-for-older-people.md` | https://www.w3.org/WAI/older-users/developing/ | WCAG criteria and techniques mapped to older users' needs |
+| `wai-age-literature-review.md` | https://www.w3.org/TR/wai-age-literature/ | Literature review, W3C Working Draft 14 May 2008: font size, forms, personal questions |
+| `wcag22-target-size-minimum.md` | https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html | SC 2.5.8 (24 px), mentions 2.5.5 (44 px) |
+| `wcag22-resize-text.md` | https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html | SC 1.4.4, 200% resize |
+| `pew-mobile-fact-sheet.md` | https://www.pewresearch.org/internet/fact-sheet/mobile/ | Cellphone and smartphone ownership and dependency by age, 2026 |
+
 Tried and not saved: `consumer.ftc.gov/articles/family-emergency-scams` and `consumer.ftc.gov/features/imposters` (no usable content), `reportfraud.ftc.gov` (JavaScript app; cite the URL only).
 
 ## Sources: vendors (`vendors/sources/`, accessed 2026-11-27)
@@ -63,3 +89,21 @@ Tried and not saved: `consumer.ftc.gov/articles/family-emergency-scams` and `con
 | `gemini-rate-limits.md` | https://aistudio.google.com/docs/rate-limits | Gemini limits apply per project, not per API key; RPM, TPM and RPD; live values per model in AI Studio |
 | `groq-rate-limits.md` | https://console.groq.com/docs/rate-limits | Groq limits per organization; table lists 30 RPM and 1K RPD for gpt-oss and Qwen models, described as Developer plan base limits |
 | `cerebras-rate-limits.md` | https://inference-docs.cerebras.ai/support/rate-limits | Cerebras has no permanent free tier: $5 trial credits for 30 days, after adding a payment method |
+
+Added in U4, accessed 2026-11-28:
+
+| File | URL | Covers |
+|---|---|---|
+| `gemini-api-terms.md` | https://ai.google.dev/gemini-api/terms (served from https://aistudio.google.com/docs/terms) | Gemini API Additional Terms, effective 2026-03-23: unpaid vs paid data use, human review, EEA/CH/UK paid-only, age rule |
+| `gemini-pricing.md` | https://ai.google.dev/gemini-api/docs/pricing | Per-model free vs paid; "Used to improve our products" row |
+| `gemini-rate-limits-full.md` | https://ai.google.dev/gemini-api/docs/rate-limits | Full rate-limit page: per project, RPD resets midnight Pacific, usage tiers, where to see live limits |
+| `gemini-logs-datasets.md` | https://aistudio.google.com/docs/logs-datasets | AI Studio request logs: paid tier only, 55-day default retention |
+| `gemini-logs-policy.md` | https://aistudio.google.com/docs/logs-policy | Data logging and sharing policy |
+| `gemini-available-regions.md` | https://aistudio.google.com/docs/available-regions | Countries where the API is offered |
+| `supabase-free-project-pausing.md` | https://supabase.com/docs/guides/platform/free-project-pausing | Pausing after a week of low activity, warning emails, one-year restore |
+| `supabase-pricing.md` | https://supabase.com/pricing (excerpt via https://supabase.com/llms-full.txt) | Free plan limits, pausing row, no backups on Free |
+| `supabase-billing.md` | https://supabase.com/docs/guides/platform/billing-on-supabase | Free plan project limit and usage quotas |
+| `vercel-deployment-protection.md` | https://vercel.com/docs/deployment-protection | Standard Protection, All Deployments, Password Protection pricing |
+| `vercel-authentication.md` | https://vercel.com/docs/deployment-protection/methods-to-protect-deployments/vercel-authentication | Who can open protected deployments; Hobby one external user |
+| `vercel-bypass-protection.md` | https://vercel.com/docs/deployment-protection/methods-to-bypass-deployment-protection | Shareable Links, bypass for automation, exceptions |
+| `vercel-hobby-plan.md` | https://vercel.com/docs/plans/hobby | Hobby vs Pro: no team collaboration, 1-hour runtime logs |

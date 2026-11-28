@@ -1,0 +1,25 @@
+# R04 observed configuration, 2026-11-28 (read-only checks)
+
+$ vercel api /v9/projects/silvershield-ai | jq {ssoProtection,passwordProtection,trustedIps,protectionBypass,optionsAllowlist}
+{
+  "ssoProtection": {
+    "deploymentType": "all_except_custom_domains"
+  },
+  "passwordProtection": null,
+  "trustedIps": null,
+  "protectionBypass": null,
+  "optionsAllowlist": null
+}
+
+$ curl -s -o /dev/null -w "%{http_code} %{redirect_url}" <url>
+https://silvershield-ai.vercel.app/ 200 
+https://silvershield-95nrq4w6f-asj17.vercel.app/ 302 https://vercel.com/sso-api?url=https%3A%2F%2Fsilvershield-95nrq4w6f-asj17.vercel.app%2F&nonce=…
+https://silvershield-ai-git-main-asj17.vercel.app/ 302 https://vercel.com/sso-api?url=https%3A%2F%2Fsilvershield-ai-git-main-asj17.vercel.app%2F&nonce=…
+
+$ supabase projects list -o json | jq (name, region, status, created_at)
+{
+  "name": "silvershield-ai",
+  "region": "us-east-1",
+  "status": "ACTIVE_HEALTHY",
+  "created_at": "2026-11-27T22:21:59.931829Z"
+}
