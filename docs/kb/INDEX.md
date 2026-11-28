@@ -13,7 +13,7 @@ Rules:
 | File | What it holds | Status |
 |---|---|---|
 | `key-facts.md` | Facts from the saved sources as claim blocks (KB-F1…): what SilverShield does and how it talks, elder-fraud numbers, verified reporting contacts; KB-F24–F35 added in U4 (Gemini terms and limits, Supabase, Vercel, FTC 2025 data, WCAG sizes, phone ownership) | started 2026-11-27; U4 additions 2026-11-28 |
-| `vision.md` | Who the app is for, how it must feel, what we won't build | written 2026-11-27; name still open |
+| `vision.md` | Who the app is for, how it must feel, what we won't build, how the helper is brought in | written 2026-11-27; helper section updated 2026-11-28 (U6) |
 | `users.md` | Who checks a message, how scams reach them, what they need from the screen, evidence for each onboarding field | written 2026-11-28 (U4, from R00–R02) |
 | `voice.md` | How the app talks: rules, words to use and avoid, sample sentences, privacy line | written 2026-11-28 (U4, from KB-F1–F6 and R00–R03) |
 | `scam-playbook.json` | Contacts plus 11 scam types (matching `ScamType` in `src/lib/guidance.ts`): warning signs, vetted steps, what to do if already caught, which contacts apply, each sourced. The app's lookup RAG reads this same file | types written 2026-11-27 (U3 prep) |
@@ -30,6 +30,16 @@ Claim blocks R00-F1… with sources, implications for D1–D6 and open questions
 | `r03-gemini-terms-and-limits.md` | Gemini free-tier data use, EEA/UK rule, what the app sends, observed limits |
 | `r04-supabase-and-vercel.md` | Supabase pausing, Vercel protection and Hobby access, D3 options |
 | `r03-observed.txt`, `r04-observed.txt` | AI Studio rate-limit table; Vercel protection settings, URL status codes, Supabase status |
+
+## Decisions from the arena (`docs/research/arena/u6/`, U6, 2026-11-28)
+
+| File | What it holds |
+|---|---|
+| `extras.md` | D5, the one canonical U6 outcome: extras ranked with a cut line. Build share-with-trusted-person, then tap-to-call vetted helplines; stop there. Required work comes first and is never counted as an extra |
+| `synthesis.md` | Base (C), grafts with their source, synthesis and judge scores and where they disagree, a superseded draft, verification result |
+| `verdict.md` | The judge's scores, checked claims and recommended ranking |
+| `brief.md`, `rubric.md`, `judge-brief.md`, `candidate-a.md`, `candidate-b.md`, `candidate-c.md` | What each candidate and the judge were given, and the three candidate rankings |
+| `lead-probe.mjs` | Local Node probe for extra 1's contact rule: hand-written cases and saved fixture runs. No network |
 
 ## Sources: SilverShield (`silvershield/sources/`, accessed 2026-11-27)
 

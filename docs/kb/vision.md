@@ -50,5 +50,5 @@ Drafted from the KB and the checks; confirmed by Andres 2026-11-27.
 
 **Second Look.** It names what the app asks people to do before they act. Chosen by Andres 2026-11-27 from four options (Second Look, Pause, Check First, Steady). It doesn't use SilverShield's brand.
 
-## Open
-- Exactly how the helper is brought in (onboarding field, share button, or both): settled in U5 prototypes and U6 arena.
+## Helper: how they're brought in
+- Both. The onboarding field comes first, with an equal **Skip this** (U5, approved by Andres 2026-11-28). A **Share with Maria** button on the answer is the top-ranked extra (U6, `docs/research/arena/u6/extras.md`), built only after the required work and only if its own checks pass. It shares a short note, never the pasted message, and sends nothing without the person's own tap.
