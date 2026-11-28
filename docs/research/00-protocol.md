@@ -102,7 +102,7 @@ U0 30 min, U1 45 min, U2 60 min, U3 30 min, U4 20 min per question, U5 45 min pe
 
 ## Boundaries
 
-- One unit at a time. Write deliverables incrementally.
+- Independent pieces can run in parallel. Writers get their own worktree or disjoint files; one owner merges to `main`. Live Gemini fixture runs go one at a time (shared free quota). Write deliverables incrementally.
 - Prototypes and spikes are throwaway: `docs/research/prototypes/` or `/tmp/ss-<unit>/`. Never import them into the app.
 - Don't overwrite another unit's file; cross-reference by ID.
 
