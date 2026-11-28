@@ -18609,5 +18609,304 @@
     "bodyTransition": "0s"
    }
   ]
+ },
+ "noticeRemoval": {
+  "ranAt": "2026-11-28T13:20:12.681Z",
+  "change": "Andres removed the on-screen disclosure from the chosen (tightened) paste screen; the README discloses instead. The 'As chosen' layout keeps the old notice as history.",
+  "checks": [
+   {
+    "flow": "layout",
+    "step": "Chosen paste screen shows no notice in any condition",
+    "pass": true,
+    "detail": null
+   },
+   {
+    "flow": "layout",
+    "step": "Text >= 18 px, contrast >= 4.5, no sideways scroll",
+    "pass": true,
+    "detail": []
+   },
+   {
+    "flow": "layout",
+    "step": "'As chosen' layout still shows the old notice as history",
+    "pass": true,
+    "detail": null
+   },
+   {
+    "flow": "flow",
+    "step": "Step 2 Tab order: box, Change, Get guidance, Back",
+    "pass": true,
+    "detail": [
+     "msg",
+     "Change",
+     "Get guidance",
+     "Back"
+    ]
+   },
+   {
+    "flow": "flow",
+    "step": "Empty submit still focuses the box with the error",
+    "pass": true,
+    "detail": null
+   },
+   {
+    "flow": "flow",
+    "step": "Get guidance shows the saved answer, verdict focused",
+    "pass": true,
+    "detail": null
+   },
+   {
+    "flow": "privacy",
+    "step": "No request beyond the local page",
+    "pass": true,
+    "detail": [
+     "http://127.0.0.1:4315/refinement/app.html?n=524#logo=3&screen=1&chrome=0"
+    ]
+   },
+   {
+    "flow": "flow",
+    "step": "No page errors",
+    "pass": true,
+    "detail": null
+   }
+  ],
+  "measures": [
+   {
+    "condition": "390x844",
+    "theme": "light",
+    "helper": "1",
+    "actionBottom": 494,
+    "above": true,
+    "minTextPx": 18,
+    "minContrast": 6.93,
+    "overflow": false,
+    "noticeShown": 0
+   },
+   {
+    "condition": "390x844",
+    "theme": "light",
+    "helper": "0",
+    "actionBottom": 407,
+    "above": true,
+    "minTextPx": 18,
+    "minContrast": 6.93,
+    "overflow": false,
+    "noticeShown": 0
+   },
+   {
+    "condition": "390x844",
+    "theme": "dark",
+    "helper": "1",
+    "actionBottom": 494,
+    "above": true,
+    "minTextPx": 18,
+    "minContrast": 8.52,
+    "overflow": false,
+    "noticeShown": 0
+   },
+   {
+    "condition": "390x844",
+    "theme": "dark",
+    "helper": "0",
+    "actionBottom": 407,
+    "above": true,
+    "minTextPx": 18,
+    "minContrast": 8.52,
+    "overflow": false,
+    "noticeShown": 0
+   },
+   {
+    "condition": "375x667",
+    "theme": "light",
+    "helper": "1",
+    "actionBottom": 494,
+    "above": true,
+    "minTextPx": 18,
+    "minContrast": 6.93,
+    "overflow": false,
+    "noticeShown": 0
+   },
+   {
+    "condition": "375x667",
+    "theme": "light",
+    "helper": "0",
+    "actionBottom": 407,
+    "above": true,
+    "minTextPx": 18,
+    "minContrast": 6.93,
+    "overflow": false,
+    "noticeShown": 0
+   },
+   {
+    "condition": "375x667",
+    "theme": "dark",
+    "helper": "1",
+    "actionBottom": 494,
+    "above": true,
+    "minTextPx": 18,
+    "minContrast": 8.52,
+    "overflow": false,
+    "noticeShown": 0
+   },
+   {
+    "condition": "375x667",
+    "theme": "dark",
+    "helper": "0",
+    "actionBottom": 407,
+    "above": true,
+    "minTextPx": 18,
+    "minContrast": 8.52,
+    "overflow": false,
+    "noticeShown": 0
+   },
+   {
+    "condition": "320x568",
+    "theme": "light",
+    "helper": "1",
+    "actionBottom": 494,
+    "above": true,
+    "minTextPx": 18,
+    "minContrast": 6.93,
+    "overflow": false,
+    "noticeShown": 0
+   },
+   {
+    "condition": "320x568",
+    "theme": "light",
+    "helper": "0",
+    "actionBottom": 407,
+    "above": true,
+    "minTextPx": 18,
+    "minContrast": 6.93,
+    "overflow": false,
+    "noticeShown": 0
+   },
+   {
+    "condition": "320x568",
+    "theme": "dark",
+    "helper": "1",
+    "actionBottom": 494,
+    "above": true,
+    "minTextPx": 18,
+    "minContrast": 8.52,
+    "overflow": false,
+    "noticeShown": 0
+   },
+   {
+    "condition": "320x568",
+    "theme": "dark",
+    "helper": "0",
+    "actionBottom": 407,
+    "above": true,
+    "minTextPx": 18,
+    "minContrast": 8.52,
+    "overflow": false,
+    "noticeShown": 0
+   },
+   {
+    "condition": "640x450",
+    "theme": "light",
+    "helper": "1",
+    "actionBottom": 455,
+    "above": false,
+    "minTextPx": 18,
+    "minContrast": 6.93,
+    "overflow": false,
+    "noticeShown": 0
+   },
+   {
+    "condition": "640x450",
+    "theme": "light",
+    "helper": "0",
+    "actionBottom": 380,
+    "above": true,
+    "minTextPx": 18,
+    "minContrast": 6.93,
+    "overflow": false,
+    "noticeShown": 0
+   },
+   {
+    "condition": "640x450",
+    "theme": "dark",
+    "helper": "1",
+    "actionBottom": 455,
+    "above": false,
+    "minTextPx": 18,
+    "minContrast": 8.52,
+    "overflow": false,
+    "noticeShown": 0
+   },
+   {
+    "condition": "640x450",
+    "theme": "dark",
+    "helper": "0",
+    "actionBottom": 380,
+    "above": true,
+    "minTextPx": 18,
+    "minContrast": 8.52,
+    "overflow": false,
+    "noticeShown": 0
+   },
+   {
+    "condition": "390x844 text200",
+    "theme": "light",
+    "helper": "1",
+    "actionBottom": 1496,
+    "above": false,
+    "minTextPx": 36,
+    "minContrast": 6.93,
+    "overflow": false,
+    "noticeShown": 0
+   },
+   {
+    "condition": "390x844 text200",
+    "theme": "light",
+    "helper": "0",
+    "actionBottom": 1157,
+    "above": false,
+    "minTextPx": 36,
+    "minContrast": 6.93,
+    "overflow": false,
+    "noticeShown": 0
+   },
+   {
+    "condition": "390x844 text200",
+    "theme": "dark",
+    "helper": "1",
+    "actionBottom": 1496,
+    "above": false,
+    "minTextPx": 36,
+    "minContrast": 8.52,
+    "overflow": false,
+    "noticeShown": 0
+   },
+   {
+    "condition": "390x844 text200",
+    "theme": "dark",
+    "helper": "0",
+    "actionBottom": 1157,
+    "above": false,
+    "minTextPx": 36,
+    "minContrast": 8.52,
+    "overflow": false,
+    "noticeShown": 0
+   }
+  ],
+  "pastedMessage": [
+   {
+    "viewport": "390x844",
+    "actionBottom": 619,
+    "above": true
+   },
+   {
+    "viewport": "375x667",
+    "actionBottom": 619,
+    "above": true
+   }
+  ],
+  "shots": [
+   "screenshots/chosen-light-ob2-no-notice-phone.png",
+   "screenshots/chosen-dark-ob2-no-notice-phone.png"
+  ]
  }
 }

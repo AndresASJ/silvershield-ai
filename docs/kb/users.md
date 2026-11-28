@@ -40,7 +40,7 @@ Doing (R02-F3, F6):
 
 Trusting (R02-F8, R03):
 - Every question in onboarding says why it's asked.
-- The paste screen says plainly where the message goes. Google's free tier may use it to improve products, and people at Google may read it (R03-F1). Never claim a protection the app doesn't have (R03-F8).
+- Where the message goes: Google's free tier may use it to improve products, and people at Google may read it (R03-F1). Never claim a protection the app doesn't have (R03-F8). Decided 2026-11-28 by Andres: for this interview project the README discloses this, not the paste screen.
 - No CAPTCHA (R02-F9). No account, no login (vision.md).
 
 After a loss (R00-F2, R01-F9):

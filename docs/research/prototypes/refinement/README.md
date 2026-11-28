@@ -63,22 +63,24 @@ These are judgments from the screenshots. Contrast, size and reflow pass for all
 The layouts stay as chosen: B asks for the trusted person's name on its own screen with an equal **Skip this**, then shows the paste-or-describe screen with no channel question. A keeps labeled sections, the high, medium and low wording, and no risk level on the AI-unavailable answer. The prototype bar shows each change next to the original so Andres can compare them.
 
 - **Shared header.** The logo and "Step 1 of 2" share one row. B's step 1 **Next** button moves from 2 px below the first view on a 375x667 phone to 42 px above it.
-- **Tightened paste screen (proposal).** The "What happened?" heading labels the box, which removes a separate label line. The hint is shorter and keeps the call instruction. The box starts at four lines and grows as text arrives (CSS `field-sizing: content`, Chromium only). The privacy notice keeps its full wording, and its padding shrinks a little. Body and hint text stay at 20 and 18 px. On a 390x844 phone with Maria named, **Get guidance** ends at 665 px, inside the first view. The chosen layout ends at 918 px in this prototype and at 960 px in the original file. Nothing is sticky.
+- **Tightened paste screen (chosen).** The "What happened?" heading labels the box, which removes a separate label line. The hint is shorter and keeps the call instruction. The box starts at four lines and grows as text arrives (CSS `field-sizing: content`, Chromium only). Body and hint text stay at 20 and 18 px. Nothing is sticky.
+- **No privacy notice on the paste screen (Andres, 2026-11-28).** The first refinement kept the full notice, and **Get guidance** ended at 665 px on a 390x844 phone with Maria named. Andres then removed the notice from the screen for this interview project. The README's "Privacy and limits" section is the disclosure. The **As chosen** paste layout in the prototype bar still shows the old notice as history.
 - **Compact A (proposal).** The low, medium and high scale is removed. The verdict heading keeps "High risk.", "Medium risk." or "Low risk." in words. Rendered and measured for the first time here: the low answer's next step ends at 653 px on a 375x667 phone, above the fold. With the scale it ends at 701 px, below the fold.
 - **Closing line (proposal, editorial).** Compact A adds "You did the right thing by checking." (voice.md rule 5) after the contacts, where it doesn't push the next step down. The line is written for the prototype. It is not model output, and the prototype bar labels it that way.
 - **Reminder row.** The reminder keeps **Change** on the same row as "We'll remind you to talk to Maria." **Change** now focuses the name field instead of the step 1 heading.
 - **Screen colors.** A labeled control at the bottom of each screen, described in the dark mode section below.
 
-The paste screen still scrolls in four cases:
+Where **Get guidance** ends on the chosen paste screen without the notice, Identity 3, from `checks.json` → `noticeRemoval`:
 
 | Case | Get guidance bottom | First view |
 |---|---|---|
-| 375x667 phone, Maria named | 691 px | 667 px, so 24 px below |
-| 390x844 phone after typing the 214-character USPS text | 790 px | 844 px, above |
-| 375x667 phone after typing the same text | 816 px | below |
-| 320x568, 640x450 or 200% text, any identity | 595 to 2372 px | below |
+| 390x844, 375x667 or 320x568 phone, Maria named | 494 px | above on all three |
+| Same phones, helper skipped | 407 px | above |
+| 390x844 or 375x667 after typing the 214-character USPS text | 619 px | above |
+| 640x450 (200% zoom emulation), Maria named | 455 px | 5 px below |
+| 390x844 with 200% text | 1157 to 1496 px | below |
 
-A real phone browser shows less than the viewport height once its toolbars and keyboard are open. A pasted message grows the box on any phone. Scrolling to **Get guidance** stays normal after a paste, so the build should test the button's distance after typing, not only on an empty screen. The prototype does not shrink text or hide the notice to make the numbers smaller.
+With the notice, the 375x667 phone was 24 px below the fold and both phones were below it after a paste. A real phone browser shows less than the viewport height once its toolbars and keyboard are open, so the build should still measure **Get guidance** after a real paste.
 
 ## Motion
 
@@ -168,7 +170,7 @@ At 320x568 the next step of the high and AI-unavailable answers is above the fol
 - Adopt the tightened paste screen and compact A with "You did the right thing by checking." (chosen by Andres). The build should measure **Get guidance** after a real paste, not only on an empty screen.
 - Persisting **Screen colors** across visits needs storage, and that is a D3 persistence question. The prototype deliberately forgets the choice on reload.
 - A calm, static waiting message for the real request (R02-F6).
-- Privacy is unchanged by this pass. The notice still describes the deployed app: the message and the trusted person's name go to Gemini's free tier, Google may use them, and people at Google may read them. Removing names from the prompt, error-log snippets, personal data in pastes and regional availability remain U7 release decisions (R03-F1, R03-F6, R03-F8).
+- No privacy notice on the paste screen (Andres's decision). The README's "Privacy and limits" section discloses what happens to a message. That removes no data flow: `src/lib/get-guidance.ts` lines 104–105 still send the first name and the trusted person's name to Gemini, and the message goes unmasked. Removing names from the prompt, error-log snippets, personal data in pastes and regional availability remain U7 release decisions (R03-F1, R03-F6, R03-F8).
 - Still U6 candidates, not built here: tap-to-call numbers, a way to share the answer with the helper, **Try again** on the AI-unavailable answer, and the no-AI warning-sign check.
 
 ## Screenshots

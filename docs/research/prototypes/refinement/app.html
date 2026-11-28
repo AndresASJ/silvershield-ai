@@ -397,6 +397,8 @@ function screen1() {
   ${colorsControl()}`;
 }
 
+// Kept only on the "As chosen" paste layout as history. Andres removed the on-screen
+// disclosure from the chosen screen on 2026-11-28; the README discloses instead.
 function notice() {
   const what = helperName()
     ? `We send what you write here, and the name ${esc(helperName())}, to Google's AI to check it.`
@@ -430,7 +432,7 @@ function screen2() {
   <form data-form="submit" novalidate>
     ${field}
     ${reminder}
-    ${notice()}
+    ${tight ? "" : notice()}
     <button type="submit" class="btn primary">Get guidance</button>
     <button type="button" class="btn secondary" data-act="back">Back</button>
   </form>
