@@ -101,7 +101,7 @@ Claim blocks drawn from the saved sources in `INDEX.md`. IDs are stable; a corre
 
 Full reasoning and options for each of these are in the notes file named in the claim.
 
-**KB-F24: On Gemini's unpaid tier, Google uses prompts and responses to improve its products, human reviewers may read them, and Google asks developers not to submit sensitive, confidential or personal information. Our project is on the unpaid tier.**
+**KB-F24: On Gemini's unpaid tier, Google uses prompts and responses to improve its products, human reviewers may read them, and Google asks developers not to submit sensitive, confidential or personal information. Our project is on the unpaid tier. The paid data terms would apply instead only if the developer were in the EEA, Switzerland or the UK, which is unconfirmed (R03-Q3).**
 - Evidence: [SRC] https://ai.google.dev/gemini-api/terms, "Unpaid Services" > "How Google Uses Your Data", effective 2026-03-23, accessed 2026-11-28. (`vendors/sources/gemini-api-terms.md`) [EXP] AI Studio shows project `silvershield-ai` as "Free tier", 2026-11-28 (`docs/research/notes/r03-observed.txt`). Notes: R03-F1, R03-F2.
 
 **KB-F25: Apps offered to users in the EEA, Switzerland or the UK may use only Gemini's paid tier.**
