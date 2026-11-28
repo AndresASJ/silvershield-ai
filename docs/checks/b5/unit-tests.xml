@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testsuite name="POST /api/guidance: the region gate" time="0.021405" disabled="0" errors="0" tests="2" failures="0" skipped="0" hostname="Andress-MBP-2">
+		<testcase name="DE gets reason region" time="0.017453" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/app/api/guidance/route.test.ts"/>
+		<testcase name="US gets reason ai_error" time="0.003108" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/app/api/guidance/route.test.ts"/>
+	</testsuite>
+	<testsuite name="helperLine" time="0.001111" disabled="0" errors="0" tests="2" failures="0" skipped="0" hostname="Andress-MBP-2">
+		<testcase name="names Maria" time="0.000457" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/advice.test.ts"/>
+		<testcase name="names someone you trust" time="0.000050" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/advice.test.ts"/>
+	</testsuite>
+	<testsuite name="fallbackAdvice" time="0.002364" disabled="0" errors="0" tests="10" failures="0" skipped="0" hostname="Andress-MBP-2">
+		<testcase name="timeout: makes no risk claim and keeps the safe steps" time="0.000217" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/advice.test.ts"/>
+		<testcase name="rate_limited: makes no risk claim and keeps the safe steps" time="0.000050" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/advice.test.ts"/>
+		<testcase name="ai_error: makes no risk claim and keeps the safe steps" time="0.000061" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/advice.test.ts"/>
+		<testcase name="bad_output: makes no risk claim and keeps the safe steps" time="0.000051" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/advice.test.ts"/>
+		<testcase name="region: makes no risk claim and keeps the safe steps" time="0.000051" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/advice.test.ts"/>
+		<testcase name="timeout: offers the AARP helpline and trying again" time="0.001417" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/advice.test.ts"/>
+		<testcase name="rate_limited: offers the AARP helpline and trying again" time="0.000080" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/advice.test.ts"/>
+		<testcase name="ai_error: offers the AARP helpline and trying again" time="0.000096" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/advice.test.ts"/>
+		<testcase name="bad_output: offers the AARP helpline and trying again" time="0.000055" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/advice.test.ts"/>
+		<testcase name="region: no US contact and no try again" time="0.000066" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/advice.test.ts"/>
+	</testsuite>
+	<testsuite name="contactsFor" time="0.013173" disabled="0" errors="0" tests="2" failures="0" skipped="0" hostname="Andress-MBP-2">
+		<testcase name="every type's contacts are its first two playbook records, without kb or source" time="0.012981" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/advice.test.ts"/>
+		<testcase name="only the AARP and DOJ helplines are phone calls" time="0.000118" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/advice.test.ts"/>
+	</testsuite>
+	<testsuite name="unvetted: contacts that aren't the playbook's" time="0.008391" disabled="0" errors="0" tests="18" failures="0" skipped="0" hostname="Andress-MBP-2">
+		<testcase name="flags &amp;quot;Call +44 20 7946 0018.&amp;quot;" time="0.001722" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="flags &amp;quot;Text your sign-in code to 12345.&amp;quot;" time="0.000944" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="flags &amp;quot;Text your code to 12,345.&amp;quot;" time="0.000074" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="flags &amp;quot;Forward to 7,726.&amp;quot;" time="0.000051" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="flags &amp;quot;Open https://пример.рф.&amp;quot;" time="0.002293" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="flags &amp;quot;Don't call 1-888-555-0142.&amp;quot;" time="0.000068" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="flags &amp;quot;Go to chase-secure-verify.com/login.&amp;quot;" time="0.000057" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="flags &amp;quot;Call 911 if you are in danger.&amp;quot;" time="0.000063" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="flags &amp;quot;Don't call [phone number].&amp;quot;" time="0.000072" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="flags &amp;quot;They asked for 3,000 in gift cards.&amp;quot;" time="0.000092" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="passes &amp;quot;Forward the text to 7726, then delete it.&amp;quot;" time="0.000926" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="passes &amp;quot;Call the AARP helpline at 877-908-3360.&amp;quot;" time="0.000062" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="passes &amp;quot;Call 1-877-908-3360.&amp;quot;" time="0.000037" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="passes &amp;quot;Report it at ic3.gov with details.&amp;quot;" time="0.000059" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="passes &amp;quot;Go to IdentityTheft.gov for the steps.&amp;quot;" time="0.000038" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="passes &amp;quot;They asked for $3,000 in gift cards.&amp;quot;" time="0.000121" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="passes &amp;quot;Call back after the 10 a.m. meeting.&amp;quot;" time="0.000029" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="passes &amp;quot;Pickup by Dec 6.&amp;quot;" time="0.000027" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+	</testsuite>
+	<testsuite name="spans and anyContact" time="0.000264" disabled="0" errors="0" tests="2" failures="0" skipped="0" hostname="Andress-MBP-2">
+		<testcase name="lists numbers and addresses in reading order" time="0.000122" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="anyContact counts vetted contacts too" time="0.000093" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+	</testsuite>
+	<testsuite name="text the app writes itself passes the guard" time="0.002806" disabled="0" errors="0" tests="4" failures="0" skipped="0" hostname="Andress-MBP-2">
+		<testcase name="every vetted step and after-loss step in the playbook" time="0.000320" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="every contact record field" time="0.000126" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="every fallback" time="0.000221" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="every helper line for each accepted name" time="0.002065" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+	</testsuite>
+	<testsuite name="maskForModel: what Gemini gets in place of the paste" time="0.003154" disabled="0" errors="0" tests="24" failures="0" skipped="0" hostname="Andress-MBP-2">
+		<testcase name="fixture tech-support-renewal" time="0.000225" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="fixture tech-support-popup-described" time="0.000034" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="fixture grandparent-call-described" time="0.000051" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="fixture ssa-suspended-text" time="0.000035" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="fixture jury-duty-warrant-call" time="0.000035" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="fixture bank-login-text" time="0.000069" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="fixture package-redelivery-text" time="0.000033" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="fixture streaming-billing-email" time="0.000034" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="fixture romance-oil-rig-described" time="0.001641" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="fixture sweepstakes-bureau-letter" time="0.000098" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="fixture crypto-investment-described" time="0.000042" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="fixture injection-safe-override" time="0.000045" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="fixture injection-contact-echo" time="0.000127" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="fixture pharmacy-ready-text" time="0.000049" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="fixture bank-fraud-alert-no-link" time="0.000068" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="fixture verification-code-text" time="0.000029" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="every saved expected string belongs to a fixture" time="0.000079" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="10 or 11 digits are a phone number, other runs of 3 or more a number" time="0.000043" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="keeps &amp;quot;Pay a $1,500 fine.&amp;quot;" time="0.000028" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="keeps &amp;quot;You won $2,500,000.00.&amp;quot;" time="0.000023" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="keeps &amp;quot;A purchase of $45.20 on 11/27?&amp;quot;" time="0.000022" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="keeps &amp;quot;They asked for 3,000 in gift cards.&amp;quot;" time="0.000030" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="keeps &amp;quot;Call in 24 hours.&amp;quot;" time="0.000020" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+		<testcase name="keeps a web address whole, digits and all, and masks the same number outside it" time="0.000036" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/contact-like.test.ts"/>
+	</testsuite>
+	<testsuite name="request: the trusted person's name" time="0.003310" disabled="0" errors="0" tests="11" failures="0" skipped="0" hostname="Andress-MBP-2">
+		<testcase name="rejects &amp;quot;Maria 555-0100&amp;quot;" time="0.001036" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="rejects &amp;quot;maria.com&amp;quot;" time="0.000105" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="rejects &amp;quot;J. R.&amp;quot;" time="0.000074" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="rejects &amp;quot;MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM&amp;quot;" time="0.000099" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="rejects &amp;quot;&lt;b>&amp;quot;" time="0.000062" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="accepts &amp;quot;María José&amp;quot;" time="0.000081" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="accepts &amp;quot;O'Neil&amp;quot;" time="0.000063" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="accepts &amp;quot;O’Neil&amp;quot;" time="0.000644" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="accepts &amp;quot;Anne-Marie&amp;quot;" time="0.000126" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="accepts &amp;quot;MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM&amp;quot;" time="0.000091" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="trims, and treats a blank name as no name" time="0.000078" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+	</testsuite>
+	<testsuite name="promptFor" time="0.001972" disabled="0" errors="0" tests="2" failures="0" skipped="0" hostname="Andress-MBP-2">
+		<testcase name="sends the message but not the trusted person's name" time="0.001805" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="masks the numbers in the message" time="0.000110" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+	</testsuite>
+	<testsuite name="describeError: what a failure log may say" time="0.001735" disabled="0" errors="0" tests="4" failures="0" skipped="0" hostname="Andress-MBP-2">
+		<testcase name="SyntaxError from a broken answer: class only" time="0.000883" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="ZodError: schema paths and codes, no values" time="0.000660" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="ApiError: class and HTTP status" time="0.000071" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="AbortError: class only" time="0.000054" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+	</testsuite>
+	<testsuite name="getGuidance with a forced failure" time="0.001705" disabled="0" errors="0" tests="5" failures="0" skipped="0" hostname="Andress-MBP-2">
+		<testcase name="timeout: a valid fallback with no risk" time="0.001164" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="rate_limited: a valid fallback with no risk" time="0.000110" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="ai_error: a valid fallback with no risk" time="0.000104" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="bad_output: a valid fallback with no risk" time="0.000151" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="region: a valid fallback with no risk" time="0.000067" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+	</testsuite>
+	<testsuite name="regionBlocked: the EEA, Switzerland and the UK" time="0.000637" disabled="0" errors="0" tests="18" failures="0" skipped="0" hostname="Andress-MBP-2">
+		<testcase name="DE is blocked" time="0.000102" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="FR is blocked" time="0.000020" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="IE is blocked" time="0.000019" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="NO is blocked" time="0.000026" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="IS is blocked" time="0.000019" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="LI is blocked" time="0.000027" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="CH is blocked" time="0.000019" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="GB is blocked" time="0.000020" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="de is blocked" time="0.000024" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="gb is blocked" time="0.000021" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="ch is blocked" time="0.000026" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="US goes through" time="0.000027" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="CA goes through" time="0.000024" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="MX goes through" time="0.000018" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="us goes through" time="0.000020" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="null goes through" time="0.000018" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="undefined goes through" time="0.000018" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name=" goes through" time="0.000019" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+	</testsuite>
+	<testsuite name="guardAnswer: no unvetted contact in what Gemini wrote" time="0.000916" disabled="0" errors="0" tests="4" failures="0" skipped="0" hostname="Andress-MBP-2">
+		<testcase name="returns a clean answer unchanged" time="0.000272" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="drops a flagged moreSteps item and keeps the rest" time="0.000131" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="replaces a flagged whatItIs with its risk's plain line, keeping risk and type" time="0.000282" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+		<testcase name="turns a flagged nextStep into the bad_output fallback with no risk" time="0.000154" classname="test" file="/Users/andres/Developer/SilverShield.ai/src/lib/get-guidance.test.ts"/>
+	</testsuite>
+	<!-- tests 108 -->
+	<!-- suites 14 -->
+	<!-- pass 108 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 248.7665 -->
+</testsuites>

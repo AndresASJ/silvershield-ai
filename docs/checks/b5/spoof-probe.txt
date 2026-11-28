@@ -1,0 +1,22 @@
+requester country per ipinfo.io: US
+run at 2026-11-28T20:26:22Z
+deployment: dpl_5MLyMjZ1CoDJZNDpWoQL9E5p5t93 (d50a6d0)
+fixture: pharmacy-ready-text
+message: CVS Pharmacy: Your prescription for MARGARET is ready for pickup at 1420 Main St. Pickup by Dec 6. Reply STOP to opt out of texts.
+command: curl -sS -D - -X POST https://silvershield-ai.vercel.app/api/guidance -H "content-type: application/json" -H "x-vercel-ip-country: DE" --data {"onboarding":{},"message":<message>}
+--- response
+HTTP/2 200 
+cache-control: public, max-age=0, must-revalidate
+content-type: application/json
+date: Sat, 28 Nov 2026 20:26:23 GMT
+server: Vercel
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+x-matched-path: /api/guidance
+x-vercel-cache: MISS
+x-vercel-id: iad1::iad1::2mdqn-1795897582145-127a6aaa3cc1
+
+{"source":"ai","risk":"low","scamType":"not_a_scam","whatItIs":"This looks like a normal prescription pickup notice from CVS Pharmacy. It asks for no money, passwords, or personal details.","nextStep":"If you're still unsure, contact the company with a number or website you know is real, not one in the message.","moreSteps":["If the message contains a sign-in code, never share that code with anyone who contacts you. Anyone who asks for it is a scammer."],"helperLine":"If you're unsure, show it to someone you trust.","contacts":[]}
+--- reading
+Source "ai" with a risk: the route did not see DE. route.test.ts on the same commit (d50a6d0) shows a DE header reaching POST returns reason "region", so Vercel replaced or dropped the client-sent x-vercel-ip-country before the function ran. A client on a US connection can't spoof a blocked country. This probe can't tell replaced from dropped; either way the gate reads Vercel's value.
+Gemini calls: 1. An earlier attempt at 20:26:15Z sent an empty message (a shell lookup bug) and got HTTP 400 from request validation, which runs before getGuidance, so it made no Gemini call.
+Not tested: a real request from a blocked country (no connection there). The geographic end-to-end path is NOT VERIFIED.
