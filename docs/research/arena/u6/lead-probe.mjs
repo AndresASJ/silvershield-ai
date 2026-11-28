@@ -7,12 +7,15 @@ import { readFileSync } from "node:fs";
 const PHONE = /(?:\+?1[\s.-]?)?\(?\b\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b/g;
 const HOST = /\b(?:https?:\/\/)?((?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,})\b/gi;
 
-// The broader rule: 5+ digits in a run (spaces, dots, dashes, parentheses, plus ignored; commas break it),
-// or a scheme, www., or a dotted name ending in 2+ letters in any script. Vetted contacts are not exempt.
-const ANY_DIGITS = /[+(]?\d[\d\s().-]{3,}\d/g;
+// The broader rule: after removing dollar amounts, any run of 3+ digits (spaces, dots, dashes, parentheses
+// and plus ignored; commas break it), or a scheme, www., or a dotted name ending in 2+ letters in any script.
+// Vetted contacts are not exempt: the note carries no contacts, so 7726 and 877-908-3360 trip it too.
+const MONEY = /\$\s?\d[\d,]*(?:\.\d+)?/g;
+const ANY_DIGITS = /[+(]?\d[\d\s().-]*\d/g;
 const ANY_HOST = /(?:[a-z][a-z0-9+.-]*:\/\/|www\.)\S+|[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)*\.\p{L}{2,}/iu;
 const anyContact = (t) =>
-  [...t.matchAll(ANY_DIGITS)].some((m) => m[0].replace(/\D/g, "").length >= 5) || ANY_HOST.test(t);
+  [...t.replace(MONEY, " ").matchAll(ANY_DIGITS)].some((m) => m[0].replace(/\D/g, "").length >= 3) ||
+  ANY_HOST.test(t);
 
 const cases = [
   ["Call +44 20 7946 0018.", true],
@@ -22,11 +25,17 @@ const cases = [
   ["Go to chase-secure-verify.com/login now.", true],
   ["Your code is 48213 and the 10 a.m. call", true],
   ["Call the AARP helpline at 877-908-3360.", true],
+  ["Forward the text to 7726 (SPAM).", true],
+  ["Text STOP to 1234.", true],
+  ["Call 911 if you are in danger.", true],
+  ["They said to pay 3,000 in gift cards.", true],
   ["Someone pretending to be your grandson asks for $3,000 in gift cards.", false],
   ["Don't buy the gift cards. A real government office will never ask for them.", false],
   ["Hang up. Then call your grandson on the number you already have for him.", false],
   ["They asked for $10,000 by wire.", false],
   ["U.S. Marshals said a.m. was fine", false],
+  ["Your Target gift card balance is $25.00.", false],
+  ["Call back after the 10 a.m. meeting.", false],
 ];
 let ok = 0;
 for (const [text, want] of cases) {
