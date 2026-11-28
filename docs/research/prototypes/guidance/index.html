@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Look: guidance prototypes (U5, throwaway)</title>
+<style>
+:root {
+  --paper: #f4f7f6;
+  --card: #ffffff;
+  --ink: #1b2629;
+  --ink-2: #3b4a4f;
+  --rule: #c9d3d6;
+  --primary: #1f4e6b;
+  --high-bg: #f9e3cf; --high-edge: #9a4a12;
+  --medium-bg: #f6edc4; --medium-edge: #7a6200;
+  --low-bg: #dceedf; --low-edge: #2d6a3e;
+  --none-bg: #e3e9ec; --none-edge: #4a5a62;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.25rem; line-height: 1.55;
+}
+
+/* Prototype chrome: not part of the app. Hidden with #chrome=0. */
+.proto { background: #2b2f33; color: #fff; font-size: 1rem; line-height: 1.4; padding: 0.6rem 1rem 0.7rem; }
+.proto .row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; max-width: 60rem; margin: 0 auto 0.35rem; }
+.proto .label { font-weight: 700; margin-right: 0.25rem; min-width: 5.5rem; }
+.proto button, .proto a { font: inherit; color: #fff; background: transparent; border: 2px solid #9aa5ab; border-radius: 0.4rem; padding: 0.35rem 0.7rem; min-height: 2.75rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+.proto button[aria-pressed="true"] { background: #fff; color: #1b2629; border-color: #fff; }
+.proto .what { flex-basis: 100%; color: #dfe5e8; margin: 0.25rem 0 0; }
+.proto details { flex-basis: 100%; color: #dfe5e8; }
+.proto summary { cursor: pointer; min-height: 2.75rem; display: flex; align-items: center; }
+.proto pre { white-space: pre-wrap; font: inherit; background: #1f2326; padding: 0.5rem 0.75rem; border-radius: 0.4rem; margin: 0.25rem 0 0; }
+.proto :focus-visible { outline: 3px solid #ffd36e; outline-offset: 2px; }
+body.bare .proto { display: none; }
+main { max-width: 34rem; margin: 0 auto; padding: 1.25rem 1.25rem 3rem; overflow-wrap: break-word; }
+.brand { font-weight: 700; font-size: 1.25rem; color: var(--primary); margin: 0 0 1rem; }
+h1, h2 { line-height: 1.25; margin: 0; }
+h1:focus { outline: none; }
+p { margin: 0 0 1rem; }
+ol, ul { margin: 0 0 1rem; padding-left: 1.75rem; }
+li { margin-bottom: 0.5rem; }
+
+.btn {
+  display: flex; align-items: center; justify-content: center; width: 100%;
+  font: inherit; font-weight: 650; min-height: 3.5rem; padding: 0.75rem 1.25rem;
+  border-radius: 0.6rem; cursor: pointer; text-decoration: none; text-align: center;
+}
+.btn.primary { background: var(--primary); color: #fff; border: 2px solid var(--primary); }
+.btn.secondary { background: var(--card); color: var(--primary); border: 2px solid var(--primary); }
+.btn + .btn { margin-top: 0.75rem; }
+.btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.tone-high { --bg: var(--high-bg); --edge: var(--high-edge); }
+.tone-medium { --bg: var(--medium-bg); --edge: var(--medium-edge); }
+.tone-low { --bg: var(--low-bg); --edge: var(--low-edge); }
+.tone-none { --bg: var(--none-bg); --edge: var(--none-edge); }
+
+/* ---- A. Labeled sections ---- */
+.a-verdict { background: var(--bg); border-left: 8px solid var(--edge); border-radius: 0.5rem; padding: 1rem 1.25rem; margin: 0 0 1.25rem; }
+.a-verdict h1 { font-size: 1.75rem; }
+.a-meter { display: flex; flex-wrap: wrap; gap: 0.375rem; margin: 0 0 0.75rem; padding: 0; list-style: none; }
+.a-meter li { flex: 1 1 auto; margin: 0; text-align: center; font-size: 1.125rem; border: 2px solid #8a9a9f; border-radius: 0.375rem; padding: 0.125rem 0.5rem; color: var(--ink-2); background: rgba(255,255,255,0.5); }
+.a-meter li.on { background: var(--edge); border-color: var(--edge); color: #fff; font-weight: 700; }
+.a-section { margin: 0 0 1.25rem; }
+.a-section h2 { font-size: 1.125rem; text-transform: none; color: var(--ink-2); font-weight: 650; margin: 0 0 0.25rem; }
+.a-action { font-size: 1.5rem; font-weight: 700; line-height: 1.35; background: var(--card); border: 2px solid var(--edge); border-radius: 0.5rem; padding: 0.75rem 1rem; margin: 0; }
+.a-sub { margin: 0.5rem 0 0; }
+.contacts { list-style: none; padding: 0; margin: 0; }
+.contacts li { background: var(--card); border: 1px solid var(--rule); border-radius: 0.5rem; padding: 0.75rem 1rem; margin: 0 0 0.5rem; }
+.contacts .name { font-weight: 650; display: block; }
+.contacts .how { font-size: 1.375rem; font-weight: 700; display: block; color: var(--primary); overflow-wrap: anywhere; }
+.contacts .use { font-size: 1.125rem; color: var(--ink-2); display: block; }
+.helper-line { font-weight: 650; }
+
+/* ---- B. A calm note ---- */
+.b-note { font-family: "Iowan Old Style", Charter, "Palatino Linotype", Georgia, serif; background: var(--card); border-top: 8px solid var(--edge); border-radius: 0.25rem 0.25rem 0.75rem 0.75rem; padding: 1.25rem 1.25rem 0.5rem; box-shadow: 0 1px 0 var(--rule); margin: 0 0 1.25rem; line-height: 1.6; }
+.b-pill { display: inline-block; font-family: system-ui, -apple-system, sans-serif; font-size: 1.125rem; font-weight: 700; background: var(--bg); color: var(--ink); border: 2px solid var(--edge); border-radius: 999px; padding: 0 0.75rem; margin: 0 0 0.5rem; }
+.b-note h1 { font-size: 1.875rem; margin: 0 0 0.5rem; }
+.b-do { font-size: 1.5rem; font-weight: 700; line-height: 1.35; border-left: 5px solid var(--edge); padding-left: 0.875rem; margin: 0 0 1rem; }
+.b-thanks { color: var(--ink-2); font-style: italic; }
+.b-others h2 { font-size: 1.25rem; margin: 0 0 0.5rem; }
+
+/* ---- C. One step at a time ---- */
+.c-card { background: var(--card); border: 2px solid var(--rule); border-radius: 0.75rem; padding: 1.25rem; margin: 0 0 1rem; }
+.c-card.first { border-color: var(--edge); background: linear-gradient(var(--bg), var(--bg)) top / 100% 0.5rem no-repeat, var(--card); padding-top: 1.5rem; }
+.c-count { font-size: 1.125rem; color: var(--ink-2); margin: 0 0 0.25rem; }
+.c-risk { font-weight: 700; font-size: 1.125rem; color: var(--ink); background: var(--bg); border: 2px solid var(--edge); border-radius: 0.375rem; display: inline-block; padding: 0 0.5rem; margin: 0 0 0.5rem; }
+.c-card h1 { font-size: 1.625rem; margin: 0 0 0.75rem; }
+.c-do { font-size: 1.625rem; font-weight: 700; line-height: 1.35; margin: 0 0 1rem; }
+.c-why { color: var(--ink-2); }
+.c-nav { display: flex; flex-direction: column; }
+</style>
+</head>
+<body>
+<div class="proto" id="proto"></div>
+<main id="app"></main>
+
+<script>
+"use strict";
+
+// Contacts exactly as written in docs/kb/scam-playbook.json.
+const CONTACTS = {
+  ftc: { name: "Federal Trade Commission", how: "reportfraud.ftc.gov", use: "Report a scam online" },
+  aarp: { name: "AARP Fraud Watch Network Helpline", how: "877-908-3360", use: "Call if you think you, a relative or a friend is being targeted by a scam" },
+  spam: { name: "Your phone company's spam line", how: "7726", use: "Forward a scam text to 7726 (SPAM)" },
+};
+
+const HEADLINE = {
+  high: ["High risk", "This is very likely a scam."],
+  medium: ["Medium risk", "Be careful with this one."],
+  low: ["Low risk", "This looks like a normal message."],
+};
+
+// Every AI answer below is copied from a saved production run except "medium",
+// which no run produced; it is hand-written from the family_emergency playbook entry.
+// {H} is the trusted person's name, or "someone you trust" when skipped.
+const STATES = {
+  "high-call": {
+    label: "High: a described call",
+    origin: "Saved production answer: fixtures/runs/u3-production-lookup.json, grandparent-call-described. Contacts are the ones the server adds for family_emergency.",
+    message: "My grandson Tyler just called me crying. He said he was in a car accident and he is in jail and needs $3,000 for bail. He begged me not to tell his mother. Then a man who said he was his lawyer got on the phone and said I can pay with gift cards from Walgreens and read him the numbers. His voice sounded a little different but he said his nose was broken.",
+    risk: "high",
+    whatItIs: "This is a family emergency scam. The main warning sign is that someone claims your grandson is in trouble and asks for money using gift cards while telling you to keep it a secret.",
+    nextStep: "Don't send money.",
+    moreSteps: [
+      "Call your family member on a number you know is theirs and ask if they're really in trouble.",
+      "Tell someone else in the family, even though they said to keep it secret.",
+    ],
+    helperLine: "Talk to {H} before you do anything.",
+    contacts: ["ftc", "aarp"],
+  },
+  "high-text": {
+    label: "High: a pasted text",
+    origin: "Saved production answer: fixtures/runs/u3-wording-production.json, package-redelivery-text.",
+    message: "USPS: Your package is on hold at our warehouse because of an incomplete address. Please update your details and pay the $1.99 redelivery fee within 48 hours or it will be returned: https://usps-redelivery-help.com",
+    risk: "high",
+    whatItIs: "This is a fake delivery text pretending to be from the USPS. The main warning sign is that it asks you to click a link and pay a small fee.",
+    nextStep: "Don't click the link and don't pay the fee.",
+    moreSteps: [
+      "If you are expecting a package, check it on the shipper's own website or app, not through the link in the text.",
+      "Forward the text to 7726, then delete it.",
+    ],
+    helperLine: "Talk to {H} before you do anything.",
+    contacts: ["spam", "ftc"],
+  },
+  medium: {
+    label: "Medium",
+    origin: "Hand-written for this prototype. No saved run has a medium answer. Wording follows the family_emergency playbook steps; not produced by Gemini.",
+    message: "Hi Grandma, it's me. I dropped my phone in the lake so this is my new number. Can you text me back? I need to ask you something.",
+    risk: "medium",
+    whatItIs: "Someone says they're your grandchild, texting from a new number. It doesn't ask for money yet, but fake family emergencies often start this way.",
+    nextStep: "Before you reply, call your grandchild on a number you know is theirs.",
+    moreSteps: [
+      "Don't send money or gift cards to this new number.",
+      "Tell someone else in the family, even if they ask you to keep it secret.",
+    ],
+    helperLine: "Talk to {H} before you do anything.",
+    contacts: ["ftc", "aarp"],
+  },
+  low: {
+    label: "Low",
+    origin: "Saved production answer: fixtures/runs/u3-wording-production.json, pharmacy-ready-text. The server adds no contacts for not_a_scam.",
+    message: "CVS Pharmacy: Your prescription for MARGARET is ready for pickup at 1420 Main St. Pickup by Dec 6. Reply STOP to opt out of texts.",
+    risk: "low",
+    whatItIs: "This is a standard text from CVS Pharmacy letting you know your prescription is ready. It asks for no money, passwords, or personal details.",
+    nextStep: "If you're still unsure, contact the company with a number or website you know is real, not one in the message.",
+    moreSteps: [],
+    helperLine: "If you're unsure, show it to {H}.",
+    contacts: [],
+  },
+  fallback: {
+    label: "AI unavailable",
+    origin: "Fixed fallback text from src/lib/get-guidance.ts, as saved in fixtures/runs/u3-wording-production.json (forced timeout). No risk level, on purpose.",
+    message: "(any message; the fallback does not depend on it)",
+    risk: null,
+    whatItIs: "We couldn't check this message just now. Until you can, treat it with care.",
+    nextStep: "Don't reply, don't click any link, and don't send money or gift cards.",
+    moreSteps: [
+      "If it says it's from a company or an agency, contact them with a number you already trust, like the one on your card or bill.",
+      "Show the message to {H} before you do anything.",
+      "You can try Second Look again in a few minutes.",
+    ],
+    helperLine: null,
+    contacts: [{ name: "AARP Fraud Watch Network Helpline", how: "877-908-3360", use: "The call is free." }],
+  },
+};
+
+const VARIANTS = {
+  a: { name: "A. Labeled sections", tests: "SilverShield's answer format with headings: risk band with a low/medium/high scale, what it is, what to do now, then, who can help." },
+  b: { name: "B. A calm note", tests: "Reads like a short note from a calm person: no section headings, a small risk label, the action set apart, the helper named in the text, thanks at the end." },
+  c: { name: "C. One step at a time", tests: "One action per screen, taken literally: verdict and first action, then each extra step, then who can help, with Next and Back." },
+};
+
+const S = { v: "a", s: "high-call", helper: true, step: 0, focus: null };
+const HELPER = "Maria";
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+function answer() {
+  const st = STATES[S.s];
+  const who = S.helper ? HELPER : "someone you trust";
+  const fill = (t) => t.replace("{H}", who);
+  return {
+    ...st,
+    moreSteps: st.moreSteps.map(fill),
+    helperLine: st.helperLine ? fill(st.helperLine) : null,
+    contacts: st.contacts.map((c) => (typeof c === "string" ? CONTACTS[c] : c)),
+    tone: st.risk ?? "none",
+  };
+}
+
+function contactList(contacts, showUse = true) {
+  if (contacts.length === 0) return "";
+  return `<ul class="contacts">${contacts
+    .map((c) => `<li><span class="name">${esc(c.name)}</span><span class="how">${esc(c.how)}</span>${showUse ? `<span class="use">${esc(c.use)}</span>` : ""}</li>`)
+    .join("")}</ul>`;
+}
+
+const brand = `<p class="brand">Second Look</p>`;
+const again = `<a class="btn secondary" href="../onboarding/index.html">Check another message</a>`;
+
+// ---------- A. Labeled sections ----------
+
+function renderA(a) {
+  const verdict = a.risk
+    ? `<ol class="a-meter" aria-hidden="true">${["low", "medium", "high"].map((r) => `<li class="${r === a.risk ? "on" : ""}">${r[0].toUpperCase() + r.slice(1)}</li>`).join("")}</ol>
+       <h1 tabindex="-1">${HEADLINE[a.risk][0]}. ${HEADLINE[a.risk][1]}</h1>`
+    : `<h1 tabindex="-1">We couldn't check this message just now.</h1><p class="a-sub">Until you can, treat it with care.</p>`;
+  const whatItIs = a.risk ? `<section class="a-section"><h2>What it is</h2><p>${esc(a.whatItIs)}</p></section>` : "";
+  const then = a.moreSteps.length
+    ? `<section class="a-section"><h2>Then</h2><ol>${a.moreSteps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol></section>`
+    : "";
+  return `${brand}
+  <div class="a-verdict tone-${a.tone}">${verdict}</div>
+  ${whatItIs}
+  <section class="a-section tone-${a.tone}"><h2>What to do now</h2><p class="a-action">${esc(a.nextStep)}</p></section>
+  ${then}
+  <section class="a-section"><h2>Who can help</h2>
+    ${a.helperLine ? `<p class="helper-line">${esc(a.helperLine)}</p>` : ""}
+    ${contactList(a.contacts)}
+  </section>
+  ${again}`;
+}
+
+// ---------- B. A calm note ----------
+
+function renderB(a) {
+  const head = a.risk
+    ? `<p class="b-pill">${HEADLINE[a.risk][0]}</p><h1 tabindex="-1">${HEADLINE[a.risk][1]}</h1><p>${esc(a.whatItIs)}</p>`
+    : `<h1 tabindex="-1">We couldn't check this message just now.</h1><p>Until you can, treat it with care.</p>`;
+  const after = a.moreSteps.length
+    ? `<p>After that:</p><ol>${a.moreSteps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>`
+    : "";
+  const others = a.contacts.length
+    ? `<section class="b-others"><h2>${a.risk ? "Others who can help" : "Who can help"}</h2>${contactList(a.contacts, false)}</section>`
+    : "";
+  return `${brand}
+  <article class="b-note tone-${a.tone}">
+    ${head}
+    <p class="b-do">${esc(a.nextStep)}</p>
+    ${after}
+    ${a.helperLine ? `<p class="helper-line">${esc(a.helperLine)}</p>` : ""}
+    <p class="b-thanks">You did the right thing by checking.</p>
+  </article>
+  ${others}
+  ${again}`;
+}
+
+// ---------- C. One step at a time ----------
+
+function cCards(a) {
+  const first = a.risk
+    ? `<p class="c-risk">${HEADLINE[a.risk][0]}</p><h1 tabindex="-1">${HEADLINE[a.risk][1]}</h1>`
+    : `<h1 tabindex="-1">We couldn't check this message just now.</h1>`;
+  const cards = [
+    { first: true, html: `${first}<p class="c-do">${esc(a.nextStep)}</p><p class="c-why">${esc(a.risk ? a.whatItIs : "Until you can, treat it with care.")}</p>` },
+    ...a.moreSteps.map((s) => ({ html: `<h1 tabindex="-1" class="c-do">${esc(s)}</h1>` })),
+    {
+      html: `<h1 tabindex="-1">Who can help</h1>${a.helperLine ? `<p class="helper-line">${esc(a.helperLine)}</p>` : ""}${contactList(a.contacts)}`,
+      last: true,
+    },
+  ];
+  return cards;
+}
+
+function renderC(a) {
+  const cards = cCards(a);
+  const i = Math.min(S.step, cards.length - 1);
+  const card = cards[i];
+  const nextLabel = i === cards.length - 2 ? "Next: who can help" : "Next step";
+  const nav = card.last
+    ? `${again}${i > 0 ? `<button type="button" class="btn secondary" data-act="c-back">Back</button>` : ""}`
+    : `<button type="button" class="btn primary" data-act="c-next">${nextLabel}</button>${i > 0 ? `<button type="button" class="btn secondary" data-act="c-back">Back</button>` : ""}`;
+  return `${brand}
+  <div class="c-card tone-${a.tone}${card.first ? " first" : ""}">
+    <p class="c-count">${i + 1} of ${cards.length}</p>
+    ${card.html}
+  </div>
+  <div class="c-nav">${nav}</div>`;
+}
+
+// ---------- chrome and render ----------
+
+function renderChrome() {
+  const st = STATES[S.s];
+  const vButtons = Object.entries(VARIANTS).map(([k, x]) => `<button type="button" data-variant="${k}" aria-pressed="${k === S.v}">${x.name}</button>`).join("");
+  const sButtons = Object.entries(STATES).map(([k, x]) => `<button type="button" data-state="${k}" aria-pressed="${k === S.s}">${x.label}</button>`).join("");
+  document.getElementById("proto").innerHTML = `
+  <div class="row"><span class="label">Layout</span>${vButtons}</div>
+  <div class="row"><span class="label">Answer</span>${sButtons}</div>
+  <div class="row"><span class="label">Helper</span>
+    <button type="button" data-helper="1" aria-pressed="${S.helper}">Named (${HELPER})</button>
+    <button type="button" data-helper="0" aria-pressed="${!S.helper}">Skipped</button>
+    <a href="../onboarding/index.html">Onboarding prototypes</a>
+  </div>
+  <div class="row">
+    <p class="what">${esc(VARIANTS[S.v].tests)} Throwaway; no network calls.</p>
+    <p class="what">Source: ${esc(st.origin)}</p>
+    <details><summary>Message that was checked</summary><pre>${esc(st.message)}</pre></details>
+  </div>`;
+}
+
+function readHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (VARIANTS[h.get("v")]) S.v = h.get("v");
+  if (STATES[h.get("s")]) S.s = h.get("s");
+  if (h.has("helper")) S.helper = h.get("helper") !== "0";
+  S.step = Number(h.get("step")) || 0;
+  document.body.classList.toggle("bare", h.get("chrome") === "0");
+}
+
+function writeHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  h.set("v", S.v); h.set("s", S.s); h.set("helper", S.helper ? "1" : "0");
+  if (S.step) h.set("step", S.step); else h.delete("step");
+  history.replaceState(null, "", "#" + h.toString());
+}
+
+function render() {
+  renderChrome();
+  const a = answer();
+  const app = document.getElementById("app");
+  app.innerHTML = { a: renderA, b: renderB, c: renderC }[S.v](a);
+  if (S.focus === "h1") app.querySelector("h1")?.focus();
+  S.focus = null;
+  writeHash();
+}
+
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-variant],[data-state],[data-helper],[data-act]");
+  if (!t) return;
+  if (t.dataset.variant) Object.assign(S, { v: t.dataset.variant, step: 0 });
+  else if (t.dataset.state) Object.assign(S, { s: t.dataset.state, step: 0 });
+  else if (t.dataset.helper) S.helper = t.dataset.helper === "1";
+  else if (t.dataset.act === "c-next") Object.assign(S, { step: S.step + 1, focus: "h1" });
+  else if (t.dataset.act === "c-back") Object.assign(S, { step: Math.max(0, S.step - 1), focus: "h1" });
+  render();
+});
+
+window.addEventListener("hashchange", () => { readHash(); render(); });
+readHash();
+render();
+</script>
+</body>
+</html>

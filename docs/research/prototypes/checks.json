@@ -1,0 +1,2202 @@
+{
+  "ranAt": "2026-11-28T05:36:31.032Z",
+  "browser": "headless Chromium via Puppeteer",
+  "server": "python3 -m http.server 4315 --directory docs/research/prototypes",
+  "shots": [
+    {
+      "file": "screenshots/ob-a-1-phone.png",
+      "note": "Onboarding A: first screen, phone",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/ob-a-1-phone-full.png",
+      "note": "Onboarding A: first screen, phone, full page",
+      "viewport": "390x844",
+      "fullPage": true
+    },
+    {
+      "file": "screenshots/ob-a-1-desktop.png",
+      "note": "Onboarding A: first screen, desktop, switcher visible",
+      "viewport": "1280x900",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/ob-a-1-zoom200.png",
+      "note": "Onboarding A: 1280x900 window at 200% zoom (640x450 CSS px)",
+      "viewport": "640x450",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/ob-a-1-text200.png",
+      "note": "Onboarding A: phone with text size at 200%",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/ob-b-1-phone.png",
+      "note": "Onboarding B: first screen, phone",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/ob-b-1-phone-full.png",
+      "note": "Onboarding B: first screen, phone, full page",
+      "viewport": "390x844",
+      "fullPage": true
+    },
+    {
+      "file": "screenshots/ob-b-1-desktop.png",
+      "note": "Onboarding B: first screen, desktop, switcher visible",
+      "viewport": "1280x900",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/ob-b-1-zoom200.png",
+      "note": "Onboarding B: 1280x900 window at 200% zoom (640x450 CSS px)",
+      "viewport": "640x450",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/ob-b-1-text200.png",
+      "note": "Onboarding B: phone with text size at 200%",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/ob-c-1-phone.png",
+      "note": "Onboarding C: first screen, phone",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/ob-c-1-phone-full.png",
+      "note": "Onboarding C: first screen, phone, full page",
+      "viewport": "390x844",
+      "fullPage": true
+    },
+    {
+      "file": "screenshots/ob-c-1-desktop.png",
+      "note": "Onboarding C: first screen, desktop, switcher visible",
+      "viewport": "1280x900",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/ob-c-1-zoom200.png",
+      "note": "Onboarding C: 1280x900 window at 200% zoom (640x450 CSS px)",
+      "viewport": "640x450",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/ob-c-1-text200.png",
+      "note": "Onboarding C: phone with text size at 200%",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/ob-a-error-phone.png",
+      "note": "Onboarding A: empty submit shows an error, focus in the box",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/ob-a-stub-phone.png",
+      "note": "Onboarding A: prototype stop after Get guidance (no request sent)",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/ob-b-2-phone.png",
+      "note": "Onboarding B: step 2 after naming Maria",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/ob-b-2-skip-phone.png",
+      "note": "Onboarding B: step 2 after Skip",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/ob-b-stub-phone.png",
+      "note": "Onboarding B: prototype stop after Skip",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/ob-c-2-call-phone.png",
+      "note": "Onboarding C: screen 2 for a phone call",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/ob-c-2-text-phone.png",
+      "note": "Onboarding C: screen 2 for a text",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/ob-c-stub-phone.png",
+      "note": "Onboarding C: prototype stop",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/g-a-high-call-phone.png",
+      "note": "Guidance A: high-call, phone first screen",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/g-a-high-call-phone-full.png",
+      "note": "Guidance A: high-call, phone full page",
+      "viewport": "390x844",
+      "fullPage": true
+    },
+    {
+      "file": "screenshots/g-a-high-text-phone.png",
+      "note": "Guidance A: high-text, phone first screen",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/g-a-high-text-phone-full.png",
+      "note": "Guidance A: high-text, phone full page",
+      "viewport": "390x844",
+      "fullPage": true
+    },
+    {
+      "file": "screenshots/g-a-medium-phone.png",
+      "note": "Guidance A: medium, phone first screen",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/g-a-medium-phone-full.png",
+      "note": "Guidance A: medium, phone full page",
+      "viewport": "390x844",
+      "fullPage": true
+    },
+    {
+      "file": "screenshots/g-a-low-phone.png",
+      "note": "Guidance A: low, phone first screen",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/g-a-low-phone-full.png",
+      "note": "Guidance A: low, phone full page",
+      "viewport": "390x844",
+      "fullPage": true
+    },
+    {
+      "file": "screenshots/g-a-fallback-phone.png",
+      "note": "Guidance A: fallback, phone first screen",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/g-a-fallback-phone-full.png",
+      "note": "Guidance A: fallback, phone full page",
+      "viewport": "390x844",
+      "fullPage": true
+    },
+    {
+      "file": "screenshots/g-a-medium-noHelper-phone-full.png",
+      "note": "Guidance A: medium, trusted person skipped, full page",
+      "viewport": "390x844",
+      "fullPage": true
+    },
+    {
+      "file": "screenshots/g-a-high-call-desktop.png",
+      "note": "Guidance A: high call, desktop, switcher visible",
+      "viewport": "1280x900",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/g-a-high-call-zoom200.png",
+      "note": "Guidance A: 1280x900 window at 200% zoom (640x450 CSS px)",
+      "viewport": "640x450",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/g-a-high-call-text200.png",
+      "note": "Guidance A: high call, phone with text size at 200%",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/g-b-high-call-phone.png",
+      "note": "Guidance B: high-call, phone first screen",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/g-b-high-call-phone-full.png",
+      "note": "Guidance B: high-call, phone full page",
+      "viewport": "390x844",
+      "fullPage": true
+    },
+    {
+      "file": "screenshots/g-b-high-text-phone.png",
+      "note": "Guidance B: high-text, phone first screen",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/g-b-high-text-phone-full.png",
+      "note": "Guidance B: high-text, phone full page",
+      "viewport": "390x844",
+      "fullPage": true
+    },
+    {
+      "file": "screenshots/g-b-medium-phone.png",
+      "note": "Guidance B: medium, phone first screen",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/g-b-medium-phone-full.png",
+      "note": "Guidance B: medium, phone full page",
+      "viewport": "390x844",
+      "fullPage": true
+    },
+    {
+      "file": "screenshots/g-b-low-phone.png",
+      "note": "Guidance B: low, phone first screen",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/g-b-low-phone-full.png",
+      "note": "Guidance B: low, phone full page",
+      "viewport": "390x844",
+      "fullPage": true
+    },
+    {
+      "file": "screenshots/g-b-fallback-phone.png",
+      "note": "Guidance B: fallback, phone first screen",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/g-b-fallback-phone-full.png",
+      "note": "Guidance B: fallback, phone full page",
+      "viewport": "390x844",
+      "fullPage": true
+    },
+    {
+      "file": "screenshots/g-b-medium-noHelper-phone-full.png",
+      "note": "Guidance B: medium, trusted person skipped, full page",
+      "viewport": "390x844",
+      "fullPage": true
+    },
+    {
+      "file": "screenshots/g-b-high-call-desktop.png",
+      "note": "Guidance B: high call, desktop, switcher visible",
+      "viewport": "1280x900",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/g-b-high-call-zoom200.png",
+      "note": "Guidance B: 1280x900 window at 200% zoom (640x450 CSS px)",
+      "viewport": "640x450",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/g-b-high-call-text200.png",
+      "note": "Guidance B: high call, phone with text size at 200%",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/g-c-high-call-phone.png",
+      "note": "Guidance C: high-call, phone first screen",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/g-c-high-call-phone-full.png",
+      "note": "Guidance C: high-call, phone full page",
+      "viewport": "390x844",
+      "fullPage": true
+    },
+    {
+      "file": "screenshots/g-c-high-text-phone.png",
+      "note": "Guidance C: high-text, phone first screen",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/g-c-high-text-phone-full.png",
+      "note": "Guidance C: high-text, phone full page",
+      "viewport": "390x844",
+      "fullPage": true
+    },
+    {
+      "file": "screenshots/g-c-medium-phone.png",
+      "note": "Guidance C: medium, phone first screen",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/g-c-medium-phone-full.png",
+      "note": "Guidance C: medium, phone full page",
+      "viewport": "390x844",
+      "fullPage": true
+    },
+    {
+      "file": "screenshots/g-c-low-phone.png",
+      "note": "Guidance C: low, phone first screen",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/g-c-low-phone-full.png",
+      "note": "Guidance C: low, phone full page",
+      "viewport": "390x844",
+      "fullPage": true
+    },
+    {
+      "file": "screenshots/g-c-fallback-phone.png",
+      "note": "Guidance C: fallback, phone first screen",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/g-c-fallback-phone-full.png",
+      "note": "Guidance C: fallback, phone full page",
+      "viewport": "390x844",
+      "fullPage": true
+    },
+    {
+      "file": "screenshots/g-c-medium-noHelper-phone-full.png",
+      "note": "Guidance C: medium, trusted person skipped, full page",
+      "viewport": "390x844",
+      "fullPage": true
+    },
+    {
+      "file": "screenshots/g-c-high-call-desktop.png",
+      "note": "Guidance C: high call, desktop, switcher visible",
+      "viewport": "1280x900",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/g-c-high-call-zoom200.png",
+      "note": "Guidance C: 1280x900 window at 200% zoom (640x450 CSS px)",
+      "viewport": "640x450",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/g-c-high-call-text200.png",
+      "note": "Guidance C: high call, phone with text size at 200%",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/g-c-high-call-step2-phone.png",
+      "note": "Guidance C: high call, card 2, reached with Tab and Enter",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/g-c-high-call-step3-phone.png",
+      "note": "Guidance C: high call, card 3, reached with Tab and Enter",
+      "viewport": "390x844",
+      "fullPage": false
+    },
+    {
+      "file": "screenshots/g-c-high-call-step4-phone.png",
+      "note": "Guidance C: high call, card 4, reached with Tab and Enter",
+      "viewport": "390x844",
+      "fullPage": false
+    }
+  ],
+  "measures": [
+    {
+      "name": "ob-a screen 1, phone",
+      "viewport": "390x844",
+      "minTextPx": 18,
+      "minTextSample": "Paste a text or email here. For a phone ",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "a-helper",
+        "w": 350,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 1294,
+      "actionSel": "button[type=submit]",
+      "actionBottom": 1123,
+      "actionAboveFold": false,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": false
+    },
+    {
+      "name": "ob-a screen 1, small phone",
+      "viewport": "375x667",
+      "minTextPx": 18,
+      "minTextSample": "Paste a text or email here. For a phone ",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "a-helper",
+        "w": 335,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 1353,
+      "actionSel": "button[type=submit]",
+      "actionBottom": 1182,
+      "actionAboveFold": false,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": false
+    },
+    {
+      "name": "ob-a screen 1, desktop",
+      "viewport": "1280x900",
+      "minTextPx": 18,
+      "minTextSample": "Paste a text or email here. For a phone ",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "a-helper",
+        "w": 504,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 1290,
+      "actionSel": "button[type=submit]",
+      "actionBottom": 1146,
+      "actionAboveFold": false,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": false
+    },
+    {
+      "name": "ob-a screen 1, 200% zoom",
+      "viewport": "640x450",
+      "minTextPx": 18,
+      "minTextSample": "Paste a text or email here. For a phone ",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "a-helper",
+        "w": 504,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 1114,
+      "actionSel": "button[type=submit]",
+      "actionBottom": 971,
+      "actionAboveFold": false,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": false
+    },
+    {
+      "name": "ob-a screen 1, 320 px reflow",
+      "viewport": "320x568",
+      "minTextPx": 18,
+      "minTextSample": "Paste a text or email here. For a phone ",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "a-helper",
+        "w": 280,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 1412,
+      "actionSel": "button[type=submit]",
+      "actionBottom": 1241,
+      "actionAboveFold": false,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": false
+    },
+    {
+      "name": "ob-a screen 1, phone, text 200%",
+      "viewport": "390x844",
+      "minTextPx": 36,
+      "minTextSample": "Paste a text or email here. For a phone ",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "a-helper",
+        "w": 310,
+        "h": 114
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 3992,
+      "actionSel": "button[type=submit]",
+      "actionBottom": 3481,
+      "actionAboveFold": false,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": false
+    },
+    {
+      "name": "ob-b screen 1, phone",
+      "viewport": "390x844",
+      "minTextPx": 18,
+      "minTextSample": "Step 1 of 2",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "b-helper",
+        "w": 350,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 881,
+      "actionSel": "button[type=submit]",
+      "actionBottom": 638,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": false
+    },
+    {
+      "name": "ob-b screen 1, small phone",
+      "viewport": "375x667",
+      "minTextPx": 18,
+      "minTextSample": "Step 1 of 2",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "b-helper",
+        "w": 335,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 912,
+      "actionSel": "button[type=submit]",
+      "actionBottom": 669,
+      "actionAboveFold": false,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": false
+    },
+    {
+      "name": "ob-b screen 1, desktop",
+      "viewport": "1280x900",
+      "minTextPx": 18,
+      "minTextSample": "Step 1 of 2",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "b-helper",
+        "w": 504,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 970,
+      "actionSel": "button[type=submit]",
+      "actionBottom": 755,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": false
+    },
+    {
+      "name": "ob-b screen 1, 200% zoom",
+      "viewport": "640x450",
+      "minTextPx": 18,
+      "minTextSample": "Step 1 of 2",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "b-helper",
+        "w": 504,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 794,
+      "actionSel": "button[type=submit]",
+      "actionBottom": 580,
+      "actionAboveFold": false,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": false
+    },
+    {
+      "name": "ob-b screen 1, 320 px reflow",
+      "viewport": "320x568",
+      "minTextPx": 18,
+      "minTextSample": "Step 1 of 2",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "b-helper",
+        "w": 280,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 981,
+      "actionSel": "button[type=submit]",
+      "actionBottom": 738,
+      "actionAboveFold": false,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": false
+    },
+    {
+      "name": "ob-b screen 1, phone, text 200%",
+      "viewport": "390x844",
+      "minTextPx": 36,
+      "minTextSample": "Step 1 of 2",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "b-helper",
+        "w": 310,
+        "h": 114
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 2663,
+      "actionSel": "button[type=submit]",
+      "actionBottom": 2014,
+      "actionAboveFold": false,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": false
+    },
+    {
+      "name": "ob-c screen 1, phone",
+      "viewport": "390x844",
+      "minTextPx": 18,
+      "minTextSample": "Nothing to paste? That's fine.",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "A text message",
+        "w": 350,
+        "h": 67
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 844,
+      "actionSel": ".choice",
+      "actionBottom": 309,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": false
+    },
+    {
+      "name": "ob-c screen 1, small phone",
+      "viewport": "375x667",
+      "minTextPx": 18,
+      "minTextSample": "Nothing to paste? That's fine.",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "A text message",
+        "w": 335,
+        "h": 67
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 783,
+      "actionSel": ".choice",
+      "actionBottom": 346,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": false
+    },
+    {
+      "name": "ob-c screen 1, desktop",
+      "viewport": "1280x900",
+      "minTextPx": 18,
+      "minTextSample": "Nothing to paste? That's fine.",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "A text message",
+        "w": 504,
+        "h": 67
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 900,
+      "actionSel": ".choice",
+      "actionBottom": 453,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": false
+    },
+    {
+      "name": "ob-c screen 1, 200% zoom",
+      "viewport": "640x450",
+      "minTextPx": 18,
+      "minTextSample": "Nothing to paste? That's fine.",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "A text message",
+        "w": 504,
+        "h": 67
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 686,
+      "actionSel": ".choice",
+      "actionBottom": 278,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": false
+    },
+    {
+      "name": "ob-c screen 1, 320 px reflow",
+      "viewport": "320x568",
+      "minTextPx": 18,
+      "minTextSample": "Nothing to paste? That's fine.",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "A text message",
+        "w": 280,
+        "h": 67
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 841,
+      "actionSel": ".choice",
+      "actionBottom": 346,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": false
+    },
+    {
+      "name": "ob-c screen 1, phone, text 200%",
+      "viewport": "390x844",
+      "minTextPx": 36,
+      "minTextSample": "Nothing to paste? That's fine.",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "An email",
+        "w": 310,
+        "h": 130
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 2275,
+      "actionSel": ".choice",
+      "actionBottom": 949,
+      "actionAboveFold": false,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": false
+    },
+    {
+      "name": "ob-b screen 2 (named), phone",
+      "viewport": "390x844",
+      "minTextPx": 18,
+      "minTextSample": "Step 2 of 2",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Change",
+        "w": 68,
+        "h": 47
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 1079,
+      "actionSel": "button[type=submit]",
+      "actionBottom": 960,
+      "actionAboveFold": false,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": false
+    },
+    {
+      "name": "ob-b screen 2 (skipped), small phone",
+      "viewport": "375x667",
+      "minTextPx": 18,
+      "minTextSample": "Step 2 of 2",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Get guidance",
+        "w": 335,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 953,
+      "actionSel": "button[type=submit]",
+      "actionBottom": 834,
+      "actionAboveFold": false,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": false
+    },
+    {
+      "name": "ob-c screen 2 (call), phone",
+      "viewport": "390x844",
+      "minTextPx": 18,
+      "minTextSample": "A phone call or voicemail",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "c-helper",
+        "w": 350,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 1103,
+      "actionSel": "button[type=submit]",
+      "actionBottom": 984,
+      "actionAboveFold": false,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": false
+    },
+    {
+      "name": "g-a high-call, phone",
+      "viewport": "390x844",
+      "minTextPx": 18,
+      "minTextSample": "Low",
+      "minContrast": 6.25,
+      "minContrastSample": "High",
+      "minTarget": {
+        "label": "Check another message",
+        "w": 350,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 1260,
+      "actionSel": ".a-action",
+      "actionBottom": 525,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-a high-call, small phone",
+      "viewport": "375x667",
+      "minTextPx": 18,
+      "minTextSample": "Low",
+      "minContrast": 6.25,
+      "minContrastSample": "High",
+      "minTarget": {
+        "label": "Check another message",
+        "w": 335,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 1322,
+      "actionSel": ".a-action",
+      "actionBottom": 525,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-a high-text, phone",
+      "viewport": "390x844",
+      "minTextPx": 18,
+      "minTextSample": "Low",
+      "minContrast": 6.25,
+      "minContrastSample": "High",
+      "minTarget": {
+        "label": "Check another message",
+        "w": 350,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 1234,
+      "actionSel": ".a-action",
+      "actionBottom": 527,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-a high-text, small phone",
+      "viewport": "375x667",
+      "minTextPx": 18,
+      "minTextSample": "Low",
+      "minContrast": 6.25,
+      "minContrastSample": "High",
+      "minTarget": {
+        "label": "Check another message",
+        "w": 335,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 1296,
+      "actionSel": ".a-action",
+      "actionBottom": 527,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-a medium, phone",
+      "viewport": "390x844",
+      "minTextPx": 18,
+      "minTextSample": "Low",
+      "minContrast": 5.87,
+      "minContrastSample": "Medium",
+      "minTarget": {
+        "label": "Check another message",
+        "w": 350,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 1263,
+      "actionSel": ".a-action",
+      "actionBottom": 559,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-a medium, small phone",
+      "viewport": "375x667",
+      "minTextPx": 18,
+      "minTextSample": "Low",
+      "minContrast": 5.87,
+      "minContrastSample": "Medium",
+      "minTarget": {
+        "label": "Check another message",
+        "w": 335,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 1356,
+      "actionSel": ".a-action",
+      "actionBottom": 590,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-a low, phone",
+      "viewport": "390x844",
+      "minTextPx": 18,
+      "minTextSample": "Low",
+      "minContrast": 6.48,
+      "minContrastSample": "Low",
+      "minTarget": {
+        "label": "Check another message",
+        "w": 350,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 844,
+      "actionSel": ".a-action",
+      "actionBottom": 591,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-a low, small phone",
+      "viewport": "375x667",
+      "minTextPx": 18,
+      "minTextSample": "Low",
+      "minContrast": 6.48,
+      "minContrastSample": "Low",
+      "minTarget": {
+        "label": "Check another message",
+        "w": 335,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 894,
+      "actionSel": ".a-action",
+      "actionBottom": 690,
+      "actionAboveFold": false,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-a fallback, phone",
+      "viewport": "390x844",
+      "minTextPx": 18,
+      "minTextSample": "What to do now",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Check another message",
+        "w": 350,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 1014,
+      "actionSel": ".a-action",
+      "actionBottom": 380,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": false
+    },
+    {
+      "name": "g-a fallback, small phone",
+      "viewport": "375x667",
+      "minTextPx": 18,
+      "minTextSample": "What to do now",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Check another message",
+        "w": 335,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 1049,
+      "actionSel": ".a-action",
+      "actionBottom": 415,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": false
+    },
+    {
+      "name": "g-a high-call, desktop",
+      "viewport": "1280x900",
+      "minTextPx": 18,
+      "minTextSample": "Low",
+      "minContrast": 6.25,
+      "minContrastSample": "High",
+      "minTarget": {
+        "label": "Check another message",
+        "w": 504,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 1465,
+      "actionSel": ".a-action",
+      "actionBottom": 792,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-a high-call, 200% zoom",
+      "viewport": "640x450",
+      "minTextPx": 18,
+      "minTextSample": "Low",
+      "minContrast": 6.25,
+      "minContrastSample": "High",
+      "minTarget": {
+        "label": "Check another message",
+        "w": 504,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 1132,
+      "actionSel": ".a-action",
+      "actionBottom": 459,
+      "actionAboveFold": false,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-a high-call, 320 px reflow",
+      "viewport": "320x568",
+      "minTextPx": 18,
+      "minTextSample": "Low",
+      "minContrast": 6.25,
+      "minContrastSample": "High",
+      "minTarget": {
+        "label": "Check another message",
+        "w": 280,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 1478,
+      "actionSel": ".a-action",
+      "actionBottom": 591,
+      "actionAboveFold": false,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-a high-call, phone, text 200%",
+      "viewport": "390x844",
+      "minTextPx": 36,
+      "minTextSample": "Low",
+      "minContrast": 6.25,
+      "minContrastSample": "High",
+      "minTarget": {
+        "label": "Check another message",
+        "w": 310,
+        "h": 238
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 4732,
+      "actionSel": ".a-action",
+      "actionBottom": 1919,
+      "actionAboveFold": false,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-b high-call, phone",
+      "viewport": "390x844",
+      "minTextPx": 18,
+      "minTextSample": "High risk",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Check another message",
+        "w": 350,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 1265,
+      "actionSel": ".b-do",
+      "actionBottom": 460,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-b high-call, small phone",
+      "viewport": "375x667",
+      "minTextPx": 18,
+      "minTextSample": "High risk",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Check another message",
+        "w": 335,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 1297,
+      "actionSel": ".b-do",
+      "actionBottom": 460,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-b high-text, phone",
+      "viewport": "390x844",
+      "minTextPx": 18,
+      "minTextSample": "High risk",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Check another message",
+        "w": 350,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 1235,
+      "actionSel": ".b-do",
+      "actionBottom": 461,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-b high-text, small phone",
+      "viewport": "375x667",
+      "minTextPx": 18,
+      "minTextSample": "High risk",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Check another message",
+        "w": 335,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 1298,
+      "actionSel": ".b-do",
+      "actionBottom": 461,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-b medium, phone",
+      "viewport": "390x844",
+      "minTextPx": 18,
+      "minTextSample": "Medium risk",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Check another message",
+        "w": 350,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 1299,
+      "actionSel": ".b-do",
+      "actionBottom": 525,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-b medium, small phone",
+      "viewport": "375x667",
+      "minTextPx": 18,
+      "minTextSample": "Medium risk",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Check another message",
+        "w": 335,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 1299,
+      "actionSel": ".b-do",
+      "actionBottom": 525,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-b low, phone",
+      "viewport": "390x844",
+      "minTextPx": 18,
+      "minTextSample": "Low risk",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Check another message",
+        "w": 350,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 869,
+      "actionSel": ".b-do",
+      "actionBottom": 590,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-b low, small phone",
+      "viewport": "375x667",
+      "minTextPx": 18,
+      "minTextSample": "Low risk",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Check another message",
+        "w": 335,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 869,
+      "actionSel": ".b-do",
+      "actionBottom": 590,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-b fallback, phone",
+      "viewport": "390x844",
+      "minTextPx": 20,
+      "minTextSample": "Second Look",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Check another message",
+        "w": 350,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 1059,
+      "actionSel": ".b-do",
+      "actionBottom": 361,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": false
+    },
+    {
+      "name": "g-b fallback, small phone",
+      "viewport": "375x667",
+      "minTextPx": 20,
+      "minTextSample": "Second Look",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Check another message",
+        "w": 335,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 1091,
+      "actionSel": ".b-do",
+      "actionBottom": 361,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": false
+    },
+    {
+      "name": "g-b high-call, desktop",
+      "viewport": "1280x900",
+      "minTextPx": 18,
+      "minTextSample": "High risk",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Check another message",
+        "w": 504,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 1370,
+      "actionSel": ".b-do",
+      "actionBottom": 691,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-b high-call, 200% zoom",
+      "viewport": "640x450",
+      "minTextPx": 18,
+      "minTextSample": "High risk",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Check another message",
+        "w": 504,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 1037,
+      "actionSel": ".b-do",
+      "actionBottom": 359,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-b high-call, 320 px reflow",
+      "viewport": "320x568",
+      "minTextPx": 18,
+      "minTextSample": "High risk",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Check another message",
+        "w": 280,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 1488,
+      "actionSel": ".b-do",
+      "actionBottom": 524,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-b high-call, phone, text 200%",
+      "viewport": "390x844",
+      "minTextPx": 36,
+      "minTextSample": "High risk",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Check another message",
+        "w": 310,
+        "h": 238
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 5397,
+      "actionSel": ".b-do",
+      "actionBottom": 1892,
+      "actionAboveFold": false,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-c high-call, phone",
+      "viewport": "390x844",
+      "minTextPx": 18,
+      "minTextSample": "1 of 4",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Next step",
+        "w": 350,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 844,
+      "actionSel": ".c-do",
+      "actionBottom": 245,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-c high-call, small phone",
+      "viewport": "375x667",
+      "minTextPx": 18,
+      "minTextSample": "1 of 4",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Next step",
+        "w": 335,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 667,
+      "actionSel": ".c-do",
+      "actionBottom": 278,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-c high-text, phone",
+      "viewport": "390x844",
+      "minTextPx": 18,
+      "minTextSample": "1 of 4",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Next step",
+        "w": 350,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 844,
+      "actionSel": ".c-do",
+      "actionBottom": 280,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-c high-text, small phone",
+      "viewport": "375x667",
+      "minTextPx": 18,
+      "minTextSample": "1 of 4",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Next step",
+        "w": 335,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 667,
+      "actionSel": ".c-do",
+      "actionBottom": 313,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-c medium, phone",
+      "viewport": "390x844",
+      "minTextPx": 18,
+      "minTextSample": "1 of 4",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Next step",
+        "w": 350,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 844,
+      "actionSel": ".c-do",
+      "actionBottom": 351,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-c medium, small phone",
+      "viewport": "375x667",
+      "minTextPx": 18,
+      "minTextSample": "1 of 4",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Next step",
+        "w": 335,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 683,
+      "actionSel": ".c-do",
+      "actionBottom": 351,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-c low, phone",
+      "viewport": "390x844",
+      "minTextPx": 18,
+      "minTextSample": "1 of 2",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Next: who can help",
+        "w": 350,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 844,
+      "actionSel": ".c-do",
+      "actionBottom": 418,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-c low, small phone",
+      "viewport": "375x667",
+      "minTextPx": 18,
+      "minTextSample": "1 of 2",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Next: who can help",
+        "w": 335,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 785,
+      "actionSel": ".c-do",
+      "actionBottom": 453,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-c fallback, phone",
+      "viewport": "390x844",
+      "minTextPx": 18,
+      "minTextSample": "1 of 5",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Next step",
+        "w": 350,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 844,
+      "actionSel": ".c-do",
+      "actionBottom": 307,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": false
+    },
+    {
+      "name": "g-c fallback, small phone",
+      "viewport": "375x667",
+      "minTextPx": 18,
+      "minTextSample": "1 of 5",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Next step",
+        "w": 335,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 667,
+      "actionSel": ".c-do",
+      "actionBottom": 307,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": false
+    },
+    {
+      "name": "g-c high-call, desktop",
+      "viewport": "1280x900",
+      "minTextPx": 18,
+      "minTextSample": "1 of 4",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Next step",
+        "w": 504,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 900,
+      "actionSel": ".c-do",
+      "actionBottom": 578,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-c high-call, 200% zoom",
+      "viewport": "640x450",
+      "minTextPx": 18,
+      "minTextSample": "1 of 4",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Next step",
+        "w": 504,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 546,
+      "actionSel": ".c-do",
+      "actionBottom": 245,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-c high-call, 320 px reflow",
+      "viewport": "320x568",
+      "minTextPx": 18,
+      "minTextSample": "1 of 4",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Next step",
+        "w": 280,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 703,
+      "actionSel": ".c-do",
+      "actionBottom": 278,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-c high-call, phone, text 200%",
+      "viewport": "390x844",
+      "minTextPx": 36,
+      "minTextSample": "1 of 4",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Next step",
+        "w": 310,
+        "h": 114
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 2223,
+      "actionSel": ".c-do",
+      "actionBottom": 821,
+      "actionAboveFold": true,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": true
+    },
+    {
+      "name": "g-c high-call card 2, phone",
+      "viewport": "390x844",
+      "minTextPx": 18,
+      "minTextSample": "2 of 4",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Next step",
+        "w": 350,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 844,
+      "actionSel": null,
+      "actionBottom": null,
+      "actionAboveFold": null,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": false
+    },
+    {
+      "name": "g-c high-call card 3, phone",
+      "viewport": "390x844",
+      "minTextPx": 18,
+      "minTextSample": "3 of 4",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Next: who can help",
+        "w": 350,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 844,
+      "actionSel": null,
+      "actionBottom": null,
+      "actionAboveFold": null,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": false
+    },
+    {
+      "name": "g-c high-call card 4, phone",
+      "viewport": "390x844",
+      "minTextPx": 18,
+      "minTextSample": "4 of 4",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Check another message",
+        "w": 350,
+        "h": 59
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 844,
+      "actionSel": null,
+      "actionBottom": null,
+      "actionAboveFold": null,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": false
+    },
+    {
+      "name": "g-c high-call card 4 (contacts), phone, text 200%",
+      "viewport": "390x844",
+      "minTextPx": 36,
+      "minTextSample": "4 of 4",
+      "minContrast": 8.25,
+      "minContrastSample": "Second Look",
+      "minTarget": {
+        "label": "Back",
+        "w": 310,
+        "h": 114
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 2877,
+      "actionSel": null,
+      "actionBottom": null,
+      "actionAboveFold": null,
+      "saysSafe": false,
+      "exclamations": 0,
+      "riskLabel": false
+    }
+  ],
+  "interactions": [
+    {
+      "flow": "onboarding A",
+      "step": "Tab reaches the message box first",
+      "pass": true,
+      "detail": {
+        "tag": "textarea",
+        "id": "a-msg",
+        "text": "",
+        "outline": "solid 3px"
+      }
+    },
+    {
+      "flow": "onboarding A",
+      "step": "next Tab is the trusted-person field",
+      "pass": true,
+      "detail": {
+        "tag": "input",
+        "id": "a-helper",
+        "text": "",
+        "outline": "solid 3px"
+      }
+    },
+    {
+      "flow": "onboarding A",
+      "step": "next Tab is Get guidance, with a visible outline",
+      "pass": true,
+      "detail": {
+        "tag": "button",
+        "id": null,
+        "text": "Get guidance",
+        "outline": "solid 3px"
+      }
+    },
+    {
+      "flow": "onboarding A",
+      "step": "Enter with an empty box shows a plain error and moves focus to the box",
+      "pass": true,
+      "detail": {
+        "error": "Paste the message, or tell us what happened, first.",
+        "invalid": "true",
+        "focus": "a-msg"
+      }
+    },
+    {
+      "flow": "onboarding A",
+      "step": "Get guidance shows the prototype stop with focus on its heading; nothing sent",
+      "pass": true,
+      "detail": "Prototype stop"
+    },
+    {
+      "flow": "onboarding A",
+      "step": "Start over returns to an empty first screen",
+      "pass": true
+    },
+    {
+      "flow": "onboarding B",
+      "step": "Tab reaches the name field first",
+      "pass": true,
+      "detail": {
+        "tag": "input",
+        "id": "b-helper",
+        "text": "",
+        "outline": "solid 3px"
+      }
+    },
+    {
+      "flow": "onboarding B",
+      "step": "Enter goes to step 2; heading focused; reminder and privacy notice name Maria",
+      "pass": true,
+      "detail": {
+        "focus": "What happened?",
+        "reminder": "We'll remind you to talk to Maria.\n\nChange",
+        "notice": "We send what you write here, and the name Maria, to Google's AI to check it. Google may use it to improve its AI, and people at Google may read it. Leave out passwords and account numbers."
+      }
+    },
+    {
+      "flow": "onboarding B",
+      "step": "Back returns to step 1 with the name kept",
+      "pass": true,
+      "detail": {
+        "h1": "Who would you call if a message felt wrong?",
+        "value": "Maria"
+      }
+    },
+    {
+      "flow": "onboarding B",
+      "step": "Skip goes to step 2 with no reminder and a notice that mentions no name",
+      "pass": true,
+      "detail": {
+        "reminder": false,
+        "notice": "We send what you write on this page to Google's AI to check it. Google may use it to improve its AI, and people at Google may read it. Leave out passwords and account numbers."
+      }
+    },
+    {
+      "flow": "onboarding B",
+      "step": "stop panel says the trusted person was not given; 2 screens before the paste box",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "flow": "onboarding C",
+      "step": "Tab reaches 'A phone call or voicemail', outline visible",
+      "pass": true,
+      "detail": {
+        "tag": "button",
+        "id": null,
+        "text": "A phone call or voicemailNothing to past",
+        "outline": "solid 3px"
+      }
+    },
+    {
+      "flow": "onboarding C",
+      "step": "Enter opens the call screen; label asks what the caller said",
+      "pass": true,
+      "detail": {
+        "focus": "Tell us about the call",
+        "label": "What did the caller say?"
+      }
+    },
+    {
+      "flow": "onboarding C",
+      "step": "Back, then 'A text message' shows a paste-the-text label",
+      "pass": true,
+      "detail": "Paste the text here"
+    },
+    {
+      "flow": "onboarding C",
+      "step": "stop panel records the channel and 2 screens before the paste box",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "flow": "onboarding switcher",
+      "step": "variant buttons swap the screen and update the URL",
+      "pass": true,
+      "detail": [
+        [
+          "#v=b",
+          "Who would you call if a message felt wrong?"
+        ],
+        [
+          "#v=c",
+          "Let's take a second look."
+        ],
+        [
+          "#v=a",
+          "Got a message that feels off?"
+        ]
+      ]
+    },
+    {
+      "flow": "guidance C",
+      "step": "Tab+Enter on Next walks 1 of 4 to 4 of 4, focus on each card's heading",
+      "pass": true,
+      "detail": [
+        {
+          "count": "2 of 4",
+          "focus": "Call your family member on a number you know is th"
+        },
+        {
+          "count": "3 of 4",
+          "focus": "Tell someone else in the family, even though they "
+        },
+        {
+          "count": "4 of 4",
+          "focus": "Who can help"
+        }
+      ]
+    },
+    {
+      "flow": "guidance C",
+      "step": "Back from the last card returns to 3 of 4",
+      "pass": true,
+      "detail": "3 of 4"
+    },
+    {
+      "flow": "guidance switcher",
+      "step": "each answer button shows its state; AI unavailable has no risk level",
+      "pass": true,
+      "detail": {
+        "high-call": "High risk. This is very likely a scam.",
+        "high-text": "High risk. This is very likely a scam.",
+        "medium": "Medium risk. Be careful with this one.",
+        "low": "Low risk. This looks like a normal message.",
+        "fallback": "We couldn't check this message just now."
+      }
+    },
+    {
+      "flow": "guidance switcher",
+      "step": "Helper 'Skipped' replaces Maria with 'someone you trust'",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "flow": "guidance switcher",
+      "step": "layout buttons keep the chosen answer and helper setting",
+      "pass": true,
+      "detail": {
+        "b": [
+          "#v=b&s=medium&helper=0",
+          "Be careful with this one."
+        ],
+        "c": [
+          "#v=c&s=medium&helper=0",
+          "Be careful with this one."
+        ],
+        "a": [
+          "#v=a&s=medium&helper=0",
+          "Medium risk. Be careful with this one."
+        ]
+      }
+    }
+  ],
+  "helperPlacement": [
+    {
+      "v": "a",
+      "s": "high-call",
+      "viewport": "390x844",
+      "helperBottom": 812,
+      "helperAboveFold": true,
+      "firstContactTop": 828,
+      "meterBlock": 48
+    },
+    {
+      "v": "a",
+      "s": "low",
+      "viewport": "390x844",
+      "helperBottom": 669,
+      "helperAboveFold": true,
+      "firstContactTop": null,
+      "meterBlock": 48
+    },
+    {
+      "v": "a",
+      "s": "fallback",
+      "viewport": "390x844",
+      "helperBottom": 620,
+      "helperAboveFold": true,
+      "firstContactTop": 737,
+      "meterBlock": null
+    },
+    {
+      "v": "b",
+      "s": "high-call",
+      "viewport": "390x844",
+      "helperBottom": 804,
+      "helperAboveFold": true,
+      "firstContactTop": 929,
+      "meterBlock": null
+    },
+    {
+      "v": "b",
+      "s": "low",
+      "viewport": "390x844",
+      "helperBottom": 670,
+      "helperAboveFold": true,
+      "firstContactTop": null,
+      "meterBlock": null
+    },
+    {
+      "v": "b",
+      "s": "fallback",
+      "viewport": "390x844",
+      "helperBottom": 625,
+      "helperAboveFold": true,
+      "firstContactTop": 822,
+      "meterBlock": null
+    },
+    {
+      "v": "c",
+      "s": "high-call",
+      "viewport": "390x844",
+      "helperBottom": null,
+      "helperAboveFold": false,
+      "firstContactTop": null,
+      "meterBlock": null
+    },
+    {
+      "v": "c",
+      "s": "low",
+      "viewport": "390x844",
+      "helperBottom": null,
+      "helperAboveFold": false,
+      "firstContactTop": null,
+      "meterBlock": null
+    },
+    {
+      "v": "c",
+      "s": "fallback",
+      "viewport": "390x844",
+      "helperBottom": null,
+      "helperAboveFold": false,
+      "firstContactTop": null,
+      "meterBlock": null
+    },
+    {
+      "v": "a",
+      "s": "high-call",
+      "viewport": "375x667",
+      "helperBottom": 874,
+      "helperAboveFold": false,
+      "firstContactTop": 890,
+      "meterBlock": 48
+    },
+    {
+      "v": "a",
+      "s": "low",
+      "viewport": "375x667",
+      "helperBottom": 767,
+      "helperAboveFold": false,
+      "firstContactTop": null,
+      "meterBlock": 48
+    },
+    {
+      "v": "a",
+      "s": "fallback",
+      "viewport": "375x667",
+      "helperBottom": 655,
+      "helperAboveFold": true,
+      "firstContactTop": 772,
+      "meterBlock": null
+    },
+    {
+      "v": "b",
+      "s": "high-call",
+      "viewport": "375x667",
+      "helperBottom": 836,
+      "helperAboveFold": false,
+      "firstContactTop": 961,
+      "meterBlock": null
+    },
+    {
+      "v": "b",
+      "s": "low",
+      "viewport": "375x667",
+      "helperBottom": 670,
+      "helperAboveFold": false,
+      "firstContactTop": null,
+      "meterBlock": null
+    },
+    {
+      "v": "b",
+      "s": "fallback",
+      "viewport": "375x667",
+      "helperBottom": 657,
+      "helperAboveFold": true,
+      "firstContactTop": 854,
+      "meterBlock": null
+    },
+    {
+      "v": "c",
+      "s": "high-call",
+      "viewport": "375x667",
+      "helperBottom": null,
+      "helperAboveFold": false,
+      "firstContactTop": null,
+      "meterBlock": null
+    },
+    {
+      "v": "c",
+      "s": "low",
+      "viewport": "375x667",
+      "helperBottom": null,
+      "helperAboveFold": false,
+      "firstContactTop": null,
+      "meterBlock": null
+    },
+    {
+      "v": "c",
+      "s": "fallback",
+      "viewport": "375x667",
+      "helperBottom": null,
+      "helperAboveFold": false,
+      "firstContactTop": null,
+      "meterBlock": null
+    }
+  ]
+}

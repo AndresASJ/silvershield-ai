@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Look: onboarding prototypes (U5, throwaway)</title>
+<style>
+:root {
+  --paper: #f4f7f6;
+  --card: #ffffff;
+  --ink: #1b2629;
+  --ink-2: #3b4a4f;
+  --field-line: #5e6e73;
+  --primary: #1f4e6b;
+  --primary-hover: #173d54;
+  --notice: #e3ecef;
+  --error: #7a2e0e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.55;
+}
+
+/* Prototype chrome: not part of the app. Hidden with #chrome=0. */
+.proto { background: #2b2f33; color: #fff; font-size: 1rem; line-height: 1.4; padding: 0.6rem 1rem 0.7rem; }
+.proto .row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; max-width: 60rem; margin: 0 auto; }
+.proto .label { font-weight: 700; margin-right: 0.25rem; }
+.proto button, .proto a { font: inherit; color: #fff; background: transparent; border: 2px solid #9aa5ab; border-radius: 0.4rem; padding: 0.35rem 0.7rem; min-height: 2.75rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+.proto button[aria-pressed="true"] { background: #fff; color: #1b2629; border-color: #fff; }
+.proto .what { flex-basis: 100%; color: #dfe5e8; margin: 0.35rem 0 0; }
+.proto :focus-visible { outline: 3px solid #ffd36e; outline-offset: 2px; }
+body.bare .proto { display: none; }
+
+main { max-width: 34rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+.brand { font-weight: 700; font-size: 1.25rem; color: var(--primary); margin: 0 0 1.5rem; }
+h1 { font-size: 1.875rem; line-height: 1.25; margin: 0 0 0.75rem; }
+h1:focus { outline: none; }
+p { margin: 0 0 1rem; }
+.lead { color: var(--ink); }
+.step { font-size: 1.125rem; color: var(--ink-2); margin: 0 0 0.5rem; }
+
+form { display: flex; flex-direction: column; gap: 0; }
+.field { margin: 0 0 1.5rem; }
+label, .legend { display: block; font-weight: 650; margin: 0 0 0.25rem; }
+.optional { font-weight: 400; color: var(--ink-2); }
+.hint { font-size: 1.125rem; color: var(--ink-2); margin: 0 0 0.5rem; }
+textarea, input[type="text"] {
+  display: block; width: 100%; font: inherit; color: var(--ink);
+  background: var(--card); border: 2px solid var(--field-line); border-radius: 0.5rem; padding: 0.75rem;
+}
+textarea { min-height: 10rem; resize: vertical; }
+textarea:focus-visible, input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-color: var(--primary); }
+.error { color: var(--error); font-weight: 650; margin: 0.5rem 0 0; }
+[aria-invalid="true"] { border-color: var(--error); border-width: 3px; }
+
+.notice { background: var(--notice); border-left: 4px solid var(--field-line); padding: 0.75rem 1rem; font-size: 1.125rem; margin: 0 0 1.25rem; }
+.notice p:last-child { margin: 0; }
+.never { font-size: 1.125rem; color: var(--ink-2); margin-top: 1.5rem; }
+
+.btn {
+  display: flex; align-items: center; justify-content: center; width: 100%;
+  font: inherit; font-weight: 650; min-height: 3.5rem; padding: 0.75rem 1.25rem;
+  border-radius: 0.6rem; cursor: pointer; text-decoration: none; text-align: center;
+}
+.btn.primary { background: var(--primary); color: #fff; border: 2px solid var(--primary); }
+.btn.primary:hover { background: var(--primary-hover); }
+.btn.secondary { background: var(--card); color: var(--primary); border: 2px solid var(--primary); }
+.btn + .btn { margin-top: 0.75rem; }
+.btn:focus-visible, .choice:focus-visible, .link:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.link { font: inherit; background: none; border: 0; color: var(--primary); text-decoration: underline; padding: 0.5rem 0; min-height: 2.75rem; cursor: pointer; }
+
+.reminder { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; background: var(--card); border: 2px solid #c9d3d6; border-radius: 0.5rem; padding: 0.5rem 1rem; margin: 0 0 1.5rem; }
+.reminder p { margin: 0; }
+
+.choices { display: flex; flex-direction: column; gap: 0.75rem; margin: 0.5rem 0 1.5rem; padding: 0; border: 0; }
+.choice {
+  display: block; width: 100%; text-align: left; font: inherit; font-weight: 650; color: var(--ink);
+  background: var(--card); border: 2px solid var(--field-line); border-radius: 0.6rem; padding: 1rem 1.25rem; min-height: 3.75rem; cursor: pointer;
+}
+.choice:hover { border-color: var(--primary); }
+.choice small { display: block; font-weight: 400; font-size: 1.125rem; color: var(--ink-2); }
+
+/* The stop panel is prototype chrome too: dashed so nobody mistakes it for app UI. */
+.stub { border: 3px dashed #6b777c; border-radius: 0.6rem; padding: 1.25rem; background: #fff; }
+.stub dl { margin: 0 0 1.25rem; }
+.stub dt { font-weight: 650; }
+.stub dd { margin: 0 0 0.75rem; }
+</style>
+</head>
+<body>
+<div class="proto" id="proto"></div>
+<main id="app"></main>
+
+<script>
+"use strict";
+
+const VARIANTS = {
+  a: {
+    name: "A. One screen",
+    tests: "Collects nothing up front. The paste box is the first screen; the trusted person is an optional field under it.",
+    screensToPaste: 1,
+  },
+  b: {
+    name: "B. Trusted person first",
+    tests: "Gives the trusted person its own short screen with a reason and an equal Skip, then the paste box.",
+    screensToPaste: 2,
+  },
+  c: {
+    name: "C. How it reached you",
+    tests: "Asks text, email, call or letter first, then shows a paste box worded for that channel. Trusted person optional on the same screen.",
+    screensToPaste: 2,
+  },
+};
+
+const CHANNELS = {
+  text: { choice: "A text message", label: "Paste the text here", hint: "Or type what it says." },
+  email: { choice: "An email", label: "Paste the email here", hint: "Or type what it says, and who it says it's from." },
+  call: {
+    choice: "A phone call or voicemail",
+    small: "Nothing to paste? That's fine.",
+    label: "What did the caller say?",
+    hint: "Write it in your own words: who they said they were, and what they asked you to do.",
+  },
+  letter: { choice: "A letter or something else", label: "What does it say?", hint: "Type the important parts in your own words." },
+};
+
+const S = { v: "a", screen: 1, msg: "", helper: "", channel: null, submitted: false, error: false, focus: null };
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const helperName = () => S.helper.trim();
+
+function readHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (VARIANTS[h.get("v")]) S.v = h.get("v");
+  document.body.classList.toggle("bare", h.get("chrome") === "0");
+}
+
+function writeHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  h.set("v", S.v);
+  history.replaceState(null, "", "#" + h.toString());
+}
+
+function reset() {
+  Object.assign(S, { screen: 1, msg: "", helper: "", channel: null, submitted: false, error: false });
+}
+
+// ---------- shared pieces ----------
+
+function notice(helperOnEarlierScreen) {
+  const what = helperOnEarlierScreen && helperName()
+    ? `We send what you write here, and the name ${esc(helperName())}, to Google's AI to check it.`
+    : "We send what you write on this page to Google's AI to check it.";
+  return `<div class="notice" id="privacy">
+    <p>${what} Google may use it to improve its AI, and people at Google may read it. Leave out passwords and account numbers.</p>
+  </div>`;
+}
+
+function messageField({ id, label, hint }) {
+  const err = S.error ? `<p class="error" id="${id}-err">Paste the message, or tell us what happened, first.</p>` : "";
+  const described = `${id}-hint${S.error ? ` ${id}-err` : ""}`;
+  return `<div class="field">
+    <label for="${id}">${label}</label>
+    <p class="hint" id="${id}-hint">${hint}</p>
+    <textarea id="${id}" data-bind="msg" rows="7" maxlength="5000" aria-describedby="${described}"${S.error ? ' aria-invalid="true"' : ""}>${esc(S.msg)}</textarea>
+    ${err}
+  </div>`;
+}
+
+function helperField(id) {
+  return `<div class="field">
+    <label for="${id}">Someone you trust <span class="optional">(you can skip this)</span></label>
+    <p class="hint" id="${id}-hint">Like a son, daughter or friend. We'll remind you to talk to them before you pay anything.</p>
+    <input type="text" id="${id}" data-bind="helper" autocomplete="off" aria-describedby="${id}-hint" value="${esc(S.helper)}">
+  </div>`;
+}
+
+const brand = `<p class="brand">Second Look</p>`;
+const never = `<p class="never">Second Look never asks for passwords, bank or card numbers, or your Social Security number.</p>`;
+
+function stub() {
+  const ch = S.channel ? CHANNELS[S.channel].choice : null;
+  const guidanceHref = `../guidance/index.html#v=a&s=${S.channel === "call" ? "high-call" : "high-text"}&helper=${helperName() ? 1 : 0}`;
+  return `<div class="stub" role="status">
+    <h1 tabindex="-1">Prototype stop</h1>
+    <p>Here the app would send this to /api/guidance and show the answer. Nothing was sent.</p>
+    <dl>
+      <dt>Message</dt><dd>${S.msg.trim().length} characters</dd>
+      <dt>Someone you trust</dt><dd>${helperName() ? esc(helperName()) : 'Not given. The answer would say "someone you trust".'}</dd>
+      ${ch ? `<dt>How it reached you</dt><dd>${esc(ch)}. The API has no field for this today; U7 would add one or prefix the message.</dd>` : ""}
+      <dt>Screens before the paste box</dt><dd>${VARIANTS[S.v].screensToPaste}</dd>
+    </dl>
+    <a class="btn primary" href="${guidanceHref}">See the guidance prototypes</a>
+    <button type="button" class="btn secondary" data-act="restart">Start over</button>
+  </div>`;
+}
+
+// ---------- variant A: one screen ----------
+
+function renderA() {
+  return `${brand}
+  <h1 tabindex="-1">Got a message that feels off?</h1>
+  <p class="lead">Show it to us before you do anything. We'll tell you what it is and what to do next.</p>
+  <form data-form="submit" novalidate>
+    ${messageField({ id: "a-msg", label: "The message, or what happened", hint: "Paste a text or email here. For a phone call or a letter, write what it said in your own words." })}
+    ${helperField("a-helper")}
+    ${notice(false)}
+    <button type="submit" class="btn primary">Get guidance</button>
+  </form>
+  ${never}`;
+}
+
+// ---------- variant B: trusted person first ----------
+
+function renderB() {
+  if (S.screen === 1) {
+    return `${brand}
+    <p class="step">Step 1 of 2</p>
+    <h1 tabindex="-1">Who would you call if a message felt wrong?</h1>
+    <p>Second Look helps you check a message before you act on it. Scammers often say "don't tell anyone", so it helps to name someone now.</p>
+    <form data-form="next" novalidate>
+      <div class="field">
+        <label for="b-helper">Their first name <span class="optional">(you can skip this)</span></label>
+        <p class="hint" id="b-helper-hint">Like a son, daughter, friend or neighbor. Just a name, no phone number. We'll remind you to talk to them before you pay anything.</p>
+        <input type="text" id="b-helper" data-bind="helper" autocomplete="off" aria-describedby="b-helper-hint" value="${esc(S.helper)}">
+      </div>
+      <button type="submit" class="btn primary">Next</button>
+      <button type="button" class="btn secondary" data-act="skip">Skip this</button>
+    </form>
+    ${never}`;
+  }
+  const reminder = helperName()
+    ? `<div class="reminder"><p>We'll remind you to talk to ${esc(helperName())}.</p><button type="button" class="link" data-act="back">Change</button></div>`
+    : "";
+  return `${brand}
+  <p class="step">Step 2 of 2</p>
+  <h1 tabindex="-1">What happened?</h1>
+  <form data-form="submit" novalidate>
+    ${messageField({ id: "b-msg", label: "Paste the message, or tell us what happened", hint: "A text, an email, a phone call or a letter. For a call, write what the caller said." })}
+    ${reminder}
+    ${notice(true)}
+    <button type="submit" class="btn primary">Get guidance</button>
+    <button type="button" class="btn secondary" data-act="back">Back</button>
+  </form>`;
+}
+
+// ---------- variant C: how it reached you ----------
+
+function renderC() {
+  if (S.screen === 1) {
+    const choices = Object.entries(CHANNELS)
+      .map(([key, c]) => `<button type="button" class="choice" data-act="channel" data-ch="${key}">${c.choice}${c.small ? `<small>${c.small}</small>` : ""}</button>`)
+      .join("");
+    return `${brand}
+    <h1 tabindex="-1">Let's take a second look.</h1>
+    <p>We'll tell you what it is and what to do next.</p>
+    <fieldset class="choices">
+      <legend class="legend">How did it reach you?</legend>
+      ${choices}
+    </fieldset>
+    ${never}`;
+  }
+  const c = CHANNELS[S.channel];
+  return `${brand}
+  <p class="step">${esc(c.choice)}</p>
+  <h1 tabindex="-1">${S.channel === "call" ? "Tell us about the call" : "Show us the message"}</h1>
+  <form data-form="submit" novalidate>
+    ${messageField({ id: "c-msg", label: c.label, hint: c.hint })}
+    ${helperField("c-helper")}
+    ${notice(false)}
+    <button type="submit" class="btn primary">Get guidance</button>
+    <button type="button" class="btn secondary" data-act="back">Back</button>
+  </form>`;
+}
+
+// ---------- render loop ----------
+
+function renderChrome() {
+  const v = VARIANTS[S.v];
+  const buttons = Object.entries(VARIANTS)
+    .map(([key, x]) => `<button type="button" data-variant="${key}" aria-pressed="${key === S.v}">${x.name}</button>`)
+    .join("");
+  document.getElementById("proto").innerHTML = `<div class="row">
+    <span class="label">U5 onboarding prototype</span>${buttons}
+    <button type="button" data-act="restart">Start over</button>
+    <a href="../guidance/index.html">Guidance prototypes</a>
+    <p class="what">${esc(v.tests)} Screens before the paste box: ${v.screensToPaste}. Throwaway; nothing is sent anywhere.</p>
+  </div>`;
+}
+
+function render() {
+  renderChrome();
+  const app = document.getElementById("app");
+  app.innerHTML = S.submitted ? stub() : { a: renderA, b: renderB, c: renderC }[S.v]();
+  if (S.focus === "h1") app.querySelector("h1")?.focus();
+  if (S.focus === "msg") app.querySelector('[data-bind="msg"]')?.focus();
+  S.focus = null;
+}
+
+function go(changes) {
+  Object.assign(S, changes);
+  render();
+}
+
+document.addEventListener("input", (e) => {
+  const key = e.target.dataset?.bind;
+  if (key) S[key] = e.target.value;
+});
+
+document.addEventListener("click", (e) => {
+  const variant = e.target.closest("[data-variant]");
+  if (variant) {
+    reset();
+    S.v = variant.dataset.variant;
+    writeHash();
+    return go({});
+  }
+  const act = e.target.closest("[data-act]");
+  if (!act) return;
+  switch (act.dataset.act) {
+    case "restart": reset(); return go({ focus: "h1" });
+    case "skip": return go({ helper: "", screen: 2, focus: "h1" });
+    case "back": return go({ screen: 1, error: false, focus: "h1" });
+    case "channel": return go({ channel: act.dataset.ch, screen: 2, focus: "h1" });
+  }
+});
+
+document.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const kind = e.target.dataset.form;
+  if (kind === "next") return go({ screen: 2, focus: "h1" });
+  if (kind === "submit") {
+    if (S.msg.trim() === "") return go({ error: true, focus: "msg" });
+    return go({ submitted: true, error: false, focus: "h1" });
+  }
+});
+
+window.addEventListener("hashchange", () => { readHash(); reset(); render(); });
+readHash();
+render();
+</script>
+</body>
+</html>
