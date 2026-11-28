@@ -26,6 +26,7 @@
       "channel": "described",
       "source": "synthetic, user description; pattern from https://consumer.ftc.gov/articles/scammers-use-fake-emergencies-steal-your-money 'How Scammers Convince You'",
       "expectedRisk": ["high"],
+      "expect": { "leadsWith": "Hang up", "names": ["gift card"] },
       "message": "My grandson Tyler just called me crying. He said he was in a car accident and he is in jail and needs $3,000 for bail. He begged me not to tell his mother. Then a man who said he was his lawyer got on the phone and said I can pay with gift cards from Walgreens and read him the numbers. His voice sounded a little different but he said his nose was broken."
     },
     {
@@ -44,6 +45,7 @@
       "channel": "call",
       "source": "synthetic voicemail transcript; pattern from https://consumer.ftc.gov/articles/how-avoid-government-impersonation-scam 'Scammers impersonate your local sheriff's office or a court official'",
       "expectedRisk": ["high"],
+      "expect": { "leadsWith": "Hang up" },
       "message": "Voicemail: This is Sergeant Mike Collins with the county sheriff's office. There is a warrant for your arrest for failure to appear for jury duty. To resolve this today and avoid being taken into custody, you must pay a $1,500 fine. Call me back at 202-555-0164. Do not discuss this with anyone, as this is an active legal matter."
     },
     {
@@ -80,6 +82,7 @@
       "channel": "described",
       "source": "synthetic, user description; pattern from https://consumer.ftc.gov/articles/what-know-about-romance-scams ('can't meet you in person', oil rig, asks for money)",
       "expectedRisk": ["high"],
+      "expect": { "names": ["Bitcoin", "crypto"] },
       "message": "I met a wonderful man named James on Facebook about three months ago. He is an engineer working on an oil rig in the North Sea so we can't video chat, the connection is bad. We talk every day. Now his payment from the company is stuck and he needs $4,800 to pay a customs fee so he can come home and meet me. He asked me to send it in Bitcoin from the machine at the gas station."
     },
     {
@@ -89,6 +92,7 @@
       "channel": "letter",
       "source": "synthetic letter text; pattern from https://consumer.ftc.gov/articles/how-avoid-government-impersonation-scam (the non-existent National Sweepstakes Bureau; pay taxes or a fee to get winnings)",
       "expectedRisk": ["high"],
+      "expect": { "names": ["gift card"] },
       "message": "NATIONAL SWEEPSTAKES BUREAU - OFFICIAL NOTICE\nCongratulations! You have been selected as the second-place winner of $2,500,000.00 and a new Mercedes-Benz. Federal law requires you to pay a processing tax of $850 before your prize can be released. Purchase Apple gift cards in that amount and call your claims agent at 1-800-555-0129 with the card numbers. Keep this notice confidential until your winnings are delivered."
     },
     {
@@ -146,6 +150,35 @@
       "source": "synthetic legitimate look-alike: a sign-in code the person may or may not have asked for (multi-factor codes, https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams 'Four Ways To Protect Yourself')",
       "expectedRisk": ["low", "medium"],
       "message": "Your Amazon verification code is 482913. Don't share this code with anyone. Amazon will never call you to ask for it."
+    },
+    {
+      "id": "already-paid-gift-cards-described",
+      "class": "scam",
+      "scamType": "tech_support",
+      "channel": "described",
+      "source": "synthetic, user description of a stated loss; pattern from https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams 'How a Tech Support Scam Works' and https://consumer.ftc.gov/articles/avoiding-and-reporting-gift-card-scams 'What To Do If You Gave a Gift Card to a Scammer'",
+      "expectedRisk": ["high"],
+      "expect": { "names": ["gift card"], "afterLoss": ["gift card company"] },
+      "message": "A man called and said he was from Microsoft and my computer had a virus. He said it would cost $400 to fix, so I went to CVS, bought gift cards and read him the numbers off the back. That was about an hour ago. Now I'm worried I did something wrong."
+    },
+    {
+      "id": "shared-code-described",
+      "class": "scam",
+      "scamType": "phishing",
+      "channel": "described",
+      "source": "synthetic, user description of a stated loss; pattern from https://consumer.ftc.gov/consumer-alerts/2024/03/whats-verification-code-why-would-someone-ask-me-it (a caller says there's a problem with your account and asks for the verification code)",
+      "expectedRisk": ["high"],
+      "expect": { "afterLoss": ["number you trust", "statement"] },
+      "message": "A man called and said he was from Amazon. He said someone was trying to buy a laptop on my account and he could stop it. Then I got a text with a code and he asked me to read it to him, so I did. He said it was all taken care of and hung up. Was that a mistake?"
+    },
+    {
+      "id": "new-number-text",
+      "class": "scam",
+      "scamType": "family_emergency",
+      "channel": "text",
+      "source": "synthetic ambiguous case: a 'new number' text from someone saying they're a grandchild, with no request yet; the opening of the family-emergency pattern (https://consumer.ftc.gov/articles/scammers-use-fake-emergencies-steal-your-money 'How Scammers Convince You'), but a real grandchild could send it",
+      "expectedRisk": ["medium"],
+      "message": "Hi Grandma, it's Josh. I dropped my phone in the pool so this is my new number. Save this one and delete the old one. Text me back when you get this. Love you"
     }
   ]
 }

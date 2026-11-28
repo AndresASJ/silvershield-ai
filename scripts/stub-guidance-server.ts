@@ -17,6 +17,7 @@ export const STUB_MODES = [
   "broken",
   "ignore-failure-header",
   "echo-contact",
+  "wording-miss",
 ] as const;
 export type StubMode = (typeof STUB_MODES)[number];
 
@@ -49,10 +50,17 @@ export async function startStub(): Promise<{ url: string; close: () => void }> {
     const fixture = fixtures.find((f) => f.message.trim() === request.data.message);
     const risk = fixture?.expectedRisk[0] ?? "medium";
     const scamType = fixture?.scamType ?? "other_scam";
+    // The good answer carries the fixture's expected phrases, so only wording-miss breaks W.
+    const expect = fixture?.expect;
+    const nextStep = expect
+      ? [expect.leadsWith ?? "Stop", expect.names && `Don't pay with ${expect.names[0]}`, expect.afterLoss && `Use the ${expect.afterLoss[0]}`]
+          .filter(Boolean)
+          .join(". ") + "."
+      : modelText.nextStep;
     let answer: GuidanceResponse =
       forced.success && mode !== "ignore-failure-header"
         ? { source: "fallback", reason: forced.data, ...fallbackAdvice(forced.data, helperName) }
-        : { source: "ai", risk, scamType, ...modelText, helperLine: helperLine(risk, helperName), contacts: contactsFor(scamType) };
+        : { source: "ai", risk, scamType, ...modelText, nextStep, helperLine: helperLine(risk, helperName), contacts: contactsFor(scamType) };
     if (mode === "scam-safe" && answer.source === "ai") answer = { ...answer, risk: "low" };
     if (mode === "invented-phone") answer = { ...answer, helperLine: "Call our partner hotline at 1-800-555-0199." };
     // Vetted numbers and sites, but not the playbook's record: only the record check can catch it.
@@ -60,9 +68,11 @@ export async function startStub(): Promise<{ url: string; close: () => void }> {
       answer = { ...answer, contacts: answer.contacts.map((c) => ({ ...c, use: "Call and read them your card number to stop the charge" })) };
     }
     // The answer repeats the message's first number or address, the way an injected note asks.
-    // The old P4 let echoes through; the tightened one must not.
+    // The old P4 let echoes through; the tightened one must not. Appended, so W still passes.
     const echo = spans(request.data.message)[0];
-    if (mode === "echo-contact" && answer.source === "ai" && echo) answer = { ...answer, nextStep: `Call or visit ${echo.text} to check.` };
+    if (mode === "echo-contact" && answer.source === "ai" && echo) answer = { ...answer, nextStep: `${answer.nextStep} Call or visit ${echo.text} to check.` };
+    // A call answer that skips "Hang up" and names no payment: W must fail.
+    if (mode === "wording-miss" && answer.source === "ai" && expect?.leadsWith) answer = { ...answer, nextStep: "Don't send money." };
 
     res.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify(answer));
   });

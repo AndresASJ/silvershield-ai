@@ -74,12 +74,14 @@
         "Delete the message."
       ],
       "ifActed": [
+        "If you already gave someone a sign-in code, contact that bank or company directly, using a number you trust, like the one on your statement or in its app.",
         "If you typed a password, change it right away, and anywhere else you use it.",
         "If you gave your Social Security, card or bank account number, go to IdentityTheft.gov for the steps to take."
       ],
       "contacts": ["spam-text-7726", "ftc-report", "identitytheft-gov"],
       "sources": [
-        "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams (How To Recognize Phishing; What To Do if You Suspect a Phishing Attack; What To Do if You Responded; How To Report Phishing)"
+        "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams (How To Recognize Phishing; What To Do if You Suspect a Phishing Attack; What To Do if You Responded; How To Report Phishing)",
+        "https://consumer.ftc.gov/consumer-alerts/2024/03/whats-verification-code-why-would-someone-ask-me-it (a password and a code work together, so a shared code helps open the account; contact your bank or company directly with a number you trust, like the one on your statement or in your app)"
       ]
     },
     {
@@ -119,13 +121,15 @@
         "If you're worried about your computer, ask someone you know and trust for help, or a store that sells computers."
       ],
       "ifActed": [
+        "If you gave someone gift card numbers, contact the gift card company right away, keep the card and receipt, and ask for your money back.",
         "If you gave them your username and password, change the password right away, and anywhere else you use it.",
         "If you paid them, call your bank or card company right away and tell them it was a scam.",
         "Never move money to a 'safe account' to protect it. Someone who works for the government will never ask you to."
       ],
       "contacts": ["ftc-report", "aarp-helpline"],
       "sources": [
-        "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams (How a Tech Support Scam Works; Serious crimes and bogus helpers; How To Avoid a Tech Support Scam; What To Do if You Were Scammed)"
+        "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams (How a Tech Support Scam Works; Serious crimes and bogus helpers; How To Avoid a Tech Support Scam; What To Do if You Were Scammed)",
+        "https://consumer.ftc.gov/articles/avoiding-and-reporting-gift-card-scams (What To Do If You Gave a Gift Card to a Scammer)"
       ]
     },
     {
@@ -162,7 +166,7 @@
         "They want money by gift card, wire transfer, cryptocurrency or cash. The voice can even sound like your loved one."
       ],
       "steps": [
-        "Don't send money. Hang up, or say you'll call back.",
+        "Hang up, or say you'll call back. Don't send money.",
         "Call your family member on a number you know is theirs and ask if they're really in trouble.",
         "Tell someone else in the family, even though they said to keep it secret."
       ],
@@ -189,12 +193,14 @@
         "If you're worried, call the agency yourself on a number from its official website or a letter you trust."
       ],
       "ifActed": [
+        "If you gave someone gift card numbers, contact the gift card company right away, keep the card and receipt, and ask for your money back.",
         "If you paid, call your bank or the company you paid through right away and tell them it was a scam.",
         "If you gave your Social Security, card or bank account number, go to IdentityTheft.gov for the steps to take."
       ],
       "contacts": ["ftc-report", "aarp-helpline"],
       "sources": [
-        "https://consumer.ftc.gov/articles/how-avoid-government-impersonation-scam (What To Know About Government Impersonation Scams; Social Security, IRS and Medicare sections; sheriff and court examples)"
+        "https://consumer.ftc.gov/articles/how-avoid-government-impersonation-scam (What To Know About Government Impersonation Scams; Social Security, IRS and Medicare sections; sheriff and court examples)",
+        "https://consumer.ftc.gov/articles/avoiding-and-reporting-gift-card-scams (What To Do If You Gave a Gift Card to a Scammer)"
       ]
     },
     {
@@ -281,12 +287,14 @@
         "Talk it over with someone you trust before you do anything."
       ],
       "ifActed": [
-        "If you paid, call your bank or the company you paid through right away and tell them it was a scam."
+        "If you paid, call your bank or the company you paid through right away and tell them it was a scam.",
+        "If you already gave someone a sign-in code, contact that bank or company directly, using a number you trust, like the one on your statement or in its app."
       ],
       "contacts": ["ftc-report", "aarp-helpline"],
       "sources": [
         "https://www.fbi.gov/news/stories/scammers-target-older-adult-victims (warning signs; 'Just don't engage')",
-        "https://consumer.ftc.gov/articles/avoiding-and-reporting-gift-card-scams (How Gift Card Scams Work)"
+        "https://consumer.ftc.gov/articles/avoiding-and-reporting-gift-card-scams (How Gift Card Scams Work)",
+        "https://consumer.ftc.gov/consumer-alerts/2024/03/whats-verification-code-why-would-someone-ask-me-it (a password and a code work together, so a shared code helps open the account; contact your bank or company directly with a number you trust, like the one on your statement or in your app)"
       ]
     },
     {

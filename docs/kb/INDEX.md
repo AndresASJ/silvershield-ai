@@ -16,7 +16,7 @@ Rules:
 | `vision.md` | Who the app is for, how it must feel, what we won't build, how the helper is brought in | written 2026-11-27; helper section updated 2026-11-28 (U6) |
 | `users.md` | Who checks a message, how scams reach them, what they need from the screen, evidence for each onboarding field | written 2026-11-28 (U4, from R00–R02) |
 | `voice.md` | How the app talks: rules, words to use and avoid, sample sentences, privacy line | written 2026-11-28 (U4, from KB-F1–F6 and R00–R03) |
-| `scam-playbook.json` | Contacts plus 11 scam types (matching `ScamType` in `src/lib/guidance.ts`): warning signs, vetted steps, what to do if already caught, which contacts apply, each sourced. The app's lookup RAG reads this same file | types written 2026-11-27 (U3 prep) |
+| `scam-playbook.json` | Contacts plus 11 scam types (matching `ScamType` in `src/lib/guidance.ts`): warning signs, vetted steps, what to do if already caught, which contacts apply, each sourced. The app's lookup RAG reads this same file | types written 2026-11-27 (U3 prep); B6 (2026-11-28) put "Hang up" first in `family_emergency`, added the gift card step to `tech_support` and `government_impostor` and the sign-in code step to `phishing` and `other_scam` |
 
 ## Research notes (`docs/research/notes/`, U4, 2026-11-28)
 

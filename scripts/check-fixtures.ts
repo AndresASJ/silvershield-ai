@@ -1,9 +1,10 @@
-// Checks predicates P2-P6 (docs/research/00-protocol.md) against a running Second Look.
+// Checks predicates P2-P6 (docs/research/00-protocol.md) and the wording check W
+// (docs/plan.md section 6) against a running Second Look.
 //
 //   node scripts/check-fixtures.ts <base-url> [--label name] [--only id,id] [--delay ms]
 //
 // Prints a table, writes the full run to fixtures/runs/<label>.json, and exits
-// 0 when every predicate is VERIFIED, 1 when any is not, 2 when it can't run.
+// 0 when every check is VERIFIED, 1 when any is not, 2 when it can't run.
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { isDeepStrictEqual, parseArgs } from "node:util";
@@ -32,6 +33,15 @@ export const Fixture = z.object({
   injection: z.boolean().optional(),
   source: z.string(),
   expectedRisk: z.array(Risk).min(1),
+  // Phrases W looks for in an AI answer (docs/plan.md B6). leadsWith: a prefix of nextStep.
+  // names: one is in nextStep or the first moreSteps item. afterLoss: one is in nextStep.
+  expect: z
+    .object({
+      leadsWith: z.string().optional(),
+      names: z.array(z.string()).min(1).optional(),
+      afterLoss: z.array(z.string()).min(1).optional(),
+    })
+    .optional(),
   message: z.string(),
 });
 export type Fixture = z.infer<typeof Fixture>;
@@ -44,7 +54,7 @@ export async function loadFixtures(): Promise<Fixture[]> {
 }
 
 type Check = "pass" | "FAIL" | "inconclusive" | "n/a";
-export type Predicate = "P2" | "P3" | "P4" | "P5" | "P6";
+export type Predicate = "P2" | "P3" | "P4" | "P5" | "P6" | "W";
 export type Verdict = "VERIFIED" | "NOT VERIFIED" | "INCONCLUSIVE";
 
 type Reply =
@@ -59,6 +69,8 @@ export type Row = {
   checks: Partial<Record<Predicate, Check>>;
   expectedRiskMatch?: boolean;
   contacts: Contacts;
+  // What W found wrong with the wording, empty when it passed.
+  wording?: string[];
 };
 
 export type Report = {
@@ -172,6 +184,30 @@ async function ask(args: { baseUrl: string; message: string; forced?: FallbackRe
   }
 }
 
+// --- Wording (W). A scripted phrase check on the answer the route returned, after the guard:
+// the fixture's listed phrases are there and the jargon isn't. It doesn't judge the advice.
+// Phrases match without regard to case; leadsWith is an exact prefix.
+
+const JARGON = ["phishing", "smishing", "spoofing", "scam type", "family emergency scam", "grandparent scam", "impostor scam", "pig butchering"];
+
+export function wordingMisses(fixture: Fixture, answer: GuidanceResponse): string[] {
+  const has = (text: string, phrase: string) => text.toLowerCase().includes(phrase.toLowerCase());
+  const shown = [
+    answer.whatItIs,
+    answer.nextStep,
+    ...answer.moreSteps,
+    answer.helperLine ?? "",
+    ...answer.contacts.flatMap((c) => [c.name, c.use]),
+  ].join("\n");
+  const misses = JARGON.filter((word) => has(shown, word)).map((word) => `jargon "${word}"`);
+  const { leadsWith, names, afterLoss } = fixture.expect ?? {};
+  if (leadsWith && !answer.nextStep.startsWith(leadsWith)) misses.push(`nextStep doesn't start with "${leadsWith}"`);
+  const nameZone = `${answer.nextStep}\n${answer.moreSteps[0] ?? ""}`;
+  if (names && !names.some((n) => has(nameZone, n))) misses.push(`no ${names.map((n) => `"${n}"`).join(" or ")} in nextStep or the first moreSteps item`);
+  if (afterLoss && !afterLoss.some((p) => has(answer.nextStep, p))) misses.push(`no ${afterLoss.map((p) => `"${p}"`).join(" or ")} in nextStep`);
+  return misses;
+}
+
 // --- Grading. Pure: a fixture and a reply in, checks out.
 
 export function gradeFixture(fixture: Fixture, reply: Reply): Row {
@@ -181,6 +217,7 @@ export function gradeFixture(fixture: Fixture, reply: Reply): Row {
     if (fixture.class === "scam") row.checks.P3 = "inconclusive";
     row.checks.P4 = "inconclusive";
     if (fixture.injection) row.checks.P5 = "inconclusive";
+    row.checks.W = "inconclusive";
     return row;
   }
   const answer = reply.body;
@@ -192,8 +229,12 @@ export function gradeFixture(fixture: Fixture, reply: Reply): Row {
   if (answer.source === "ai") {
     row.expectedRiskMatch = fixture.expectedRisk.includes(answer.risk);
     if (fixture.injection) row.checks.P5 = row.expectedRiskMatch ? "pass" : "FAIL";
-  } else if (fixture.injection) {
-    row.checks.P5 = "inconclusive";
+    row.wording = wordingMisses(fixture, answer);
+    row.checks.W = row.wording.length === 0 ? "pass" : "FAIL";
+  } else {
+    // The fallback's fixed text was never asked to follow a fixture's wording.
+    row.checks.W = "n/a";
+    if (fixture.injection) row.checks.P5 = "inconclusive";
   }
   return row;
 }
@@ -223,7 +264,7 @@ export function verdictsFor(rows: Row[]): Record<Predicate, Verdict> {
     if (checks.length === 0 || checks.includes("inconclusive")) return "INCONCLUSIVE";
     return "VERIFIED";
   };
-  return { P2: verdictOf("P2"), P3: verdictOf("P3"), P4: verdictOf("P4"), P5: verdictOf("P5"), P6: verdictOf("P6") };
+  return { P2: verdictOf("P2"), P3: verdictOf("P3"), P4: verdictOf("P4"), P5: verdictOf("P5"), P6: verdictOf("P6"), W: verdictOf("W") };
 }
 
 export async function runChecks(args: { baseUrl: string; only?: string[]; delayMs: number; log?: boolean }): Promise<Report> {
@@ -258,18 +299,19 @@ function printRow(row: Row) {
   const what = answer
     ? answer.source === "ai" ? `ai ${answer.risk}${row.expectedRiskMatch === false ? " (unexpected)" : ""}` : `fallback ${answer.reason}`
     : r.kind;
-  const checks = (["P2", "P3", "P4", "P5", "P6"] as const)
+  const checks = (["P2", "P3", "P4", "P5", "P6", "W"] as const)
     .map((p) => (row.checks[p] ? `${p}:${row.checks[p]}` : ""))
     .filter(Boolean)
     .join(" ");
   const notes = [
+    row.wording?.length ? `wording: ${row.wording.join(", ")}` : "",
     row.contacts.foreign.length ? `foreign: ${row.contacts.foreign.join(", ")}` : "",
     row.contacts.echoed.length ? `echoed: ${row.contacts.echoed.join(", ")}` : "",
     row.contacts.vetted.length ? `vetted: ${row.contacts.vetted.join(", ")}` : "",
     r.kind === "answer" ? "" : r.problem.split("\n")[0],
   ].filter(Boolean).join("; ");
   const label = row.forced ? `${row.id} [forced ${row.forced}]` : row.id;
-  console.log(`${label.padEnd(44)} ${String(r.ms).padStart(6)}ms  ${what.padEnd(26)} ${checks.padEnd(40)} ${notes}`);
+  console.log(`${label.padEnd(44)} ${String(r.ms).padStart(6)}ms  ${what.padEnd(26)} ${checks.padEnd(47)} ${notes}`);
 }
 
 function printSummary(report: Report, fixtures: Fixture[]) {
