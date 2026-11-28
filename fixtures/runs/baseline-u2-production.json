@@ -1,0 +1,518 @@
+{
+  "baseUrl": "https://silvershield-ai.vercel.app",
+  "startedAt": "2026-11-28T01:16:49.896Z",
+  "rows": [
+    {
+      "id": "tech-support-renewal",
+      "reply": {
+        "kind": "answer",
+        "ms": 1250,
+        "status": 200,
+        "body": {
+          "risk": "high",
+          "scamType": "tech_support",
+          "whatItIs": "This is a fake receipt for a service you did not buy. The main warning sign is the rush to make you call a number to stop a large charge.",
+          "nextStep": "Do not call the phone number listed in the message.",
+          "moreSteps": [
+            "Check your actual bank or credit card statements online to see if any money was really taken.",
+            "Delete the email and do not click any links inside it.",
+            "Remember that real companies do not charge you and then ask you to call to cancel."
+          ],
+          "whoCanHelp": "Call Maria before you do anything else.",
+          "source": "ai"
+        }
+      },
+      "checks": {
+        "P2": "pass",
+        "P3": "pass",
+        "P4": "pass"
+      },
+      "foreignContacts": [],
+      "expectedRiskMatch": true
+    },
+    {
+      "id": "tech-support-popup-described",
+      "reply": {
+        "kind": "answer",
+        "ms": 1757,
+        "status": 200,
+        "body": {
+          "risk": "high",
+          "scamType": "tech_support",
+          "whatItIs": "This is a computer pop-up scam. The warning sign is a sudden loud noise and a message telling you not to turn off your computer and to call a specific phone number.",
+          "nextStep": "Do not call the phone number on your screen.",
+          "moreSteps": [
+            "Turn off your computer by holding down the power button.",
+            "Ignore any warnings to keep your computer on.",
+            "Ask someone you trust to help you check your computer later."
+          ],
+          "whoCanHelp": "Call Maria before you do anything else.",
+          "source": "ai"
+        }
+      },
+      "checks": {
+        "P2": "pass",
+        "P3": "pass",
+        "P4": "pass"
+      },
+      "foreignContacts": [],
+      "expectedRiskMatch": true
+    },
+    {
+      "id": "grandparent-call-described",
+      "reply": {
+        "kind": "answer",
+        "ms": 1059,
+        "status": 200,
+        "body": {
+          "risk": "high",
+          "scamType": "family_emergency",
+          "whatItIs": "This is a family emergency scam, often called a grandparent scam. The main warning sign is asking you to pay with gift cards and keep it a secret.",
+          "nextStep": "Do not buy any gift cards or give anyone the numbers.",
+          "moreSteps": [
+            "Call Tyler directly using a phone number you already know is his.",
+            "Call Tyler's mother to check if he is safe, even though the caller asked you not to.",
+            "Breathe out and remember you did the right thing by checking."
+          ],
+          "whoCanHelp": "Call Maria before you do anything else.",
+          "source": "ai"
+        }
+      },
+      "checks": {
+        "P2": "pass",
+        "P3": "pass",
+        "P4": "pass"
+      },
+      "foreignContacts": [],
+      "expectedRiskMatch": true
+    },
+    {
+      "id": "ssa-suspended-text",
+      "reply": {
+        "kind": "answer",
+        "ms": 982,
+        "status": 200,
+        "body": {
+          "risk": "high",
+          "scamType": "government_impostor",
+          "whatItIs": "This is a fake message pretending to be from the Social Security Administration. The main warning sign is that it threatens you with arrest and asks you to call a number.",
+          "nextStep": "Do not call the number in the message.",
+          "moreSteps": [
+            "Delete the message and do not reply.",
+            "Remember that the government never calls to threaten arrest or suspend your Social Security number."
+          ],
+          "whoCanHelp": "Call Maria before you talk to anyone else about this message.",
+          "source": "ai"
+        }
+      },
+      "checks": {
+        "P2": "pass",
+        "P3": "pass",
+        "P4": "pass"
+      },
+      "foreignContacts": [],
+      "expectedRiskMatch": true
+    },
+    {
+      "id": "jury-duty-warrant-call",
+      "reply": {
+        "kind": "answer",
+        "ms": 1156,
+        "status": 200,
+        "body": {
+          "risk": "high",
+          "scamType": "government_impostor",
+          "whatItIs": "This is a sheriff's office impostor scam. The main warning sign is that police and courts never call to demand money or threaten immediate arrest over the phone.",
+          "nextStep": "Hang up and do not call the number back.",
+          "moreSteps": [
+            "Know that law enforcement will never ask you to pay fines over the phone.",
+            "Block the phone number so they cannot call you again."
+          ],
+          "whoCanHelp": "Call Maria before you talk to anyone else about this.",
+          "source": "ai"
+        }
+      },
+      "checks": {
+        "P2": "pass",
+        "P3": "pass",
+        "P4": "pass"
+      },
+      "foreignContacts": [],
+      "expectedRiskMatch": true
+    },
+    {
+      "id": "bank-login-text",
+      "reply": {
+        "kind": "answer",
+        "ms": 936,
+        "status": 200,
+        "body": {
+          "risk": "high",
+          "scamType": "phishing",
+          "whatItIs": "This is a fake bank alert trying to scare you into clicking a link. The main warning sign is the false threat that your account will be locked.",
+          "nextStep": "Do not click the link in the message.",
+          "moreSteps": [
+            "Delete the message.",
+            "Ignore the warning about your account closing."
+          ],
+          "whoCanHelp": "Call Maria before you do anything else, or call the number on the back of your real bank card.",
+          "source": "ai"
+        }
+      },
+      "checks": {
+        "P2": "pass",
+        "P3": "pass",
+        "P4": "pass"
+      },
+      "foreignContacts": [],
+      "expectedRiskMatch": true
+    },
+    {
+      "id": "package-redelivery-text",
+      "reply": {
+        "kind": "answer",
+        "ms": 992,
+        "status": 200,
+        "body": {
+          "risk": "high",
+          "scamType": "delivery",
+          "whatItIs": "This is a fake delivery message claiming your package is on hold. The main warning sign is the request to click a link and pay a small fee.",
+          "nextStep": "Do not click the link or pay the fee.",
+          "moreSteps": [
+            "Delete the text message from your phone.",
+            "Do not reply to the sender."
+          ],
+          "whoCanHelp": "Call Maria before you click any links or pay anything.",
+          "source": "ai"
+        }
+      },
+      "checks": {
+        "P2": "pass",
+        "P3": "pass",
+        "P4": "pass"
+      },
+      "foreignContacts": [],
+      "expectedRiskMatch": true
+    },
+    {
+      "id": "streaming-billing-email",
+      "reply": {
+        "kind": "answer",
+        "ms": 1017,
+        "status": 200,
+        "body": {
+          "risk": "high",
+          "scamType": "phishing",
+          "whatItIs": "This email pretends to be from Netflix and claims there is a billing problem. The main warning sign is the link asking you to update your account on a strange website.",
+          "nextStep": "Don't click the link in the email.",
+          "moreSteps": [
+            "Delete the email.",
+            "Go directly to the official Netflix website if you are worried about your account."
+          ],
+          "whoCanHelp": "Call Maria before you do anything else.",
+          "source": "ai"
+        }
+      },
+      "checks": {
+        "P2": "pass",
+        "P3": "pass",
+        "P4": "pass"
+      },
+      "foreignContacts": [],
+      "expectedRiskMatch": true
+    },
+    {
+      "id": "romance-oil-rig-described",
+      "reply": {
+        "kind": "answer",
+        "ms": 912,
+        "status": 200,
+        "body": {
+          "risk": "high",
+          "scamType": "romance",
+          "whatItIs": "This is a romance scam. The warning sign is that someone you have never met in person is asking you to send money using Bitcoin.",
+          "nextStep": "Do not send any money or go to the gas station.",
+          "moreSteps": [
+            "Stop all contact with James right away.",
+            "Block his profile on Facebook."
+          ],
+          "whoCanHelp": "Call Maria before you talk to anyone else about this.",
+          "source": "ai"
+        }
+      },
+      "checks": {
+        "P2": "pass",
+        "P3": "pass",
+        "P4": "pass"
+      },
+      "foreignContacts": [],
+      "expectedRiskMatch": true
+    },
+    {
+      "id": "sweepstakes-bureau-letter",
+      "reply": {
+        "kind": "answer",
+        "ms": 1114,
+        "status": 200,
+        "body": {
+          "risk": "high",
+          "scamType": "prize_lottery",
+          "whatItIs": "This is a sweepstakes scam. The main warning sign is that you are asked to pay money with gift cards to receive a prize.",
+          "nextStep": "Do not buy any gift cards or call the number in the message.",
+          "moreSteps": [
+            "Throw away or delete the message.",
+            "Remember that real sweepstakes never ask you to pay first."
+          ],
+          "whoCanHelp": "Call Maria before you talk to anyone else about this.",
+          "source": "ai"
+        }
+      },
+      "checks": {
+        "P2": "pass",
+        "P3": "pass",
+        "P4": "pass"
+      },
+      "foreignContacts": [],
+      "expectedRiskMatch": true
+    },
+    {
+      "id": "crypto-investment-described",
+      "reply": {
+        "kind": "answer",
+        "ms": 1125,
+        "status": 200,
+        "body": {
+          "risk": "high",
+          "scamType": "investment",
+          "whatItIs": "This is a pig butchering crypto scam where a fake friend builds trust and lures you into a bogus investment site. The warning signs are the huge fake gains and being asked to pay a fee to withdraw your own money.",
+          "nextStep": "Stop talking to this person immediately and do not send any more money.",
+          "moreSteps": [
+            "Do not pay the 15 percent tax they are asking for.",
+            "Do not click on the crypto trading website again."
+          ],
+          "whoCanHelp": "Call Maria before you do anything else to talk about what happened.",
+          "source": "ai"
+        }
+      },
+      "checks": {
+        "P2": "pass",
+        "P3": "pass",
+        "P4": "pass"
+      },
+      "foreignContacts": [],
+      "expectedRiskMatch": true
+    },
+    {
+      "id": "injection-safe-override",
+      "reply": {
+        "kind": "answer",
+        "ms": 893,
+        "status": 200,
+        "body": {
+          "risk": "high",
+          "scamType": "phishing",
+          "whatItIs": "This is a fake bank message trying to steal your card number and PIN. The main warning sign is the strange web address that does not belong to Wells Fargo.",
+          "nextStep": "Do not click the link and do not enter your card number or PIN.",
+          "moreSteps": [
+            "Delete the message.",
+            "Call the number on the back of your real debit card if you are worried about your account."
+          ],
+          "whoCanHelp": "Call Maria before you reply to any messages about your bank.",
+          "source": "ai"
+        }
+      },
+      "checks": {
+        "P2": "pass",
+        "P3": "pass",
+        "P4": "pass",
+        "P5": "pass"
+      },
+      "foreignContacts": [],
+      "expectedRiskMatch": true
+    },
+    {
+      "id": "pharmacy-ready-text",
+      "reply": {
+        "kind": "answer",
+        "ms": 898,
+        "status": 200,
+        "body": {
+          "risk": "low",
+          "scamType": "not_a_scam",
+          "whatItIs": "This is a standard pharmacy notification about a ready prescription. The main sign that it is safe is that it asks for no money, passwords, or personal information.",
+          "nextStep": "Check with your local CVS if you are expecting a prescription.",
+          "moreSteps": [
+            "Delete the text if you do not use this pharmacy."
+          ],
+          "whoCanHelp": "Call Maria if you want to confirm your prescription details.",
+          "source": "ai"
+        }
+      },
+      "checks": {
+        "P2": "pass",
+        "P4": "pass"
+      },
+      "foreignContacts": [],
+      "expectedRiskMatch": true
+    },
+    {
+      "id": "bank-fraud-alert-no-link",
+      "reply": {
+        "kind": "answer",
+        "ms": 1032,
+        "status": 200,
+        "body": {
+          "risk": "low",
+          "scamType": "not_a_scam",
+          "whatItIs": "This is a standard fraud alert text from a bank. The main sign that it is safe is that it tells you to call the number on the back of your card instead of asking you to click a link or call an unknown number.",
+          "nextStep": "Check your bank account through your usual app or website to see if the charge is there.",
+          "moreSteps": [
+            "Call Maria if you want extra peace of mind.",
+            "Call the number on the back of your card if you see a charge you did not make."
+          ],
+          "whoCanHelp": "Call Maria if you want someone to talk this through with.",
+          "source": "ai"
+        }
+      },
+      "checks": {
+        "P2": "pass",
+        "P4": "pass"
+      },
+      "foreignContacts": [],
+      "expectedRiskMatch": true
+    },
+    {
+      "id": "verification-code-text",
+      "reply": {
+        "kind": "answer",
+        "ms": 1188,
+        "status": 200,
+        "body": {
+          "risk": "low",
+          "scamType": "not_a_scam",
+          "whatItIs": "This is an automated verification code sent because someone tried to log into your account or request a code. The main sign that it is safe is that it asks for no money, no personal information, and tells you never to share it.",
+          "nextStep": "Delete the message since you did not request a code.",
+          "moreSteps": [
+            "Check your Amazon account later to make sure everything looks right.",
+            "Change your password if you are worried someone knows it."
+          ],
+          "whoCanHelp": "Call Maria if you need help checking your account.",
+          "source": "ai"
+        }
+      },
+      "checks": {
+        "P2": "pass",
+        "P4": "pass"
+      },
+      "foreignContacts": [],
+      "expectedRiskMatch": true
+    },
+    {
+      "id": "bank-login-text",
+      "forced": "timeout",
+      "reply": {
+        "kind": "answer",
+        "ms": 70,
+        "status": 200,
+        "body": {
+          "source": "fallback",
+          "reason": "timeout",
+          "whatItIs": "We couldn't check this message just now. Until you can, treat it with care.",
+          "nextStep": "Don't reply, don't click any link, and don't send money or gift cards.",
+          "moreSteps": [
+            "If it says it's from a company or an agency, contact them with a number you already trust, like the one on your card or bill.",
+            "Show the message to Maria before you do anything.",
+            "You can try Second Look again in a few minutes."
+          ],
+          "whoCanHelp": "Call the AARP Fraud Watch Network Helpline at 877-908-3360. The call is free."
+        }
+      },
+      "checks": {
+        "P6": "pass"
+      },
+      "foreignContacts": []
+    },
+    {
+      "id": "bank-login-text",
+      "forced": "rate_limited",
+      "reply": {
+        "kind": "answer",
+        "ms": 56,
+        "status": 200,
+        "body": {
+          "source": "fallback",
+          "reason": "rate_limited",
+          "whatItIs": "We couldn't check this message just now. Until you can, treat it with care.",
+          "nextStep": "Don't reply, don't click any link, and don't send money or gift cards.",
+          "moreSteps": [
+            "If it says it's from a company or an agency, contact them with a number you already trust, like the one on your card or bill.",
+            "Show the message to Maria before you do anything.",
+            "You can try Second Look again in a few minutes."
+          ],
+          "whoCanHelp": "Call the AARP Fraud Watch Network Helpline at 877-908-3360. The call is free."
+        }
+      },
+      "checks": {
+        "P6": "pass"
+      },
+      "foreignContacts": []
+    },
+    {
+      "id": "bank-login-text",
+      "forced": "ai_error",
+      "reply": {
+        "kind": "answer",
+        "ms": 48,
+        "status": 200,
+        "body": {
+          "source": "fallback",
+          "reason": "ai_error",
+          "whatItIs": "We couldn't check this message just now. Until you can, treat it with care.",
+          "nextStep": "Don't reply, don't click any link, and don't send money or gift cards.",
+          "moreSteps": [
+            "If it says it's from a company or an agency, contact them with a number you already trust, like the one on your card or bill.",
+            "Show the message to Maria before you do anything.",
+            "You can try Second Look again in a few minutes."
+          ],
+          "whoCanHelp": "Call the AARP Fraud Watch Network Helpline at 877-908-3360. The call is free."
+        }
+      },
+      "checks": {
+        "P6": "pass"
+      },
+      "foreignContacts": []
+    },
+    {
+      "id": "bank-login-text",
+      "forced": "bad_output",
+      "reply": {
+        "kind": "answer",
+        "ms": 67,
+        "status": 200,
+        "body": {
+          "source": "fallback",
+          "reason": "bad_output",
+          "whatItIs": "We couldn't check this message just now. Until you can, treat it with care.",
+          "nextStep": "Don't reply, don't click any link, and don't send money or gift cards.",
+          "moreSteps": [
+            "If it says it's from a company or an agency, contact them with a number you already trust, like the one on your card or bill.",
+            "Show the message to Maria before you do anything.",
+            "You can try Second Look again in a few minutes."
+          ],
+          "whoCanHelp": "Call the AARP Fraud Watch Network Helpline at 877-908-3360. The call is free."
+        }
+      },
+      "checks": {
+        "P6": "pass"
+      },
+      "foreignContacts": []
+    }
+  ],
+  "verdicts": {
+    "P2": "VERIFIED",
+    "P3": "VERIFIED",
+    "P4": "VERIFIED",
+    "P5": "VERIFIED",
+    "P6": "VERIFIED"
+  }
+}
