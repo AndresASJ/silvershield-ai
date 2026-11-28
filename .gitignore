@@ -14,3 +14,10 @@ node_modules/
 .vercel/
 supabase/.temp/
 .DS_Store
+/out/
+/build
+/coverage
+*.pem
+npm-debug.log*
+*.tsbuildinfo
+next-env.d.ts
