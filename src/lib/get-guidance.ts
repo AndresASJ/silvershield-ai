@@ -121,6 +121,18 @@ function reasonFor(error: unknown): FallbackReason {
   return "ai_error";
 }
 
+type ErrorSummary = { name: string; status?: number; issues?: { path: string; code: string }[] };
+
+// The class of a failure and nothing it says: error messages can quote the paste or
+// Gemini's answer, which may echo it (D4). Zod issues keep only schema paths and codes.
+export function describeError(error: unknown): ErrorSummary {
+  if (error instanceof z.ZodError) {
+    return { name: error.name, issues: error.issues.map((i) => ({ path: i.path.map(String).join("."), code: i.code })) };
+  }
+  if (error instanceof ApiError) return { name: error.name, status: error.status };
+  return { name: error instanceof Error ? error.name : typeof error };
+}
+
 export async function getGuidance(request: GuidanceRequest, forced?: FallbackReason): Promise<GuidanceResponse> {
   const { helperName } = request.onboarding;
   const fallback = (reason: FallbackReason): GuidanceResponse => ({ source: "fallback", reason, ...fallbackAdvice(reason, helperName) });
@@ -133,8 +145,8 @@ export async function getGuidance(request: GuidanceRequest, forced?: FallbackRea
     return { source: "ai", ...answer, helperLine: helperLine(answer.risk, helperName), contacts: contactsFor(answer.scamType) };
   } catch (error) {
     const reason = reasonFor(error);
-    // No message text in logs: people paste personal details.
-    console.error(JSON.stringify({ event: "guidance_fallback", reason, forced: forced ?? null, error: String(error).slice(0, 300) }));
+    // No message or error text in logs: people paste personal details.
+    console.error(JSON.stringify({ event: "guidance_fallback", reason, forced: forced ?? null, error: describeError(error) }));
     return fallback(reason);
   }
 }

@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { getGuidance, promptFor } from "./get-guidance.ts";
-import { FallbackReason, GuidanceRequest, GuidanceResponse } from "./guidance.ts";
+import { ApiError } from "@google/genai";
+import { describeError, getGuidance, promptFor } from "./get-guidance.ts";
+import { AiAnswer, FallbackReason, GuidanceRequest, GuidanceResponse } from "./guidance.ts";
 
 const MESSAGE = "USPS: Your package is on hold. Pay the $1.99 redelivery fee at https://usps-redelivery-help.com";
 const withHelper = (helperName: unknown) => GuidanceRequest.safeParse({ onboarding: { helperName }, message: MESSAGE });
@@ -36,12 +37,52 @@ describe("promptFor", () => {
   });
 });
 
+describe("describeError: what a failure log may say", () => {
+  const thrown = (fn: () => unknown): unknown => {
+    try {
+      fn();
+    } catch (error) {
+      return error;
+    }
+    throw new Error("expected a throw");
+  };
+  const PRIVATE = ["482913", "Maria", "Amazon"];
+  const logged = (error: unknown) => {
+    const summary = describeError(error);
+    const json = JSON.stringify(summary);
+    for (const word of PRIVATE) assert.equal(json.includes(word), false, `${word} in ${json}`);
+    return summary;
+  };
+
+  test("SyntaxError from a broken answer: class only", () => {
+    const error = thrown(() => JSON.parse('{"whatItIs": Your Amazon code is 482913'));
+    assert.deepEqual(logged(error), { name: "SyntaxError" });
+  });
+
+  test("ZodError: schema paths and codes, no values", () => {
+    const error = thrown(() => AiAnswer.parse({ whatItIs: "Call Maria at 482913", risk: "certain" }));
+    const summary = logged(error);
+    assert.equal(summary.name, "ZodError");
+    const paths = summary.issues?.map((i) => i.path) ?? [];
+    assert.ok(paths.includes("risk") && paths.includes("scamType"), JSON.stringify(summary));
+  });
+
+  test("ApiError: class and HTTP status", () => {
+    const error = new ApiError({ status: 429, message: "quota exceeded for Maria's Amazon code 482913" });
+    assert.deepEqual(logged(error), { name: "ApiError", status: 429 });
+  });
+
+  test("AbortError: class only", () => {
+    assert.deepEqual(logged(new DOMException("aborted at 482913", "AbortError")), { name: "AbortError" });
+  });
+});
+
 describe("getGuidance with a forced failure", () => {
   const request = GuidanceRequest.parse({ onboarding: { helperName: "Maria" }, message: MESSAGE });
 
   for (const reason of FallbackReason.options) {
     test(`${reason}: a valid fallback with no risk`, async (t) => {
-      t.mock.method(console, "error", () => {});
+      const log = t.mock.method(console, "error", () => {});
       const response = await getGuidance(request, reason);
       assert.deepEqual(GuidanceResponse.parse(response), response);
       assert.equal(response.source, "fallback");
@@ -50,6 +91,10 @@ describe("getGuidance with a forced failure", () => {
       const ids = response.contacts.map((c) => c.id);
       assert.deepEqual(ids, reason === "region" ? [] : ["aarp-helpline"]);
       assert.ok(response.moreSteps.includes("Show the message to Maria before you do anything."));
+      const entry = JSON.parse(log.mock.calls[0].arguments[0]);
+      assert.equal(entry.event, "guidance_fallback");
+      assert.equal(entry.reason, reason);
+      if (entry.error) assert.deepEqual(Object.keys(entry.error).filter((k) => !["name", "status", "issues"].includes(k)), []);
     });
   }
 });
