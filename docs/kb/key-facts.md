@@ -68,6 +68,12 @@ Claim blocks drawn from the saved sources in `INDEX.md`. IDs are stable; a corre
 **KB-F17: Scam texts can be forwarded to 7726 (SPAM) so the wireless provider can spot and block similar messages.**
 - Evidence: [SRC] https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages, "How To Report Spam Text Messages". (`ftc-spam-text-messages.md`)
 
+**KB-F18: The FBI's Internet Crime Complaint Center takes scam reports at ic3.gov; people who lost money should contact their bank right away and report there with as many details as possible.**
+- Evidence: [SRC] https://www.ic3.gov/crimeinfo/elderfraud "Report It to Authorities"; https://www.fbi.gov/news/stories/scammers-target-older-adult-victims, closing paragraph. (`ic3-elder-fraud-page.md`, `fbi-scammers-target-older-adults.md`)
+
+**KB-F19: IdentityTheft.gov gives step-by-step recovery when a scammer has someone's Social Security, card or bank account number.**
+- Evidence: [SRC] https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams "What To Do if You Responded to a Phishing Email"; also listed on https://www.ic3.gov/crimeinfo/elderfraud. (`ftc-phishing.md`, `ic3-elder-fraud-page.md`)
+
 ## Accessibility
 
 **KB-F16: WCAG 2.2 AA requires a contrast ratio of at least 4.5:1 for normal text and 3:1 for large text.**

@@ -16,7 +16,7 @@ Rules:
 | `vision.md` | Who the app is for, how it must feel, what we won't build | written 2026-11-27; name still open |
 | `users.md` | Older adults' reading needs, fears, how scams reach them | U4 (R01, R02) |
 | `voice.md` | How the app talks: tone, words to use and avoid, sample sentences | U4, from KB-F1–F6 |
-| `scam-playbook.json` | Scam types, warning signs, vetted advice, reporting contacts, each sourced. The app's lookup RAG reads this same file | U4 → U3 |
+| `scam-playbook.json` | Contacts plus 11 scam types (matching `ScamType` in `src/lib/guidance.ts`): warning signs, vetted steps, what to do if already caught, which contacts apply, each sourced. The app's lookup RAG reads this same file | types written 2026-11-27 (U3 prep) |
 
 ## Sources: SilverShield (`silvershield/sources/`, accessed 2026-11-27)
 
@@ -50,6 +50,7 @@ Rules:
 | `ftc-gift-card-scams.md` | https://consumer.ftc.gov/articles/avoiding-and-reporting-gift-card-scams | Gift card payment demands |
 | `aarp-fraud-watch-helpline.md` | https://www.aarp.org/money/scams-fraud/helpline/ | AARP Fraud Watch Network Helpline |
 | `doj-elder-fraud-hotline.md` | https://ovc.ojp.gov/program/stop-elder-fraud/providing-help-restoring-hope | National Elder Fraud Hotline |
+| `ftc-verification-code-alert.md` | https://consumer.ftc.gov/consumer-alerts/2024/03/whats-verification-code-why-would-someone-ask-me-it | Sign-in (verification) codes: never share one; anyone who asks is a scammer |
 | `wcag22-contrast-minimum.md` | https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html | WCAG 2.2 SC 1.4.3 contrast |
 
 Tried and not saved: `consumer.ftc.gov/articles/family-emergency-scams` and `consumer.ftc.gov/features/imposters` (no usable content), `reportfraud.ftc.gov` (JavaScript app; cite the URL only).

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "status": "Seed from U1: contacts only. Scam types with vetted advice arrive in U4 and are tested in U3 (decision D7).",
+  "status": "Scam types and contacts for the app's lookup (decision D7). Every line restates a saved source in plain words; the sources field on each type names the sections.",
   "contacts": [
     {
       "id": "ftc-report",
@@ -34,6 +34,273 @@
       "use": "Forward a scam text to 7726 (SPAM)",
       "kb": "KB-F17",
       "source": "https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages"
+    },
+    {
+      "id": "ic3-report",
+      "name": "FBI Internet Crime Complaint Center",
+      "url": "https://www.ic3.gov",
+      "use": "Report a scam that cost you money, with as many details as you can",
+      "kb": "KB-F18",
+      "source": "https://www.ic3.gov/crimeinfo/elderfraud"
+    },
+    {
+      "id": "identitytheft-gov",
+      "name": "IdentityTheft.gov",
+      "url": "https://www.identitytheft.gov",
+      "use": "Steps to take if a scammer has your Social Security, card or bank account number",
+      "kb": "KB-F19",
+      "source": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"
+    }
+  ],
+  "types": [
+    {
+      "id": "phishing",
+      "name": "A fake message from a company you know",
+      "signs": [
+        "It says there's a problem with your account or your payment.",
+        "It says there was a suspicious sign-in or purchase.",
+        "It wants you to click a link to confirm your details or pay.",
+        "It starts with a general greeting instead of your name."
+      ],
+      "steps": [
+        "Don't click the link or open any attachment.",
+        "If you have an account with that company, contact it with a phone number or website you know is real, not the one in the message.",
+        "Delete the message."
+      ],
+      "ifActed": [
+        "If you typed a password, change it right away, and anywhere else you use it.",
+        "If you gave your Social Security, card or bank account number, go to IdentityTheft.gov for the steps to take."
+      ],
+      "contacts": ["spam-text-7726", "ftc-report", "identitytheft-gov"],
+      "sources": [
+        "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams (How To Recognize Phishing; What To Do if You Suspect a Phishing Attack; What To Do if You Responded; How To Report Phishing)"
+      ]
+    },
+    {
+      "id": "delivery",
+      "name": "A fake delivery or package text",
+      "signs": [
+        "You weren't expecting it.",
+        "It says a package is on hold and asks you to click a link.",
+        "It asks for a small fee or your personal details."
+      ],
+      "steps": [
+        "Don't click the link and don't pay the fee.",
+        "If you are expecting a package, check it on the shipper's own website or app, not through the link in the text.",
+        "Forward the text to 7726, then delete it."
+      ],
+      "ifActed": [
+        "If you entered card details, call the number on the back of your card and tell them.",
+        "If you gave your Social Security, card or bank account number, go to IdentityTheft.gov for the steps to take."
+      ],
+      "contacts": ["spam-text-7726", "ftc-report"],
+      "sources": [
+        "https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages (Spam Text Messages and Phishing; What To Do About Spam Text Messages; How To Report Spam Text Messages)"
+      ]
+    },
+    {
+      "id": "tech_support",
+      "name": "A fake computer problem",
+      "signs": [
+        "A pop-up, call or message says your computer has a virus or was hacked.",
+        "It tells you to call a phone number for help.",
+        "They want remote access to your computer.",
+        "They want payment by gift card, wire transfer, cryptocurrency or a payment app."
+      ],
+      "steps": [
+        "Don't call the number and don't let anyone onto your computer.",
+        "Real tech companies don't call or message you about a problem, and real security warnings never ask you to call a number.",
+        "If you're worried about your computer, ask someone you know and trust for help, or a store that sells computers."
+      ],
+      "ifActed": [
+        "If you gave them your username and password, change the password right away, and anywhere else you use it.",
+        "If you paid them, call your bank or card company right away and tell them it was a scam.",
+        "Never move money to a 'safe account' to protect it. Someone who works for the government will never ask you to."
+      ],
+      "contacts": ["ftc-report", "aarp-helpline"],
+      "sources": [
+        "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams (How a Tech Support Scam Works; Serious crimes and bogus helpers; How To Avoid a Tech Support Scam; What To Do if You Were Scammed)"
+      ]
+    },
+    {
+      "id": "refund_renewal",
+      "name": "A fake renewal or refund notice",
+      "signs": [
+        "It says you were charged for a renewal, often for tech support or antivirus.",
+        "It gives a phone number to call to cancel or get a refund.",
+        "They ask for remote access or your bank details to process a refund.",
+        "They say they refunded too much and you must send the difference back."
+      ],
+      "steps": [
+        "Don't call the number in the message.",
+        "Check your bank or card statement for the charge. If there's no charge, the message was a scam.",
+        "If you do see the charge, call your bank or card company with the number on your card or statement."
+      ],
+      "ifActed": [
+        "If someone got onto your computer, change your online banking password and ask your bank to check recent transfers.",
+        "A real refund never needs you to install software or send money back."
+      ],
+      "contacts": ["ftc-report", "aarp-helpline"],
+      "sources": [
+        "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams (Fake invoices and subscription renewals)",
+        "https://www.silvershield.ai/resources/fake-account-renewal-email-scam (How does a fake account renewal scam work?)"
+      ]
+    },
+    {
+      "id": "family_emergency",
+      "name": "A fake family emergency",
+      "signs": [
+        "Someone says a family member is in trouble, like in jail or in an accident.",
+        "They say it's urgent and you're the only one who can help.",
+        "They ask you to keep it secret.",
+        "They want money by gift card, wire transfer, cryptocurrency or cash. The voice can even sound like your loved one."
+      ],
+      "steps": [
+        "Don't send money. Hang up, or say you'll call back.",
+        "Call your family member on a number you know is theirs and ask if they're really in trouble.",
+        "Tell someone else in the family, even though they said to keep it secret."
+      ],
+      "ifActed": [
+        "If you already paid, contact the company you paid through, like the gift card company or your bank, right away and ask for your money back."
+      ],
+      "contacts": ["ftc-report", "aarp-helpline"],
+      "sources": [
+        "https://consumer.ftc.gov/articles/scammers-use-fake-emergencies-steal-your-money (How Scammers Convince You; What To Do If You Get a Call About a Family Emergency; If You Sent Money to a Scammer)"
+      ]
+    },
+    {
+      "id": "government_impostor",
+      "name": "A fake government agency",
+      "signs": [
+        "They say they're from Social Security, the IRS, Medicare, the FTC or the police.",
+        "They threaten arrest, a suspended Social Security number or lost benefits.",
+        "They want you to pay now, often by gift card, wire transfer or cryptocurrency.",
+        "Caller ID can be faked, even when it shows the agency's name."
+      ],
+      "steps": [
+        "Hang up or ignore it. Don't call back the number they gave you.",
+        "Government agencies don't call, text or email to ask for money or personal information.",
+        "If you're worried, call the agency yourself on a number from its official website or a letter you trust."
+      ],
+      "ifActed": [
+        "If you paid, call your bank or the company you paid through right away and tell them it was a scam.",
+        "If you gave your Social Security, card or bank account number, go to IdentityTheft.gov for the steps to take."
+      ],
+      "contacts": ["ftc-report", "aarp-helpline"],
+      "sources": [
+        "https://consumer.ftc.gov/articles/how-avoid-government-impersonation-scam (What To Know About Government Impersonation Scams; Social Security, IRS and Medicare sections; sheriff and court examples)"
+      ]
+    },
+    {
+      "id": "romance",
+      "name": "A romance scam",
+      "signs": [
+        "You met online and they can't meet in person or video chat.",
+        "They say they work far away, like on an oil rig or in the military.",
+        "After building trust, they ask for money for an emergency, a fee or a ticket.",
+        "They want it by gift card, wire transfer, payment app or cryptocurrency."
+      ],
+      "steps": [
+        "Never send money or gifts to someone you haven't met in person.",
+        "Stop talking with this person.",
+        "Talk to someone you trust about them."
+      ],
+      "ifActed": [
+        "If you paid, contact your bank or the company you paid through right away, tell them it was a scam and ask for a refund.",
+        "Report the profile to the site or app where you met."
+      ],
+      "contacts": ["ftc-report", "aarp-helpline"],
+      "sources": [
+        "https://consumer.ftc.gov/articles/what-know-about-romance-scams (The Lies Romance Scammers Tell; How to Avoid Losing Money; How to Report a Romance Scam)"
+      ]
+    },
+    {
+      "id": "prize_lottery",
+      "name": "A fake prize or sweepstakes",
+      "signs": [
+        "It says you won money or a prize you don't remember entering for.",
+        "You have to pay a fee or tax first, often with gift cards.",
+        "It may name an agency that doesn't exist, like a National Sweepstakes Bureau."
+      ],
+      "steps": [
+        "Don't pay anything and don't give them gift card numbers.",
+        "Real prizes never make you pay to collect them.",
+        "Don't call the number in the message."
+      ],
+      "ifActed": [
+        "If you gave someone gift card numbers, contact the gift card company right away, keep the card and receipt, and ask for your money back."
+      ],
+      "contacts": ["ftc-report", "aarp-helpline"],
+      "sources": [
+        "https://consumer.ftc.gov/articles/how-avoid-government-impersonation-scam (FTC Impersonation Scams; the non-existent National Sweepstakes Bureau)",
+        "https://consumer.ftc.gov/articles/avoiding-and-reporting-gift-card-scams (Common Gift Card Scams; What To Do If You Gave a Gift Card to a Scammer)"
+      ]
+    },
+    {
+      "id": "investment",
+      "name": "A fake investment or crypto opportunity",
+      "signs": [
+        "Someone you met online or by a 'wrong number' text shows you a trading site or app.",
+        "The returns look too good to be true.",
+        "They push you to add more, even from retirement savings.",
+        "You're told to pay a fee or tax before you can take money out."
+      ],
+      "steps": [
+        "Don't send any more money and don't pay the withdrawal fee.",
+        "Stop talking with the person who brought you in.",
+        "Talk to your bank and someone you trust before you move any savings."
+      ],
+      "ifActed": [
+        "Call your bank right away and report it at ic3.gov with as many details as you can. Quick reports sometimes help, though money sent overseas is hard to get back."
+      ],
+      "contacts": ["ic3-report", "doj-elder-fraud-hotline"],
+      "sources": [
+        "https://www.fbi.gov/news/stories/scammers-target-older-adult-victims (investment schemes are the biggest losses; offers too good to be true; contact banks and report at ic3.gov)",
+        "https://consumer.ftc.gov/articles/what-know-about-romance-scams (scammers may offer to help you start cryptocurrency investing)",
+        "IC3 2025 Annual Report pp. 45-46 (KB-F10, KB-F11)"
+      ]
+    },
+    {
+      "id": "other_scam",
+      "name": "Signs of a scam",
+      "signs": [
+        "You didn't expect it.",
+        "It's urgent or threatening.",
+        "It asks for money by gift card, wire transfer, cryptocurrency or cash.",
+        "It asks you to keep it secret."
+      ],
+      "steps": [
+        "Don't reply, click links, or send money.",
+        "If it names a company or agency, contact it with a number you know is real.",
+        "Talk it over with someone you trust before you do anything."
+      ],
+      "ifActed": [
+        "If you paid, call your bank or the company you paid through right away and tell them it was a scam."
+      ],
+      "contacts": ["ftc-report", "aarp-helpline"],
+      "sources": [
+        "https://www.fbi.gov/news/stories/scammers-target-older-adult-victims (warning signs; 'Just don't engage')",
+        "https://consumer.ftc.gov/articles/avoiding-and-reporting-gift-card-scams (How Gift Card Scams Work)"
+      ]
+    },
+    {
+      "id": "not_a_scam",
+      "name": "Looks like a normal message",
+      "signs": [
+        "It asks for no money, passwords or personal details.",
+        "It matches something you'd expect, like an appointment or a pickup."
+      ],
+      "steps": [
+        "If you're still unsure, contact the company with a number or website you know is real, not one in the message.",
+        "Never share a sign-in code with anyone who contacts you. Anyone who asks for it is a scammer.",
+        "If you get a code you didn't ask for, someone may be trying to get into that account. Don't share it, and change that account's password."
+      ],
+      "ifActed": [],
+      "contacts": [],
+      "sources": [
+        "https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages (What To Do About Spam Text Messages)",
+        "https://consumer.ftc.gov/consumer-alerts/2024/03/whats-verification-code-why-would-someone-ask-me-it (never give your verification code; password and code work together)"
+      ]
     }
   ]
 }
