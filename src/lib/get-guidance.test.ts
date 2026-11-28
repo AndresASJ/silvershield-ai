@@ -36,6 +36,13 @@ describe("promptFor", () => {
     assert.ok(prompt.includes(MESSAGE));
     assert.equal(prompt.includes("Maria"), false);
   });
+
+  test("masks the numbers in the message", () => {
+    const message = "Your Amazon verification code is 482913. Don't share this code with anyone. Amazon will never call you to ask for it.";
+    const prompt = promptFor(GuidanceRequest.parse({ onboarding: {}, message }));
+    assert.ok(prompt.includes("Your Amazon verification code is [number]."));
+    assert.equal(prompt.includes("482913"), false);
+  });
 });
 
 describe("describeError: what a failure log may say", () => {

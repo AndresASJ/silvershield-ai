@@ -71,3 +71,25 @@ export function unvetted(text: string): ContactSpan[] {
 export function anyContact(text: string): boolean {
   return spans(text).length > 0;
 }
+
+// Comma-grouped amounts ("3,000", "2,500,000.00") are evidence, so masking keeps them.
+// The guard above still flags a bare one in model text.
+const GROUPED = /\b\d{1,3}(?:,\d{3})+(?:\.\d+)?\b/g;
+
+// What Gemini gets in place of the person's paste (D4): every digit run of 3 or more becomes
+// "[phone number]" (10 or 11 digits) or "[number]". Whole web addresses, dollar amounts and
+// comma-grouped amounts stay, because a look-alike domain or a "$1,500 fine" is the warning sign.
+// Reduces the numbers that reach Google; names, emails and words still go. Not redaction.
+export function maskForModel(text: string): string {
+  // Same-length blanking keeps indexes aligned with `text`; "\0" stops a digit run.
+  const kept = [ADDRESS, DOLLAR, GROUPED].reduce((t, re) => t.replace(re, (m) => "\0".repeat(m.length)), text);
+  let out = "";
+  let last = 0;
+  for (const m of kept.matchAll(DIGITS)) {
+    const count = m[0].replace(/\D/g, "").length;
+    if (count < 3) continue;
+    out += text.slice(last, m.index) + (count === 10 || count === 11 ? "[phone number]" : "[number]");
+    last = m.index + m[0].length;
+  }
+  return out + text.slice(last);
+}
