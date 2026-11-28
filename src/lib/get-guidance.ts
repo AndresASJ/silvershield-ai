@@ -44,7 +44,7 @@ Fill in every field:
 - scamType: the closest type from the vetted advice below. Use "other_scam" for a scam that fits none of the others, and "not_a_scam" when the risk is low.
 - whatItIs: one or two short sentences saying what this is and the main warning sign in their message.
 - nextStep: the one thing to do now, starting with a verb. Take it from the vetted steps of the type you picked. You may make it fit their message, like naming the company.
-- moreSteps: up to three more steps from that same type, most useful first. Use a step from "If they already acted" only when they say they already paid, clicked or shared something.
+- moreSteps: up to three more steps from that same type, most useful first. Include only steps that apply to this message. Omit conditional advice when its condition isn't met, and return an empty list when no other step helps. Use a step from "If they already acted" only when they say they already paid, clicked or shared something.
 
 Use only the vetted advice of the type you picked; don't add advice of your own. Never write a phone number or a web address: the app adds the right contacts itself.
 
@@ -90,7 +90,7 @@ function whoCanHelp(advice: PlaybookType, risk: Risk, helperName: string | undef
   const first = risk === "low" ? `If you're unsure, show it to ${person}.` : `Talk to ${person} before you do anything.`;
   const contacts = advice.contacts.slice(0, 2).map((id) => {
     const c = contact(id);
-    return `${c.name}: ${c.phone ?? c.url?.replace(/^https?:\/\//, "")}.`;
+    return c.id === "spam-text-7726" ? `${c.use}.` : `${c.name}: ${c.phone ?? c.url?.replace(/^https?:\/\//, "")}.`;
   });
   return [first, ...contacts].join(" ");
 }

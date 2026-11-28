@@ -292,8 +292,8 @@
       ],
       "steps": [
         "If you're still unsure, contact the company with a number or website you know is real, not one in the message.",
-        "Never share a sign-in code with anyone who contacts you. Anyone who asks for it is a scammer.",
-        "If you get a code you didn't ask for, someone may be trying to get into that account. Don't share it, and change that account's password."
+        "If the message contains a sign-in code, never share that code with anyone who contacts you. Anyone who asks for it is a scammer.",
+        "If the message contains a sign-in code you didn't ask for, someone may be trying to get into that account. Don't share it, and change that account's password."
       ],
       "ifActed": [],
       "contacts": [],

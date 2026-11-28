@@ -32,6 +32,8 @@ npm run dev                  # http://localhost:3000
 
 Every line of advice in the playbook restates a saved FTC, FBI, IC3 or SilverShield page, named in the entry's `sources`. We tested this lookup against plain Gemini on the 15 sample messages: neither ever called a scam low risk or invented a number, but plain Gemini named a real helpline or reporting site in 0 of 21 scam answers and the lookup did in 24 of 24 (`node scripts/compare-runs.ts u3-A u3-B u3-C`).
 
+Steps apply only when their conditions match the message. A pharmacy pickup notice should not get sign-in-code advice. For scam texts, the reporting contact tells the person to forward the text to 7726 (SPAM).
+
 ## Checks
 
 ```sh
