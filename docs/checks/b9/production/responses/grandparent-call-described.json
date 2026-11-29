@@ -1,0 +1,35 @@
+{
+  "id": "grandparent-call-described",
+  "fresh": true,
+  "status": 200,
+  "ms": 1168,
+  "at": "2026-11-29T00:13:58.961Z",
+  "body": {
+    "source": "ai",
+    "risk": "high",
+    "scamType": "family_emergency",
+    "whatItIs": "This is someone pretending to be your grandson in trouble. The main warning signs are asking for money for bail and telling you to keep it secret.",
+    "nextStep": "Hang up, or say you'll call back. Don't buy the gift cards.",
+    "moreSteps": [
+      "Call your family member on a number you know is theirs and ask if they're really in trouble.",
+      "Tell someone else in the family, even though they said to keep it secret."
+    ],
+    "helperLine": "Talk to Maria before you do anything.",
+    "contacts": [
+      {
+        "id": "ftc-report",
+        "kind": "website",
+        "name": "Federal Trade Commission",
+        "url": "https://reportfraud.ftc.gov",
+        "use": "Report a scam online"
+      },
+      {
+        "id": "aarp-helpline",
+        "kind": "call",
+        "name": "AARP Fraud Watch Network Helpline",
+        "phone": "877-908-3360",
+        "use": "Call if you think you, a relative or a friend is being targeted by a scam"
+      }
+    ]
+  }
+}

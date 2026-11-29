@@ -1,0 +1,58 @@
+answer high: replay of fresh response docs/checks/b9/production/responses/grandparent-call-described.json
+answer medium: replay of fresh response docs/checks/b9/production/responses/new-number-text.json
+answer low: replay of fresh response docs/checks/b9/production/responses/pharmacy-ready-text.json
+VERIFIED       high answer (replay of fresh response docs/checks/b9/production/responses/grandparent-call-described.json), 390x844: "High risk. This is very likely a scam.", focus on it, 240 ms fade from 0.2, next step bottom 518 px inside 844 px
+VERIFIED       high answer (replay of fresh response docs/checks/b9/production/responses/grandparent-call-described.json), 375x667: "High risk. This is very likely a scam.", focus on it, 240 ms fade from 0.2, next step bottom 518 px inside 667 px
+VERIFIED       medium answer (replay of fresh response docs/checks/b9/production/responses/new-number-text.json), 390x844: "Medium risk. Be careful with this one.", focus on it, 240 ms fade from 0.2, next step bottom 581 px inside 844 px
+VERIFIED       medium answer (replay of fresh response docs/checks/b9/production/responses/new-number-text.json), 375x667: "Medium risk. Be careful with this one.", focus on it, 240 ms fade from 0.2, next step bottom 581 px inside 667 px
+VERIFIED       low answer (replay of fresh response docs/checks/b9/production/responses/pharmacy-ready-text.json), 390x844: "Low risk. This looks like a normal message.", focus on it, 240 ms fade from 0.2, next step bottom 550 px inside 844 px
+VERIFIED       low answer (replay of fresh response docs/checks/b9/production/responses/pharmacy-ready-text.json), 375x667: "Low risk. This looks like a normal message.", focus on it, 240 ms fade from 0.2, next step bottom 618 px inside 667 px
+VERIFIED       Reduced motion: no animation starts on the answer
+VERIFIED       Forced timeout (server, test header): "We couldn't check this message just now.", no High/Medium/Low anywhere, AARP 877-908-3360 as plain text
+VERIFIED       Forced region (server, test header): "We couldn't check this message here." / "Second Look can't check messages sent from your country yet.", no contacts, no "try again", no risk word
+VERIFIED       Client fallback, edge 429 with an HTML body: "We couldn't check this message just now.", Maria in the steps, no risk word, no error page
+VERIFIED       Client fallback, request aborted (network cut): "We couldn't check this message just now.", Maria in the steps, no risk word, no error page
+VERIFIED       Client fallback, 200 with {}: "We couldn't check this message just now.", Maria in the steps, no risk word, no error page
+VERIFIED       Check another message (keyboard): back to "What happened?" with focus, box empty, reminder "We'll remind you to talk to Maria."
+VERIFIED       320x568, light, high answer: text ≥ 18 px, no horizontal scroll, contrast passes
+VERIFIED       320x568, light, medium answer: text ≥ 18 px, no horizontal scroll, contrast passes
+VERIFIED       320x568, light, low answer: text ≥ 18 px, no horizontal scroll, contrast passes
+VERIFIED       320x568, light, fallback answer: text ≥ 18 px, no horizontal scroll, contrast passes
+VERIFIED       320x568, light, region answer: text ≥ 18 px, no horizontal scroll, contrast passes
+VERIFIED       320x568, dark, high answer: text ≥ 18 px, no horizontal scroll, contrast passes
+VERIFIED       320x568, dark, medium answer: text ≥ 18 px, no horizontal scroll, contrast passes
+VERIFIED       320x568, dark, low answer: text ≥ 18 px, no horizontal scroll, contrast passes
+VERIFIED       320x568, dark, fallback answer: text ≥ 18 px, no horizontal scroll, contrast passes
+VERIFIED       320x568, dark, region answer: text ≥ 18 px, no horizontal scroll, contrast passes
+VERIFIED       640x450, light, high answer: text ≥ 18 px, no horizontal scroll, contrast passes
+VERIFIED       640x450, light, medium answer: text ≥ 18 px, no horizontal scroll, contrast passes
+VERIFIED       640x450, light, low answer: text ≥ 18 px, no horizontal scroll, contrast passes
+VERIFIED       640x450, light, fallback answer: text ≥ 18 px, no horizontal scroll, contrast passes
+VERIFIED       640x450, light, region answer: text ≥ 18 px, no horizontal scroll, contrast passes
+VERIFIED       640x450, dark, high answer: text ≥ 18 px, no horizontal scroll, contrast passes
+VERIFIED       640x450, dark, medium answer: text ≥ 18 px, no horizontal scroll, contrast passes
+VERIFIED       640x450, dark, low answer: text ≥ 18 px, no horizontal scroll, contrast passes
+VERIFIED       640x450, dark, fallback answer: text ≥ 18 px, no horizontal scroll, contrast passes
+VERIFIED       640x450, dark, region answer: text ≥ 18 px, no horizontal scroll, contrast passes
+VERIFIED       390x844 200% text, light, high answer: text ≥ 36 px, no horizontal scroll, contrast passes
+VERIFIED       390x844 200% text, light, medium answer: text ≥ 36 px, no horizontal scroll, contrast passes
+VERIFIED       390x844 200% text, light, low answer: text ≥ 36 px, no horizontal scroll, contrast passes
+VERIFIED       390x844 200% text, light, fallback answer: text ≥ 36 px, no horizontal scroll, contrast passes
+VERIFIED       390x844 200% text, light, region answer: text ≥ 36 px, no horizontal scroll, contrast passes
+VERIFIED       390x844 200% text, dark, high answer: text ≥ 36 px, no horizontal scroll, contrast passes
+VERIFIED       390x844 200% text, dark, medium answer: text ≥ 36 px, no horizontal scroll, contrast passes
+VERIFIED       390x844 200% text, dark, low answer: text ≥ 36 px, no horizontal scroll, contrast passes
+VERIFIED       390x844 200% text, dark, fallback answer: text ≥ 36 px, no horizontal scroll, contrast passes
+VERIFIED       390x844 200% text, dark, region answer: text ≥ 36 px, no horizontal scroll, contrast passes
+VERIFIED       320x568 200% text, light, high answer: text ≥ 36 px, no horizontal scroll, contrast passes
+VERIFIED       320x568 200% text, light, medium answer: text ≥ 36 px, no horizontal scroll, contrast passes
+VERIFIED       320x568 200% text, light, low answer: text ≥ 36 px, no horizontal scroll, contrast passes
+VERIFIED       320x568 200% text, light, fallback answer: text ≥ 36 px, no horizontal scroll, contrast passes
+VERIFIED       320x568 200% text, light, region answer: text ≥ 36 px, no horizontal scroll, contrast passes
+VERIFIED       320x568 200% text, dark, high answer: text ≥ 36 px, no horizontal scroll, contrast passes
+VERIFIED       320x568 200% text, dark, medium answer: text ≥ 36 px, no horizontal scroll, contrast passes
+VERIFIED       320x568 200% text, dark, low answer: text ≥ 36 px, no horizontal scroll, contrast passes
+VERIFIED       320x568 200% text, dark, fallback answer: text ≥ 36 px, no horizontal scroll, contrast passes
+VERIFIED       320x568 200% text, dark, region answer: text ≥ 36 px, no horizontal scroll, contrast passes
+
+53 of 53 VERIFIED; console errors 0; requests {"freshToServer":0,"forcedToServer":2,"answeredInBrowser":51,"abortedUnexpected":0}

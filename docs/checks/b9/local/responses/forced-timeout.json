@@ -1,0 +1,26 @@
+{
+  "forced": "timeout",
+  "status": 200,
+  "at": "2026-11-29T00:11:34.162Z",
+  "body": {
+    "source": "fallback",
+    "reason": "timeout",
+    "whatItIs": "We couldn't check this message just now. Until you can, treat it with care.",
+    "nextStep": "Don't reply, don't click any link, and don't send money or gift cards.",
+    "moreSteps": [
+      "If it says it's from a company or an agency, contact them with a number you already trust, like the one on your card or bill.",
+      "Show the message to Maria before you do anything.",
+      "You can try Second Look again in a few minutes."
+    ],
+    "helperLine": null,
+    "contacts": [
+      {
+        "id": "aarp-helpline",
+        "kind": "call",
+        "name": "AARP Fraud Watch Network Helpline",
+        "phone": "877-908-3360",
+        "use": "Call if you think you, a relative or a friend is being targeted by a scam"
+      }
+    ]
+  }
+}

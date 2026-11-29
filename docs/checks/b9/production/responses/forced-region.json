@@ -1,0 +1,17 @@
+{
+  "forced": "region",
+  "status": 200,
+  "at": "2026-11-29T00:14:32.442Z",
+  "body": {
+    "source": "fallback",
+    "reason": "region",
+    "whatItIs": "Second Look can't check messages sent from your country yet.",
+    "nextStep": "Don't reply, don't click any link, and don't send money or gift cards.",
+    "moreSteps": [
+      "If it says it's from a company or an agency, contact them with a number you already trust, like the one on your card or bill.",
+      "Show the message to Maria before you do anything."
+    ],
+    "helperLine": null,
+    "contacts": []
+  }
+}

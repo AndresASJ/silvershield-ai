@@ -1,0 +1,189 @@
+{
+  "base": "https://silvershield-ai.vercel.app",
+  "mode": "fresh",
+  "startedAt": "2026-11-29T00:13:55.944Z",
+  "chromium": "153.0.8010.12",
+  "answers": {},
+  "checks": [
+    {
+      "name": "Fresh grandparent-call-described (returned high), 390x844: heading matches the response, focus on it, 240 ms fade from 0.2 with no transform, next step bottom 518 px inside 844 px",
+      "verdict": "VERIFIED",
+      "response": "responses/grandparent-call-described.json",
+      "returned": {
+        "risk": "high",
+        "scamType": "family_emergency"
+      },
+      "requests": 1,
+      "heading": "High risk. This is very likely a scam.",
+      "headingCount": 1,
+      "focusOnHeading": true,
+      "sub": null,
+      "sections": [
+        "What it is",
+        "What to do now",
+        "Then",
+        "Who can help"
+      ],
+      "nextStep": "Hang up, or say you'll call back. Don't buy the gift cards.",
+      "nextStepBottom": 518,
+      "viewportHeight": 844,
+      "contacts": [
+        {
+          "name": "Federal Trade Commission",
+          "how": "reportfraud.ftc.gov",
+          "links": 0
+        },
+        {
+          "name": "AARP Fraud Watch Network Helpline",
+          "how": "877-908-3360",
+          "links": 0
+        }
+      ],
+      "links": 0,
+      "bandClass": "a-verdict tone-high",
+      "errorPage": false,
+      "anims": [
+        {
+          "name": "enter-answer",
+          "target": "stage",
+          "duration": 240,
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "0.2",
+              "transform": null
+            },
+            {
+              "offset": 1,
+              "opacity": "1",
+              "transform": null
+            }
+          ]
+        }
+      ],
+      "screenshots": [
+        "fresh-grandparent-call-described-390x844.png",
+        "fresh-grandparent-call-described-390x844-full.png"
+      ]
+    },
+    {
+      "name": "Fresh new-number-text (returned medium), 390x844: heading matches the response, focus on it, 240 ms fade from 0.2 with no transform, next step bottom 581 px inside 844 px",
+      "verdict": "VERIFIED",
+      "response": "responses/new-number-text.json",
+      "returned": {
+        "risk": "medium",
+        "scamType": "family_emergency"
+      },
+      "requests": 1,
+      "heading": "Medium risk. Be careful with this one.",
+      "headingCount": 1,
+      "focusOnHeading": true,
+      "sub": null,
+      "sections": [
+        "What it is",
+        "What to do now",
+        "Then",
+        "Who can help"
+      ],
+      "nextStep": "Call your family member on a number you know is theirs and ask if they are really in trouble.",
+      "nextStepBottom": 581,
+      "viewportHeight": 844,
+      "contacts": [
+        {
+          "name": "Federal Trade Commission",
+          "how": "reportfraud.ftc.gov",
+          "links": 0
+        },
+        {
+          "name": "AARP Fraud Watch Network Helpline",
+          "how": "877-908-3360",
+          "links": 0
+        }
+      ],
+      "links": 0,
+      "bandClass": "a-verdict tone-medium",
+      "errorPage": false,
+      "anims": [
+        {
+          "name": "enter-answer",
+          "target": "stage",
+          "duration": 240,
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "0.2",
+              "transform": null
+            },
+            {
+              "offset": 1,
+              "opacity": "1",
+              "transform": null
+            }
+          ]
+        }
+      ],
+      "screenshots": [
+        "fresh-new-number-text-390x844.png",
+        "fresh-new-number-text-390x844-full.png"
+      ]
+    },
+    {
+      "name": "Fresh pharmacy-ready-text (returned low), 390x844: heading matches the response, focus on it, 240 ms fade from 0.2 with no transform, next step bottom 550 px inside 844 px",
+      "verdict": "VERIFIED",
+      "response": "responses/pharmacy-ready-text.json",
+      "returned": {
+        "risk": "low",
+        "scamType": "not_a_scam"
+      },
+      "requests": 1,
+      "heading": "Low risk. This looks like a normal message.",
+      "headingCount": 1,
+      "focusOnHeading": true,
+      "sub": null,
+      "sections": [
+        "What it is",
+        "What to do now",
+        "Who can help"
+      ],
+      "nextStep": "If you're still unsure, contact the company with a number or website you know is real, not one in the message.",
+      "nextStepBottom": 550,
+      "viewportHeight": 844,
+      "contacts": [],
+      "links": 0,
+      "bandClass": "a-verdict tone-low",
+      "errorPage": false,
+      "anims": [
+        {
+          "name": "enter-answer",
+          "target": "stage",
+          "duration": 240,
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "0.2",
+              "transform": null
+            },
+            {
+              "offset": 1,
+              "opacity": "1",
+              "transform": null
+            }
+          ]
+        }
+      ],
+      "screenshots": [
+        "fresh-pharmacy-ready-text-390x844.png",
+        "fresh-pharmacy-ready-text-390x844-full.png"
+      ]
+    }
+  ],
+  "consoleErrors": [],
+  "expectedNetworkErrors": [],
+  "requests": {
+    "freshToServer": 3,
+    "forcedToServer": 0,
+    "answeredInBrowser": 0,
+    "abortedUnexpected": 0
+  },
+  "finishedAt": "2026-11-29T00:14:09.874Z"
+}

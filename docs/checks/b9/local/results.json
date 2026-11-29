@@ -1,0 +1,1549 @@
+{
+  "base": "http://localhost:3109",
+  "mode": "replay and forced (0 Gemini calls)",
+  "startedAt": "2026-11-29T00:11:19.079Z",
+  "chromium": "153.0.8010.12",
+  "answers": {
+    "high": "replay of fixtures/runs/b6-production-final.json grandparent-call-described (saved production run)",
+    "medium": "replay of fixtures/runs/b6-medium-new-number-run1.json new-number-text (saved real medium answer, local run with production Gemini key)",
+    "low": "replay of fixtures/runs/b4-production.json pharmacy-ready-text (saved production run)"
+  },
+  "checks": [
+    {
+      "name": "high answer (replay of fixtures/runs/b6-production-final.json grandparent-call-described (saved production run)), 390x844: \"High risk. This is very likely a scam.\", focus on it, 240 ms fade from 0.2, next step bottom 518 px inside 844 px",
+      "verdict": "VERIFIED",
+      "replay": "replay of fixtures/runs/b6-production-final.json grandparent-call-described (saved production run)",
+      "heading": "High risk. This is very likely a scam.",
+      "headingCount": 1,
+      "focusOnHeading": true,
+      "sub": null,
+      "sections": [
+        "What it is",
+        "What to do now",
+        "Then",
+        "Who can help"
+      ],
+      "nextStep": "Hang up, or say you'll call back. Don't buy the gift cards.",
+      "nextStepBottom": 518,
+      "viewportHeight": 844,
+      "contacts": [
+        {
+          "name": "Federal Trade Commission",
+          "how": "reportfraud.ftc.gov",
+          "links": 0
+        },
+        {
+          "name": "AARP Fraud Watch Network Helpline",
+          "how": "877-908-3360",
+          "links": 0
+        }
+      ],
+      "links": 0,
+      "bandClass": "a-verdict tone-high",
+      "errorPage": false,
+      "anims": [
+        {
+          "name": "enter-answer",
+          "target": "stage",
+          "duration": 240,
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "0.2",
+              "transform": null
+            },
+            {
+              "offset": 1,
+              "opacity": "1",
+              "transform": null
+            }
+          ]
+        }
+      ],
+      "screenshots": [
+        "answer-high-390x844.png"
+      ]
+    },
+    {
+      "name": "high answer (replay of fixtures/runs/b6-production-final.json grandparent-call-described (saved production run)), 375x667: \"High risk. This is very likely a scam.\", focus on it, 240 ms fade from 0.2, next step bottom 518 px inside 667 px",
+      "verdict": "VERIFIED",
+      "replay": "replay of fixtures/runs/b6-production-final.json grandparent-call-described (saved production run)",
+      "heading": "High risk. This is very likely a scam.",
+      "headingCount": 1,
+      "focusOnHeading": true,
+      "sub": null,
+      "sections": [
+        "What it is",
+        "What to do now",
+        "Then",
+        "Who can help"
+      ],
+      "nextStep": "Hang up, or say you'll call back. Don't buy the gift cards.",
+      "nextStepBottom": 518,
+      "viewportHeight": 667,
+      "contacts": [
+        {
+          "name": "Federal Trade Commission",
+          "how": "reportfraud.ftc.gov",
+          "links": 0
+        },
+        {
+          "name": "AARP Fraud Watch Network Helpline",
+          "how": "877-908-3360",
+          "links": 0
+        }
+      ],
+      "links": 0,
+      "bandClass": "a-verdict tone-high",
+      "errorPage": false,
+      "anims": [
+        {
+          "name": "enter-answer",
+          "target": "stage",
+          "duration": 240,
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "0.2",
+              "transform": null
+            },
+            {
+              "offset": 1,
+              "opacity": "1",
+              "transform": null
+            }
+          ]
+        }
+      ],
+      "screenshots": [
+        "answer-high-375x667.png"
+      ]
+    },
+    {
+      "name": "medium answer (replay of fixtures/runs/b6-medium-new-number-run1.json new-number-text (saved real medium answer, local run with production Gemini key)), 390x844: \"Medium risk. Be careful with this one.\", focus on it, 240 ms fade from 0.2, next step bottom 550 px inside 844 px",
+      "verdict": "VERIFIED",
+      "replay": "replay of fixtures/runs/b6-medium-new-number-run1.json new-number-text (saved real medium answer, local run with production Gemini key)",
+      "heading": "Medium risk. Be careful with this one.",
+      "headingCount": 1,
+      "focusOnHeading": true,
+      "sub": null,
+      "sections": [
+        "What it is",
+        "What to do now",
+        "Who can help"
+      ],
+      "nextStep": "Call your family member on a number you know is theirs and ask if they are really in trouble.",
+      "nextStepBottom": 550,
+      "viewportHeight": 844,
+      "contacts": [
+        {
+          "name": "Federal Trade Commission",
+          "how": "reportfraud.ftc.gov",
+          "links": 0
+        },
+        {
+          "name": "AARP Fraud Watch Network Helpline",
+          "how": "877-908-3360",
+          "links": 0
+        }
+      ],
+      "links": 0,
+      "bandClass": "a-verdict tone-medium",
+      "errorPage": false,
+      "anims": [
+        {
+          "name": "enter-answer",
+          "target": "stage",
+          "duration": 240,
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "0.2",
+              "transform": null
+            },
+            {
+              "offset": 1,
+              "opacity": "1",
+              "transform": null
+            }
+          ]
+        }
+      ],
+      "screenshots": [
+        "answer-medium-390x844.png"
+      ]
+    },
+    {
+      "name": "medium answer (replay of fixtures/runs/b6-medium-new-number-run1.json new-number-text (saved real medium answer, local run with production Gemini key)), 375x667: \"Medium risk. Be careful with this one.\", focus on it, 240 ms fade from 0.2, next step bottom 550 px inside 667 px",
+      "verdict": "VERIFIED",
+      "replay": "replay of fixtures/runs/b6-medium-new-number-run1.json new-number-text (saved real medium answer, local run with production Gemini key)",
+      "heading": "Medium risk. Be careful with this one.",
+      "headingCount": 1,
+      "focusOnHeading": true,
+      "sub": null,
+      "sections": [
+        "What it is",
+        "What to do now",
+        "Who can help"
+      ],
+      "nextStep": "Call your family member on a number you know is theirs and ask if they are really in trouble.",
+      "nextStepBottom": 550,
+      "viewportHeight": 667,
+      "contacts": [
+        {
+          "name": "Federal Trade Commission",
+          "how": "reportfraud.ftc.gov",
+          "links": 0
+        },
+        {
+          "name": "AARP Fraud Watch Network Helpline",
+          "how": "877-908-3360",
+          "links": 0
+        }
+      ],
+      "links": 0,
+      "bandClass": "a-verdict tone-medium",
+      "errorPage": false,
+      "anims": [
+        {
+          "name": "enter-answer",
+          "target": "stage",
+          "duration": 240,
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "0.2",
+              "transform": null
+            },
+            {
+              "offset": 1,
+              "opacity": "1",
+              "transform": null
+            }
+          ]
+        }
+      ],
+      "screenshots": [
+        "answer-medium-375x667.png"
+      ]
+    },
+    {
+      "name": "low answer (replay of fixtures/runs/b4-production.json pharmacy-ready-text (saved production run)), 390x844: \"Low risk. This looks like a normal message.\", focus on it, 240 ms fade from 0.2, next step bottom 552 px inside 844 px",
+      "verdict": "VERIFIED",
+      "replay": "replay of fixtures/runs/b4-production.json pharmacy-ready-text (saved production run)",
+      "heading": "Low risk. This looks like a normal message.",
+      "headingCount": 1,
+      "focusOnHeading": true,
+      "sub": null,
+      "sections": [
+        "What it is",
+        "What to do now",
+        "Who can help"
+      ],
+      "nextStep": "If you are still unsure, contact the company with a number or website you know is real, not one in the message.",
+      "nextStepBottom": 552,
+      "viewportHeight": 844,
+      "contacts": [],
+      "links": 0,
+      "bandClass": "a-verdict tone-low",
+      "errorPage": false,
+      "anims": [
+        {
+          "name": "enter-answer",
+          "target": "stage",
+          "duration": 240,
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "0.2",
+              "transform": null
+            },
+            {
+              "offset": 1,
+              "opacity": "1",
+              "transform": null
+            }
+          ]
+        }
+      ],
+      "screenshots": [
+        "answer-low-390x844.png"
+      ]
+    },
+    {
+      "name": "low answer (replay of fixtures/runs/b4-production.json pharmacy-ready-text (saved production run)), 375x667: \"Low risk. This looks like a normal message.\", focus on it, 240 ms fade from 0.2, next step bottom 618 px inside 667 px",
+      "verdict": "VERIFIED",
+      "replay": "replay of fixtures/runs/b4-production.json pharmacy-ready-text (saved production run)",
+      "heading": "Low risk. This looks like a normal message.",
+      "headingCount": 1,
+      "focusOnHeading": true,
+      "sub": null,
+      "sections": [
+        "What it is",
+        "What to do now",
+        "Who can help"
+      ],
+      "nextStep": "If you are still unsure, contact the company with a number or website you know is real, not one in the message.",
+      "nextStepBottom": 618,
+      "viewportHeight": 667,
+      "contacts": [],
+      "links": 0,
+      "bandClass": "a-verdict tone-low",
+      "errorPage": false,
+      "anims": [
+        {
+          "name": "enter-answer",
+          "target": "stage",
+          "duration": 240,
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "0.2",
+              "transform": null
+            },
+            {
+              "offset": 1,
+              "opacity": "1",
+              "transform": null
+            }
+          ]
+        }
+      ],
+      "screenshots": [
+        "answer-low-375x667.png"
+      ]
+    },
+    {
+      "name": "Reduced motion: no animation starts on the answer",
+      "verdict": "VERIFIED",
+      "replay": "replay of fixtures/runs/b6-production-final.json grandparent-call-described (saved production run)",
+      "started": 0,
+      "now": 0
+    },
+    {
+      "name": "Forced timeout (server, test header): \"We couldn't check this message just now.\", no High/Medium/Low anywhere, AARP 877-908-3360 as plain text",
+      "verdict": "VERIFIED",
+      "response": "responses/forced-timeout.json",
+      "riskWordsFound": [],
+      "heading": "We couldn't check this message just now.",
+      "headingCount": 1,
+      "focusOnHeading": true,
+      "sub": "Until you can, treat it with care.",
+      "sections": [
+        "What to do now",
+        "Then",
+        "Who can help"
+      ],
+      "nextStep": "Don't reply, don't click any link, and don't send money or gift cards.",
+      "nextStepBottom": 386,
+      "viewportHeight": 844,
+      "contacts": [
+        {
+          "name": "AARP Fraud Watch Network Helpline",
+          "how": "877-908-3360",
+          "links": 0
+        }
+      ],
+      "links": 0,
+      "bodyText": "Second Look\nWe couldn't check this message just now.\n\nUntil you can, treat it with care.\n\nWhat to do now\n\nDon't reply, don't click any link, and don't send money or gift cards.\n\nThen\nIf it says it's from a company or an agency, contact them with a number you already trust, like the one on your card or bill.\nShow the message to Maria before you do anything.\nYou can try Second Look again in a few minutes.\nWho can help\nAARP Fraud Watch Network Helpline\n877-908-3360\nCall if you think you, a relative or a friend is being targeted by a scam\n\nYou did the right thing by checking.\n\nCheck another message\nScreen colors\nDevice setting\nLight\nDark",
+      "bandClass": "a-verdict tone-none",
+      "errorPage": false,
+      "anims": [],
+      "screenshots": [
+        "forced-timeout.png"
+      ]
+    },
+    {
+      "name": "Forced region (server, test header): \"We couldn't check this message here.\" / \"Second Look can't check messages sent from your country yet.\", no contacts, no \"try again\", no risk word",
+      "verdict": "VERIFIED",
+      "response": "responses/forced-region.json",
+      "riskWordsFound": [],
+      "heading": "We couldn't check this message here.",
+      "headingCount": 1,
+      "focusOnHeading": true,
+      "sub": "Second Look can't check messages sent from your country yet.",
+      "sections": [
+        "What to do now",
+        "Then"
+      ],
+      "nextStep": "Don't reply, don't click any link, and don't send money or gift cards.",
+      "nextStepBottom": 448,
+      "viewportHeight": 844,
+      "contacts": [],
+      "links": 0,
+      "bodyText": "Second Look\nWe couldn't check this message here.\n\nSecond Look can't check messages sent from your country yet.\n\nWhat to do now\n\nDon't reply, don't click any link, and don't send money or gift cards.\n\nThen\nIf it says it's from a company or an agency, contact them with a number you already trust, like the one on your card or bill.\nShow the message to Maria before you do anything.\n\nYou did the right thing by checking.\n\nCheck another message\nScreen colors\nDevice setting\nLight\nDark",
+      "bandClass": "a-verdict tone-none",
+      "errorPage": false,
+      "anims": [],
+      "screenshots": [
+        "forced-region.png"
+      ]
+    },
+    {
+      "name": "Client fallback, edge 429 with an HTML body: \"We couldn't check this message just now.\", Maria in the steps, no risk word, no error page",
+      "verdict": "VERIFIED",
+      "riskWordsFound": [],
+      "heading": "We couldn't check this message just now.",
+      "headingCount": 1,
+      "focusOnHeading": true,
+      "sub": "Until you can, treat it with care.",
+      "sections": [
+        "What to do now",
+        "Then",
+        "Who can help"
+      ],
+      "nextStep": "Don't reply, don't click any link, and don't send money or gift cards.",
+      "nextStepBottom": 386,
+      "viewportHeight": 844,
+      "contacts": [
+        {
+          "name": "AARP Fraud Watch Network Helpline",
+          "how": "877-908-3360",
+          "links": 0
+        }
+      ],
+      "links": 0,
+      "bodyText": "Second Look\nWe couldn't check this message just now.\n\nUntil you can, treat it with care.\n\nWhat to do now\n\nDon't reply, don't click any link, and don't send money or gift cards.\n\nThen\nIf it says it's from a company or an agency, contact them with a number you already trust, like the one on your card or bill.\nShow the message to Maria before you do anything.\nYou can try Second Look again in a few minutes.\nWho can help\nAARP Fraud Watch Network Helpline\n877-908-3360\nCall if you think you, a relative or a friend is being targeted by a scam\n\nYou did the right thing by checking.\n\nCheck another message\nScreen colors\nDevice setting\nLight\nDark",
+      "bandClass": "a-verdict tone-none",
+      "errorPage": false,
+      "anims": [],
+      "screenshots": [
+        "client-fallback-edge-429-with-an-html-body.png"
+      ]
+    },
+    {
+      "name": "Client fallback, request aborted (network cut): \"We couldn't check this message just now.\", Maria in the steps, no risk word, no error page",
+      "verdict": "VERIFIED",
+      "riskWordsFound": [],
+      "heading": "We couldn't check this message just now.",
+      "headingCount": 1,
+      "focusOnHeading": true,
+      "sub": "Until you can, treat it with care.",
+      "sections": [
+        "What to do now",
+        "Then",
+        "Who can help"
+      ],
+      "nextStep": "Don't reply, don't click any link, and don't send money or gift cards.",
+      "nextStepBottom": 386,
+      "viewportHeight": 844,
+      "contacts": [
+        {
+          "name": "AARP Fraud Watch Network Helpline",
+          "how": "877-908-3360",
+          "links": 0
+        }
+      ],
+      "links": 0,
+      "bodyText": "Second Look\nWe couldn't check this message just now.\n\nUntil you can, treat it with care.\n\nWhat to do now\n\nDon't reply, don't click any link, and don't send money or gift cards.\n\nThen\nIf it says it's from a company or an agency, contact them with a number you already trust, like the one on your card or bill.\nShow the message to Maria before you do anything.\nYou can try Second Look again in a few minutes.\nWho can help\nAARP Fraud Watch Network Helpline\n877-908-3360\nCall if you think you, a relative or a friend is being targeted by a scam\n\nYou did the right thing by checking.\n\nCheck another message\nScreen colors\nDevice setting\nLight\nDark",
+      "bandClass": "a-verdict tone-none",
+      "errorPage": false,
+      "anims": [],
+      "screenshots": [
+        "client-fallback-request-aborted-network-cut.png"
+      ]
+    },
+    {
+      "name": "Client fallback, 200 with {}: \"We couldn't check this message just now.\", Maria in the steps, no risk word, no error page",
+      "verdict": "VERIFIED",
+      "riskWordsFound": [],
+      "heading": "We couldn't check this message just now.",
+      "headingCount": 1,
+      "focusOnHeading": true,
+      "sub": "Until you can, treat it with care.",
+      "sections": [
+        "What to do now",
+        "Then",
+        "Who can help"
+      ],
+      "nextStep": "Don't reply, don't click any link, and don't send money or gift cards.",
+      "nextStepBottom": 386,
+      "viewportHeight": 844,
+      "contacts": [
+        {
+          "name": "AARP Fraud Watch Network Helpline",
+          "how": "877-908-3360",
+          "links": 0
+        }
+      ],
+      "links": 0,
+      "bodyText": "Second Look\nWe couldn't check this message just now.\n\nUntil you can, treat it with care.\n\nWhat to do now\n\nDon't reply, don't click any link, and don't send money or gift cards.\n\nThen\nIf it says it's from a company or an agency, contact them with a number you already trust, like the one on your card or bill.\nShow the message to Maria before you do anything.\nYou can try Second Look again in a few minutes.\nWho can help\nAARP Fraud Watch Network Helpline\n877-908-3360\nCall if you think you, a relative or a friend is being targeted by a scam\n\nYou did the right thing by checking.\n\nCheck another message\nScreen colors\nDevice setting\nLight\nDark",
+      "bandClass": "a-verdict tone-none",
+      "errorPage": false,
+      "anims": [],
+      "screenshots": [
+        "client-fallback-200-with.png"
+      ]
+    },
+    {
+      "name": "Check another message (keyboard): back to \"What happened?\" with focus, box empty, reminder \"We'll remind you to talk to Maria.\"",
+      "verdict": "VERIFIED",
+      "replay": "replay of fixtures/runs/b6-production-final.json grandparent-call-described (saved production run)",
+      "heading": "What happened?",
+      "focusOnHeading": true,
+      "box": "",
+      "reminder": "We'll remind you to talk to Maria.",
+      "screenshots": [
+        "check-another.png"
+      ]
+    },
+    {
+      "name": "320x568, light, high answer: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of fixtures/runs/b6-production-final.json grandparent-call-described (saved production run)",
+      "minTextPx": 18,
+      "minTextSample": "What it is",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-320x568-high-light.png"
+      ]
+    },
+    {
+      "name": "320x568, light, medium answer: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of fixtures/runs/b6-medium-new-number-run1.json new-number-text (saved real medium answer, local run with production Gemini key)",
+      "minTextPx": 18,
+      "minTextSample": "What it is",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-320x568-medium-light.png"
+      ]
+    },
+    {
+      "name": "320x568, light, low answer: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of fixtures/runs/b4-production.json pharmacy-ready-text (saved production run)",
+      "minTextPx": 18,
+      "minTextSample": "What it is",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-320x568-low-light.png"
+      ]
+    },
+    {
+      "name": "320x568, light, fallback answer: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of responses/forced-timeout.json (server, test header)",
+      "minTextPx": 18,
+      "minTextSample": "What to do now",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-320x568-fallback-light.png"
+      ]
+    },
+    {
+      "name": "320x568, light, region answer: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of responses/forced-region.json (server, test header)",
+      "minTextPx": 18,
+      "minTextSample": "What to do now",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-320x568-region-light.png"
+      ]
+    },
+    {
+      "name": "320x568, dark, high answer: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of fixtures/runs/b6-production-final.json grandparent-call-described (saved production run)",
+      "minTextPx": 18,
+      "minTextSample": "What it is",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 18,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-320x568-high-dark.png"
+      ]
+    },
+    {
+      "name": "320x568, dark, medium answer: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of fixtures/runs/b6-medium-new-number-run1.json new-number-text (saved real medium answer, local run with production Gemini key)",
+      "minTextPx": 18,
+      "minTextSample": "What it is",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 18,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-320x568-medium-dark.png"
+      ]
+    },
+    {
+      "name": "320x568, dark, low answer: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of fixtures/runs/b4-production.json pharmacy-ready-text (saved production run)",
+      "minTextPx": 18,
+      "minTextSample": "What it is",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 18,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-320x568-low-dark.png"
+      ]
+    },
+    {
+      "name": "320x568, dark, fallback answer: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of responses/forced-timeout.json (server, test header)",
+      "minTextPx": 18,
+      "minTextSample": "What to do now",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 18,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-320x568-fallback-dark.png"
+      ]
+    },
+    {
+      "name": "320x568, dark, region answer: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of responses/forced-region.json (server, test header)",
+      "minTextPx": 18,
+      "minTextSample": "What to do now",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 18,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-320x568-region-dark.png"
+      ]
+    },
+    {
+      "name": "640x450, light, high answer: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of fixtures/runs/b6-production-final.json grandparent-call-described (saved production run)",
+      "minTextPx": 18,
+      "minTextSample": "What it is",
+      "rootFontPx": 16,
+      "scrollWidth": 640,
+      "clientWidth": 640,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-640x450-high-light.png"
+      ]
+    },
+    {
+      "name": "640x450, light, medium answer: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of fixtures/runs/b6-medium-new-number-run1.json new-number-text (saved real medium answer, local run with production Gemini key)",
+      "minTextPx": 18,
+      "minTextSample": "What it is",
+      "rootFontPx": 16,
+      "scrollWidth": 640,
+      "clientWidth": 640,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-640x450-medium-light.png"
+      ]
+    },
+    {
+      "name": "640x450, light, low answer: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of fixtures/runs/b4-production.json pharmacy-ready-text (saved production run)",
+      "minTextPx": 18,
+      "minTextSample": "What it is",
+      "rootFontPx": 16,
+      "scrollWidth": 640,
+      "clientWidth": 640,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-640x450-low-light.png"
+      ]
+    },
+    {
+      "name": "640x450, light, fallback answer: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of responses/forced-timeout.json (server, test header)",
+      "minTextPx": 18,
+      "minTextSample": "What to do now",
+      "rootFontPx": 16,
+      "scrollWidth": 640,
+      "clientWidth": 640,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-640x450-fallback-light.png"
+      ]
+    },
+    {
+      "name": "640x450, light, region answer: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of responses/forced-region.json (server, test header)",
+      "minTextPx": 18,
+      "minTextSample": "What to do now",
+      "rootFontPx": 16,
+      "scrollWidth": 640,
+      "clientWidth": 640,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-640x450-region-light.png"
+      ]
+    },
+    {
+      "name": "640x450, dark, high answer: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of fixtures/runs/b6-production-final.json grandparent-call-described (saved production run)",
+      "minTextPx": 18,
+      "minTextSample": "What it is",
+      "rootFontPx": 16,
+      "scrollWidth": 640,
+      "clientWidth": 640,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 18,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-640x450-high-dark.png"
+      ]
+    },
+    {
+      "name": "640x450, dark, medium answer: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of fixtures/runs/b6-medium-new-number-run1.json new-number-text (saved real medium answer, local run with production Gemini key)",
+      "minTextPx": 18,
+      "minTextSample": "What it is",
+      "rootFontPx": 16,
+      "scrollWidth": 640,
+      "clientWidth": 640,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 18,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-640x450-medium-dark.png"
+      ]
+    },
+    {
+      "name": "640x450, dark, low answer: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of fixtures/runs/b4-production.json pharmacy-ready-text (saved production run)",
+      "minTextPx": 18,
+      "minTextSample": "What it is",
+      "rootFontPx": 16,
+      "scrollWidth": 640,
+      "clientWidth": 640,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 18,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-640x450-low-dark.png"
+      ]
+    },
+    {
+      "name": "640x450, dark, fallback answer: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of responses/forced-timeout.json (server, test header)",
+      "minTextPx": 18,
+      "minTextSample": "What to do now",
+      "rootFontPx": 16,
+      "scrollWidth": 640,
+      "clientWidth": 640,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 18,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-640x450-fallback-dark.png"
+      ]
+    },
+    {
+      "name": "640x450, dark, region answer: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of responses/forced-region.json (server, test header)",
+      "minTextPx": 18,
+      "minTextSample": "What to do now",
+      "rootFontPx": 16,
+      "scrollWidth": 640,
+      "clientWidth": 640,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 18,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-640x450-region-dark.png"
+      ]
+    },
+    {
+      "name": "390x844 200% text, light, high answer: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of fixtures/runs/b6-production-final.json grandparent-call-described (saved production run)",
+      "minTextPx": 36,
+      "minTextSample": "What it is",
+      "rootFontPx": 32,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 44,
+        "weight": "600",
+        "large": true,
+        "need": 3,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-390x844-200-text-high-light.png"
+      ]
+    },
+    {
+      "name": "390x844 200% text, light, medium answer: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of fixtures/runs/b6-medium-new-number-run1.json new-number-text (saved real medium answer, local run with production Gemini key)",
+      "minTextPx": 36,
+      "minTextSample": "What it is",
+      "rootFontPx": 32,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 44,
+        "weight": "600",
+        "large": true,
+        "need": 3,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-390x844-200-text-medium-light.png"
+      ]
+    },
+    {
+      "name": "390x844 200% text, light, low answer: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of fixtures/runs/b4-production.json pharmacy-ready-text (saved production run)",
+      "minTextPx": 36,
+      "minTextSample": "What it is",
+      "rootFontPx": 32,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 44,
+        "weight": "600",
+        "large": true,
+        "need": 3,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-390x844-200-text-low-light.png"
+      ]
+    },
+    {
+      "name": "390x844 200% text, light, fallback answer: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of responses/forced-timeout.json (server, test header)",
+      "minTextPx": 36,
+      "minTextSample": "What to do now",
+      "rootFontPx": 32,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 44,
+        "weight": "600",
+        "large": true,
+        "need": 3,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-390x844-200-text-fallback-light.png"
+      ]
+    },
+    {
+      "name": "390x844 200% text, light, region answer: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of responses/forced-region.json (server, test header)",
+      "minTextPx": 36,
+      "minTextSample": "What to do now",
+      "rootFontPx": 32,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 44,
+        "weight": "600",
+        "large": true,
+        "need": 3,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-390x844-200-text-region-light.png"
+      ]
+    },
+    {
+      "name": "390x844 200% text, dark, high answer: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of fixtures/runs/b6-production-final.json grandparent-call-described (saved production run)",
+      "minTextPx": 36,
+      "minTextSample": "What it is",
+      "rootFontPx": 32,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 36,
+        "weight": "650",
+        "large": true,
+        "need": 3,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-390x844-200-text-high-dark.png"
+      ]
+    },
+    {
+      "name": "390x844 200% text, dark, medium answer: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of fixtures/runs/b6-medium-new-number-run1.json new-number-text (saved real medium answer, local run with production Gemini key)",
+      "minTextPx": 36,
+      "minTextSample": "What it is",
+      "rootFontPx": 32,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 36,
+        "weight": "650",
+        "large": true,
+        "need": 3,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-390x844-200-text-medium-dark.png"
+      ]
+    },
+    {
+      "name": "390x844 200% text, dark, low answer: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of fixtures/runs/b4-production.json pharmacy-ready-text (saved production run)",
+      "minTextPx": 36,
+      "minTextSample": "What it is",
+      "rootFontPx": 32,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 36,
+        "weight": "650",
+        "large": true,
+        "need": 3,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-390x844-200-text-low-dark.png"
+      ]
+    },
+    {
+      "name": "390x844 200% text, dark, fallback answer: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of responses/forced-timeout.json (server, test header)",
+      "minTextPx": 36,
+      "minTextSample": "What to do now",
+      "rootFontPx": 32,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 36,
+        "weight": "650",
+        "large": true,
+        "need": 3,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-390x844-200-text-fallback-dark.png"
+      ]
+    },
+    {
+      "name": "390x844 200% text, dark, region answer: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of responses/forced-region.json (server, test header)",
+      "minTextPx": 36,
+      "minTextSample": "What to do now",
+      "rootFontPx": 32,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 36,
+        "weight": "650",
+        "large": true,
+        "need": 3,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-390x844-200-text-region-dark.png"
+      ]
+    },
+    {
+      "name": "320x568 200% text, light, high answer: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of fixtures/runs/b6-production-final.json grandparent-call-described (saved production run)",
+      "minTextPx": 36,
+      "minTextSample": "What it is",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 44,
+        "weight": "600",
+        "large": true,
+        "need": 3,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-320x568-200-text-high-light.png"
+      ]
+    },
+    {
+      "name": "320x568 200% text, light, medium answer: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of fixtures/runs/b6-medium-new-number-run1.json new-number-text (saved real medium answer, local run with production Gemini key)",
+      "minTextPx": 36,
+      "minTextSample": "What it is",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 44,
+        "weight": "600",
+        "large": true,
+        "need": 3,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-320x568-200-text-medium-light.png"
+      ]
+    },
+    {
+      "name": "320x568 200% text, light, low answer: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of fixtures/runs/b4-production.json pharmacy-ready-text (saved production run)",
+      "minTextPx": 36,
+      "minTextSample": "What it is",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 44,
+        "weight": "600",
+        "large": true,
+        "need": 3,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-320x568-200-text-low-light.png"
+      ]
+    },
+    {
+      "name": "320x568 200% text, light, fallback answer: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of responses/forced-timeout.json (server, test header)",
+      "minTextPx": 36,
+      "minTextSample": "What to do now",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 44,
+        "weight": "600",
+        "large": true,
+        "need": 3,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-320x568-200-text-fallback-light.png"
+      ]
+    },
+    {
+      "name": "320x568 200% text, light, region answer: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of responses/forced-region.json (server, test header)",
+      "minTextPx": 36,
+      "minTextSample": "What to do now",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 44,
+        "weight": "600",
+        "large": true,
+        "need": 3,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-320x568-200-text-region-light.png"
+      ]
+    },
+    {
+      "name": "320x568 200% text, dark, high answer: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of fixtures/runs/b6-production-final.json grandparent-call-described (saved production run)",
+      "minTextPx": 36,
+      "minTextSample": "What it is",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 36,
+        "weight": "650",
+        "large": true,
+        "need": 3,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-320x568-200-text-high-dark.png"
+      ]
+    },
+    {
+      "name": "320x568 200% text, dark, medium answer: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of fixtures/runs/b6-medium-new-number-run1.json new-number-text (saved real medium answer, local run with production Gemini key)",
+      "minTextPx": 36,
+      "minTextSample": "What it is",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 36,
+        "weight": "650",
+        "large": true,
+        "need": 3,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-320x568-200-text-medium-dark.png"
+      ]
+    },
+    {
+      "name": "320x568 200% text, dark, low answer: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of fixtures/runs/b4-production.json pharmacy-ready-text (saved production run)",
+      "minTextPx": 36,
+      "minTextSample": "What it is",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 36,
+        "weight": "650",
+        "large": true,
+        "need": 3,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-320x568-200-text-low-dark.png"
+      ]
+    },
+    {
+      "name": "320x568 200% text, dark, fallback answer: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of responses/forced-timeout.json (server, test header)",
+      "minTextPx": 36,
+      "minTextSample": "What to do now",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 36,
+        "weight": "650",
+        "large": true,
+        "need": 3,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-320x568-200-text-fallback-dark.png"
+      ]
+    },
+    {
+      "name": "320x568 200% text, dark, region answer: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "replay": "replay of responses/forced-region.json (server, test header)",
+      "minTextPx": 36,
+      "minTextSample": "What to do now",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 36,
+        "weight": "650",
+        "large": true,
+        "need": 3,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-320x568-200-text-region-dark.png"
+      ]
+    }
+  ],
+  "consoleErrors": [],
+  "expectedNetworkErrors": [
+    {
+      "viewport": "390x844",
+      "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "viewport": "390x844",
+      "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    }
+  ],
+  "requests": {
+    "freshToServer": 0,
+    "forcedToServer": 2,
+    "answeredInBrowser": 51,
+    "abortedUnexpected": 0
+  },
+  "finishedAt": "2026-11-29T00:12:59.833Z"
+}

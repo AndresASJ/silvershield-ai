@@ -1,0 +1,5 @@
+VERIFIED       Fresh grandparent-call-described (returned high), 390x844: heading matches the response, focus on it, 240 ms fade from 0.2 with no transform, next step bottom 518 px inside 844 px
+VERIFIED       Fresh new-number-text (returned medium), 390x844: heading matches the response, focus on it, 240 ms fade from 0.2 with no transform, next step bottom 581 px inside 844 px
+VERIFIED       Fresh pharmacy-ready-text (returned low), 390x844: heading matches the response, focus on it, 240 ms fade from 0.2 with no transform, next step bottom 550 px inside 844 px
+
+3 of 3 VERIFIED; console errors 0; requests {"freshToServer":3,"forcedToServer":0,"answeredInBrowser":0,"abortedUnexpected":0}

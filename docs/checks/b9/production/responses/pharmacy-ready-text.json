@@ -1,0 +1,17 @@
+{
+  "id": "pharmacy-ready-text",
+  "fresh": true,
+  "status": 200,
+  "ms": 1301,
+  "at": "2026-11-29T00:14:08.896Z",
+  "body": {
+    "source": "ai",
+    "risk": "low",
+    "scamType": "not_a_scam",
+    "whatItIs": "This is a normal pickup notice from a pharmacy. The main sign that it is safe is that it asks for no money, passwords, or personal details.",
+    "nextStep": "If you're still unsure, contact the company with a number or website you know is real, not one in the message.",
+    "moreSteps": [],
+    "helperLine": "If you're unsure, show it to Maria.",
+    "contacts": []
+  }
+}
