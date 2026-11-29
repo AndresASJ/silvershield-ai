@@ -4,6 +4,8 @@ Second Look helps an older adult decide what to do about a message that feels of
 
 I built it as a take-home demo for SilverShield.ai. It is aimed at US users, and its reporting contacts are US agencies and helplines.
 
+Try the demo at [silvershield-ai.vercel.app](https://silvershield-ai.vercel.app). No setup or API key is needed to try it there.
+
 ## Run it locally
 
 Use Node.js 24.2 or newer.
@@ -61,7 +63,7 @@ To check real answers, start `npm run dev` in one terminal and run this in a sec
 npm run check-fixtures -- http://localhost:3000 --only pharmacy-ready-text,bank-login-text --label local-smoke
 ```
 
-This sends two sample messages from [`fixtures/messages.json`](fixtures/messages.json) to Gemini, plus five requests that force the fallback without a Gemini call. It needs a valid `GEMINI_API_KEY` and free-tier quota. A run with `--only` exits with status 1 because it skips the prompt-injection samples, so read the result table for the rows you ran. Without `--only`, the checker sends all 19 samples.
+This sends two sample messages from [`fixtures/messages.json`](fixtures/messages.json) to Gemini, plus five requests that force the fallback without a Gemini call. It needs a valid `GEMINI_API_KEY` and free-tier quota. This two-message selection exits with status 1 because it skips the prompt-injection samples, so read the result table for the rows you ran. Without `--only`, the checker sends all 19 samples.
 
 The checker looks for unvetted phone numbers and web addresses, and for expected phrases in each answer. It can't catch numbers or addresses written in words, and a phrase match doesn't prove the advice is right.
 
