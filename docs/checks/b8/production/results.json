@@ -1,0 +1,1177 @@
+{
+  "base": "https://silvershield-ai.vercel.app",
+  "startedAt": "2026-11-29T00:00:27.504Z",
+  "chromium": "153.0.8010.12",
+  "uspsFixture": {
+    "id": "package-redelivery-text",
+    "characters": 213
+  },
+  "checks": [
+    {
+      "name": "Keyboard only: Tab reaches name, Next, Skip this; Enter to step 2 with focus on heading; Change keeps Maria and focuses the field; Back to step 1 heading; Skip this",
+      "verdict": "VERIFIED",
+      "parts": {
+        "reachOk": true,
+        "enterOk": true,
+        "reminder": "We'll remind you to talk to Maria.",
+        "step2Ok": true,
+        "changeOk": true,
+        "backOk": true,
+        "keptAfterBack": "Maria",
+        "skipOk": true
+      },
+      "guidanceRequests": 0,
+      "log": [
+        {
+          "key": "Tab",
+          "expect": "name field",
+          "tag": "input",
+          "id": "helper",
+          "text": "",
+          "value": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(27, 38, 41)",
+          "ring": true
+        },
+        {
+          "key": "Tab",
+          "expect": "Next",
+          "tag": "button",
+          "id": null,
+          "text": "Next",
+          "value": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(27, 38, 41)",
+          "ring": true
+        },
+        {
+          "key": "Tab",
+          "expect": "Skip this",
+          "tag": "button",
+          "id": null,
+          "text": "Skip this",
+          "value": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(27, 38, 41)",
+          "ring": true
+        },
+        {
+          "key": "Enter",
+          "expect": "step 2 heading",
+          "heading": "What happened?",
+          "tag": "h1",
+          "id": "step-heading",
+          "text": "What happened?",
+          "focusVisible": true,
+          "outline": "none 3px rgb(27, 38, 41)",
+          "ring": false
+        },
+        {
+          "key": "Tab",
+          "expect": "message box",
+          "tag": "textarea",
+          "id": "msg",
+          "text": "",
+          "value": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(27, 38, 41)",
+          "ring": true
+        },
+        {
+          "key": "Tab",
+          "expect": "Change",
+          "tag": "button",
+          "id": null,
+          "text": "Change",
+          "value": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(27, 38, 41)",
+          "ring": true
+        },
+        {
+          "key": "Tab",
+          "expect": "Get guidance",
+          "tag": "button",
+          "id": null,
+          "text": "Get guidance",
+          "value": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(27, 38, 41)",
+          "ring": true
+        },
+        {
+          "key": "Tab",
+          "expect": "Back",
+          "tag": "button",
+          "id": null,
+          "text": "Back",
+          "value": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(27, 38, 41)",
+          "ring": true
+        },
+        {
+          "key": "Enter",
+          "expect": "name field, Maria kept",
+          "heading": "Who would you call if a message felt wrong?",
+          "tag": "input",
+          "id": "helper",
+          "text": "",
+          "value": "Maria",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(27, 38, 41)",
+          "ring": true
+        },
+        {
+          "key": "Enter",
+          "expect": "step 2 heading",
+          "heading": "What happened?",
+          "tag": "h1",
+          "id": "step-heading",
+          "text": "What happened?",
+          "focusVisible": true,
+          "outline": "none 3px rgb(27, 38, 41)",
+          "ring": false
+        },
+        {
+          "key": "Enter",
+          "expect": "step 1 heading",
+          "heading": "Who would you call if a message felt wrong?",
+          "tag": "h1",
+          "id": "step-heading",
+          "text": "Who would you call if a message felt wrong?",
+          "focusVisible": true,
+          "outline": "none 3px rgb(27, 38, 41)",
+          "ring": false
+        },
+        {
+          "key": "Enter",
+          "expect": "step 2 heading, no reminder",
+          "heading": "What happened?",
+          "tag": "h1",
+          "id": "step-heading",
+          "text": "What happened?",
+          "focusVisible": true,
+          "outline": "none 3px rgb(27, 38, 41)",
+          "ring": false
+        }
+      ],
+      "screenshots": [
+        "keyboard-1-skip-focused.png",
+        "keyboard-2-step2-heading.png",
+        "keyboard-3-change-field.png"
+      ]
+    },
+    {
+      "name": "Invalid helper \"Maria 555-0100\": D1 error, aria-invalid, stays on step 1, no request",
+      "verdict": "VERIFIED",
+      "heading": "Who would you call if a message felt wrong?",
+      "ariaInvalid": "true",
+      "describedBy": "helper-hint helper-error",
+      "error": "Use just a first name, like Maria.",
+      "focusId": "helper",
+      "guidanceRequests": 0,
+      "screenshots": [
+        "invalid-Maria-555-0100.png"
+      ]
+    },
+    {
+      "name": "Invalid helper \"J. R.\": D1 error, aria-invalid, stays on step 1, no request",
+      "verdict": "VERIFIED",
+      "heading": "Who would you call if a message felt wrong?",
+      "ariaInvalid": "true",
+      "describedBy": "helper-hint helper-error",
+      "error": "Use just a first name, like Maria.",
+      "focusId": "helper",
+      "guidanceRequests": 0,
+      "screenshots": [
+        "invalid-J-R.png"
+      ]
+    },
+    {
+      "name": "Invalid helper \"<b>\": D1 error, aria-invalid, stays on step 1, no request",
+      "verdict": "VERIFIED",
+      "heading": "Who would you call if a message felt wrong?",
+      "ariaInvalid": "true",
+      "describedBy": "helper-hint helper-error",
+      "error": "Use just a first name, like Maria.",
+      "focusId": "helper",
+      "guidanceRequests": 0,
+      "screenshots": [
+        "invalid-b.png"
+      ]
+    },
+    {
+      "name": "Empty paste (empty): error shown, box focused and aria-invalid, no request",
+      "verdict": "VERIFIED",
+      "ariaInvalid": "true",
+      "describedBy": "msg-hint msg-error",
+      "error": "Paste the message, or tell us what happened, first.",
+      "focusId": "msg",
+      "guidanceRequests": 0,
+      "screenshots": [
+        "empty-empty.png"
+      ]
+    },
+    {
+      "name": "Empty paste (spaces only): error shown, box focused and aria-invalid, no request",
+      "verdict": "VERIFIED",
+      "ariaInvalid": "true",
+      "describedBy": "msg-hint msg-error",
+      "error": "Paste the message, or tell us what happened, first.",
+      "focusId": "msg",
+      "guidanceRequests": 0,
+      "screenshots": [
+        "empty-spaces-only.png"
+      ]
+    },
+    {
+      "name": "Motion: none on load; Next starts the 280 ms 24 px slide; nothing left running after it; Back slides the other way",
+      "verdict": "VERIFIED",
+      "reducedMotion": "no-preference",
+      "onLoad": [],
+      "afterNext": [
+        {
+          "type": "CSSAnimation",
+          "name": "enter-fwd",
+          "duration": 280,
+          "easing": "linear",
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "0",
+              "transform": "translate(24px)"
+            },
+            {
+              "offset": 1,
+              "opacity": "1",
+              "transform": "none"
+            }
+          ],
+          "target": "stage"
+        }
+      ],
+      "afterSettle": [],
+      "afterBack": [
+        {
+          "type": "CSSAnimation",
+          "name": "enter-back",
+          "duration": 280,
+          "easing": "linear",
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "0",
+              "transform": "translate(-24px)"
+            },
+            {
+              "offset": 1,
+              "opacity": "1",
+              "transform": "none"
+            }
+          ],
+          "target": "stage"
+        }
+      ]
+    },
+    {
+      "name": "Reduced motion: document.getAnimations() is empty after Next and after Back",
+      "verdict": "VERIFIED",
+      "reducedMotion": "reduce",
+      "afterNext": [],
+      "afterBack": []
+    },
+    {
+      "name": "390x844, Maria named: Get guidance bottom 619 px inside the 844 px first view after pasting the USPS fixture",
+      "verdict": "VERIFIED",
+      "bottom": 619,
+      "viewportHeight": 844,
+      "boxHeight": 245,
+      "guidanceRequests": 0,
+      "screenshots": [
+        "usps-390x844-maria.png"
+      ]
+    },
+    {
+      "name": "390x844, helper skipped: Get guidance bottom 532 px inside the 844 px first view after pasting the USPS fixture",
+      "verdict": "VERIFIED",
+      "bottom": 532,
+      "viewportHeight": 844,
+      "boxHeight": 245,
+      "guidanceRequests": 0,
+      "screenshots": [
+        "usps-390x844-skipped.png"
+      ]
+    },
+    {
+      "name": "375x667, Maria named: Get guidance bottom 619 px inside the 667 px first view after pasting the USPS fixture",
+      "verdict": "VERIFIED",
+      "bottom": 619,
+      "viewportHeight": 667,
+      "boxHeight": 245,
+      "guidanceRequests": 0,
+      "screenshots": [
+        "usps-375x667-maria.png"
+      ]
+    },
+    {
+      "name": "375x667, helper skipped: Get guidance bottom 532 px inside the 667 px first view after pasting the USPS fixture",
+      "verdict": "VERIFIED",
+      "bottom": 532,
+      "viewportHeight": 667,
+      "boxHeight": 245,
+      "guidanceRequests": 0,
+      "screenshots": [
+        "usps-375x667-skipped.png"
+      ]
+    },
+    {
+      "name": "320x568, Maria named: Get guidance bottom 558 px inside the 568 px first view after pasting the USPS fixture",
+      "verdict": "VERIFIED",
+      "bottom": 558,
+      "viewportHeight": 568,
+      "boxHeight": 184,
+      "guidanceRequests": 0,
+      "screenshots": [
+        "usps-320x568-maria.png"
+      ]
+    },
+    {
+      "name": "320x568, helper skipped: Get guidance bottom 471 px inside the 568 px first view after pasting the USPS fixture",
+      "verdict": "VERIFIED",
+      "bottom": 471,
+      "viewportHeight": 568,
+      "boxHeight": 184,
+      "guidanceRequests": 0,
+      "screenshots": [
+        "usps-320x568-skipped.png"
+      ]
+    },
+    {
+      "name": "320x568, light, step 1: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "minTextPx": 18,
+      "minTextSample": "Step 1 of 2",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-320x568-step-1-light.png"
+      ]
+    },
+    {
+      "name": "320x568, light, step 1 error: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "minTextPx": 18,
+      "minTextSample": "Step 1 of 2",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-320x568-step-1-error-light.png"
+      ]
+    },
+    {
+      "name": "320x568, light, step 2 Maria + USPS: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "minTextPx": 18,
+      "minTextSample": "Step 2 of 2",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-320x568-step-2-Maria-USPS-light.png"
+      ]
+    },
+    {
+      "name": "320x568, light, step 2 empty error: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "minTextPx": 18,
+      "minTextSample": "Step 2 of 2",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-320x568-step-2-empty-error-light.png"
+      ]
+    },
+    {
+      "name": "320x568, dark, step 1: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "minTextPx": 18,
+      "minTextSample": "Step 1 of 2",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Next",
+        "px": 20,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-320x568-step-1-dark.png"
+      ]
+    },
+    {
+      "name": "320x568, dark, step 1 error: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "minTextPx": 18,
+      "minTextSample": "Step 1 of 2",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Next",
+        "px": 20,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-320x568-step-1-error-dark.png"
+      ]
+    },
+    {
+      "name": "320x568, dark, step 2 Maria + USPS: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "minTextPx": 18,
+      "minTextSample": "Step 2 of 2",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Get guidance",
+        "px": 20,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-320x568-step-2-Maria-USPS-dark.png"
+      ]
+    },
+    {
+      "name": "320x568, dark, step 2 empty error: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "minTextPx": 18,
+      "minTextSample": "Step 2 of 2",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Get guidance",
+        "px": 20,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-320x568-step-2-empty-error-dark.png"
+      ]
+    },
+    {
+      "name": "640x450, light, step 1: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "minTextPx": 18,
+      "minTextSample": "Step 1 of 2",
+      "rootFontPx": 16,
+      "scrollWidth": 640,
+      "clientWidth": 640,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-640x450-step-1-light.png"
+      ]
+    },
+    {
+      "name": "640x450, light, step 1 error: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "minTextPx": 18,
+      "minTextSample": "Step 1 of 2",
+      "rootFontPx": 16,
+      "scrollWidth": 640,
+      "clientWidth": 640,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-640x450-step-1-error-light.png"
+      ]
+    },
+    {
+      "name": "640x450, light, step 2 Maria + USPS: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "minTextPx": 18,
+      "minTextSample": "Step 2 of 2",
+      "rootFontPx": 16,
+      "scrollWidth": 640,
+      "clientWidth": 640,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-640x450-step-2-Maria-USPS-light.png"
+      ]
+    },
+    {
+      "name": "640x450, light, step 2 empty error: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "minTextPx": 18,
+      "minTextSample": "Step 2 of 2",
+      "rootFontPx": 16,
+      "scrollWidth": 640,
+      "clientWidth": 640,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-640x450-step-2-empty-error-light.png"
+      ]
+    },
+    {
+      "name": "640x450, dark, step 1: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "minTextPx": 18,
+      "minTextSample": "Step 1 of 2",
+      "rootFontPx": 16,
+      "scrollWidth": 640,
+      "clientWidth": 640,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Next",
+        "px": 20,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-640x450-step-1-dark.png"
+      ]
+    },
+    {
+      "name": "640x450, dark, step 1 error: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "minTextPx": 18,
+      "minTextSample": "Step 1 of 2",
+      "rootFontPx": 16,
+      "scrollWidth": 640,
+      "clientWidth": 640,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Next",
+        "px": 20,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-640x450-step-1-error-dark.png"
+      ]
+    },
+    {
+      "name": "640x450, dark, step 2 Maria + USPS: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "minTextPx": 18,
+      "minTextSample": "Step 2 of 2",
+      "rootFontPx": 16,
+      "scrollWidth": 640,
+      "clientWidth": 640,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Get guidance",
+        "px": 20,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-640x450-step-2-Maria-USPS-dark.png"
+      ]
+    },
+    {
+      "name": "640x450, dark, step 2 empty error: text ≥ 18 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "minTextPx": 18,
+      "minTextSample": "Step 2 of 2",
+      "rootFontPx": 16,
+      "scrollWidth": 640,
+      "clientWidth": 640,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Get guidance",
+        "px": 20,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-640x450-step-2-empty-error-dark.png"
+      ]
+    },
+    {
+      "name": "390x844 200% text, light, step 1: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "minTextPx": 36,
+      "minTextSample": "Step 1 of 2",
+      "rootFontPx": 32,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 44,
+        "weight": "600",
+        "large": true,
+        "need": 3,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-390x844-200-text-step-1-light.png"
+      ]
+    },
+    {
+      "name": "390x844 200% text, light, step 1 error: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "minTextPx": 36,
+      "minTextSample": "Step 1 of 2",
+      "rootFontPx": 32,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 44,
+        "weight": "600",
+        "large": true,
+        "need": 3,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-390x844-200-text-step-1-error-light.png"
+      ]
+    },
+    {
+      "name": "390x844 200% text, light, step 2 Maria + USPS: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "minTextPx": 36,
+      "minTextSample": "Step 2 of 2",
+      "rootFontPx": 32,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 44,
+        "weight": "600",
+        "large": true,
+        "need": 3,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-390x844-200-text-step-2-Maria-USPS-light.png"
+      ]
+    },
+    {
+      "name": "390x844 200% text, light, step 2 empty error: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "minTextPx": 36,
+      "minTextSample": "Step 2 of 2",
+      "rootFontPx": 32,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 44,
+        "weight": "600",
+        "large": true,
+        "need": 3,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-390x844-200-text-step-2-empty-error-light.png"
+      ]
+    },
+    {
+      "name": "390x844 200% text, dark, step 1: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "minTextPx": 36,
+      "minTextSample": "Step 1 of 2",
+      "rootFontPx": 32,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Next",
+        "px": 40,
+        "weight": "650",
+        "large": true,
+        "need": 3,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-390x844-200-text-step-1-dark.png"
+      ]
+    },
+    {
+      "name": "390x844 200% text, dark, step 1 error: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "minTextPx": 36,
+      "minTextSample": "Step 1 of 2",
+      "rootFontPx": 32,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Next",
+        "px": 40,
+        "weight": "650",
+        "large": true,
+        "need": 3,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-390x844-200-text-step-1-error-dark.png"
+      ]
+    },
+    {
+      "name": "390x844 200% text, dark, step 2 Maria + USPS: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "minTextPx": 36,
+      "minTextSample": "Step 2 of 2",
+      "rootFontPx": 32,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Get guidance",
+        "px": 40,
+        "weight": "650",
+        "large": true,
+        "need": 3,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-390x844-200-text-step-2-Maria-USPS-dark.png"
+      ]
+    },
+    {
+      "name": "390x844 200% text, dark, step 2 empty error: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "minTextPx": 36,
+      "minTextSample": "Step 2 of 2",
+      "rootFontPx": 32,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Get guidance",
+        "px": 40,
+        "weight": "650",
+        "large": true,
+        "need": 3,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-390x844-200-text-step-2-empty-error-dark.png"
+      ]
+    },
+    {
+      "name": "320x568 200% text, light, step 1: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "minTextPx": 36,
+      "minTextSample": "Step 1 of 2",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 44,
+        "weight": "600",
+        "large": true,
+        "need": 3,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-320x568-200-text-step-1-light.png"
+      ]
+    },
+    {
+      "name": "320x568 200% text, light, step 1 error: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "minTextPx": 36,
+      "minTextSample": "Step 1 of 2",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 44,
+        "weight": "600",
+        "large": true,
+        "need": 3,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-320x568-200-text-step-1-error-light.png"
+      ]
+    },
+    {
+      "name": "320x568 200% text, light, step 2 Maria + USPS: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "minTextPx": 36,
+      "minTextSample": "Step 2 of 2",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 44,
+        "weight": "600",
+        "large": true,
+        "need": 3,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-320x568-200-text-step-2-Maria-USPS-light.png"
+      ]
+    },
+    {
+      "name": "320x568 200% text, light, step 2 empty error: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "minTextPx": 36,
+      "minTextSample": "Step 2 of 2",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 44,
+        "weight": "600",
+        "large": true,
+        "need": 3,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "layout-320x568-200-text-step-2-empty-error-light.png"
+      ]
+    },
+    {
+      "name": "320x568 200% text, dark, step 1: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "minTextPx": 36,
+      "minTextSample": "Step 1 of 2",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Next",
+        "px": 40,
+        "weight": "650",
+        "large": true,
+        "need": 3,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-320x568-200-text-step-1-dark.png"
+      ]
+    },
+    {
+      "name": "320x568 200% text, dark, step 1 error: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "minTextPx": 36,
+      "minTextSample": "Step 1 of 2",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Next",
+        "px": 40,
+        "weight": "650",
+        "large": true,
+        "need": 3,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-320x568-200-text-step-1-error-dark.png"
+      ]
+    },
+    {
+      "name": "320x568 200% text, dark, step 2 Maria + USPS: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "minTextPx": 36,
+      "minTextSample": "Step 2 of 2",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Get guidance",
+        "px": 40,
+        "weight": "650",
+        "large": true,
+        "need": 3,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-320x568-200-text-step-2-Maria-USPS-dark.png"
+      ]
+    },
+    {
+      "name": "320x568 200% text, dark, step 2 empty error: text ≥ 36 px, no horizontal scroll, contrast passes",
+      "verdict": "VERIFIED",
+      "minTextPx": 36,
+      "minTextSample": "Step 2 of 2",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Get guidance",
+        "px": 40,
+        "weight": "650",
+        "large": true,
+        "need": 3,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "layout-320x568-200-text-step-2-empty-error-dark.png"
+      ]
+    },
+    {
+      "name": "Checking state: static \"Checking your message…\", button aria-disabled with focus kept, no animation, one request (answered in the browser), answer focused",
+      "verdict": "VERIFIED",
+      "during": {
+        "buttonText": "Checking your message…",
+        "ariaDisabled": "true",
+        "focusOnButton": true,
+        "backDisabled": "true",
+        "boxReadOnly": true,
+        "status": "Checking your message…",
+        "animations": []
+      },
+      "after": {
+        "focusId": "answer",
+        "answerText": "We couldn't check this message just now. Until you can, treat it with care.Don't reply, don't click any link, and don't "
+      },
+      "requestsAnsweredInBrowser": 1,
+      "screenshots": [
+        "checking.png",
+        "checking-answered-in-browser.png"
+      ]
+    }
+  ],
+  "consoleErrors": [],
+  "guidanceRequestsToServer": 0,
+  "guidanceRequestsAnsweredInBrowser": 1,
+  "finishedAt": "2026-11-29T00:01:43.548Z"
+}
