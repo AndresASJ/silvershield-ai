@@ -16,8 +16,6 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open http://localhost:3000. Add a Google AI Studio key to `.env.local` to get Gemini answers. Without a key, the app still runs and returns its fixed safe advice.
-
 ## Environment variables
 
 | Name | Use |
