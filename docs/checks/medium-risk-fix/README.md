@@ -1,6 +1,6 @@
 # Medium-risk fix: the "new number" text came back High
 
-Fix commit `73419c264c9c7ea03d9ec3f2b27ee5103aa74ea7`, production deployment `dpl_BtNsJ8KCd1PfpGhbqdSuF2CybfWv` (Ready, matched to the commit's Vercel status in `github-status.json` and `deployment.txt`). Checked 2026-11-29 01:4x UTC.
+Fix commit `73419c264c9c7ea03d9ec3f2b27ee5103aa74ea7`, production deployment `dpl_BtNsJ8KCd1PfpGhbqdSuF2CybfWv` (Ready, matched to the commit's Vercel status in `github-status.json` and `deployment.txt`). Browser verification recorded at 2026-11-29T01:47:57.382Z.
 
 ## The bug (user evidence)
 
@@ -28,7 +28,7 @@ So the defect was in the accepted evidence all along; W never looked for it. Thr
 
 1. **Risk rubric** (`src/lib/get-guidance.ts`, system instruction). High was defined by what the message asks for, and medium only as "When unsure". Nothing said to judge only the message, so the model scored the family-emergency pattern (which includes secrecy and money) rather than this text. 2 of 5 saved answers, plus the phone, were High.
 2. **Wording example.** The plain-words rule gave "someone pretending to be your grandson" as the model sentence for every risk. 5 of 5 saved answers asserted the sender was pretending. voice.md rule 6 says "Sound sure only as far as we are."
-3. **Playbook steps that state facts.** `family_emergency` steps read "ask if they're really in trouble" and "Tell someone else in the family, even though they said to keep it secret." The prompt's "omit conditional advice" rule can't catch a step that isn't phrased as a condition, so the model copied it whole. 5 of 5 said "in trouble"; 3 of 6 answers (with the phone) carried the secrecy step.
+3. **Playbook steps that state facts.** `family_emergency` steps read "ask if they're really in trouble" and "Tell someone else in the family, even though they said to keep it secret." The prompt's "omit conditional advice" rule can't catch a step that isn't phrased as a condition, so the model copied it whole. All five saved answers said "in trouble"; three had the secrecy step. Including the phone response, four of six carried the secrecy claim.
 
 ## The fix
 
@@ -67,7 +67,7 @@ The high control still names the gift cards, leads with "Hang up", and keeps the
 
 ## Limits
 
-- Four Medium answers out of four for this message, plus one paraphrase. That is a small sample from a model that is not deterministic; before the fix, 3 of 5 saved runs were Medium too. The fix removes the instructions that pushed toward High and the step that wrote the secrecy claim, and the W check now fails any run that brings them back. It does not guarantee Medium on every call.
+- Three exact-message answers and one paraphrase returned Medium, all four without the unsupported claims. That is a small sample from a model that is not deterministic; before the fix, three of five saved runs were Medium too. The fix removes the instructions that pushed toward High and the step that wrote the secrecy claim, and the W check now fails any run that brings them back. It does not guarantee Medium on every call.
 - The browser check ran in a Chromium webview tab on the Mac, not on the phone. A phone recheck of this message is still the closest proof of the original surface.
 - Only one clear-high and one low control were rerun. The other high fixtures' wording was not rechecked; B14's full run covers them.
 - The phone's earlier keyboard and colour observations are Andres's report; they are not archived here.
