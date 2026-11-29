@@ -1,0 +1,7 @@
+    id		dpl_BtNsJ8KCd1PfpGhbqdSuF2CybfWv
+    target	production
+    status	● Ready
+    url		https://silvershield-aedwjujsg-asj17.vercel.app
+    created	Sat Nov 28 2026 20:46:13 GMT-0500 (Eastern Standard Time) [38s ago]
+  Aliases
+    └── 9 output items hidden

@@ -1,0 +1,4 @@
+check-fixtures new-number-text	risk=medium	W=pass	
+curl exact-repeat	risk=medium	W=pass	
+curl paraphrase (same avoids)	risk=medium	W=pass	
+browser shown text	medium=true	avoids hit=none

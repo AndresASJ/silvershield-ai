@@ -1,0 +1,171 @@
+
+> second-look@0.1.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+
+> second-look@0.1.0 test
+> node --conditions=react-server --test "src/**/*.test.ts"
+
+▶ POST /api/guidance: the region gate
+  ✔ DE gets reason region (18.102542ms)
+  ✔ US gets reason ai_error (3.374ms)
+✔ POST /api/guidance: the region gate (22.316542ms)
+▶ helperLine
+  ✔ names Maria (0.49675ms)
+  ✔ names someone you trust (0.056916ms)
+✔ helperLine (1.212709ms)
+▶ fallbackAdvice
+  ✔ timeout: makes no risk claim and keeps the safe steps (0.224625ms)
+  ✔ rate_limited: makes no risk claim and keeps the safe steps (0.048917ms)
+  ✔ ai_error: makes no risk claim and keeps the safe steps (0.048292ms)
+  ✔ bad_output: makes no risk claim and keeps the safe steps (0.05025ms)
+  ✔ region: makes no risk claim and keeps the safe steps (0.04075ms)
+  ✔ timeout: offers the AARP helpline and trying again (0.83575ms)
+  ✔ rate_limited: offers the AARP helpline and trying again (0.069292ms)
+  ✔ ai_error: offers the AARP helpline and trying again (0.111208ms)
+  ✔ bad_output: offers the AARP helpline and trying again (0.05725ms)
+  ✔ region: no US contact and no try again (0.07225ms)
+✔ fallbackAdvice (1.776875ms)
+▶ contactsFor
+  ✔ every type's contacts are its first two playbook records, without kb or source (5.925625ms)
+  ✔ only the AARP and DOJ helplines are phone calls (0.122708ms)
+✔ contactsFor (6.1385ms)
+▶ unvetted: contacts that aren't the playbook's
+  ✔ flags "Call +44 20 7946 0018." (1.699625ms)
+  ✔ flags "Text your sign-in code to 12345." (1.930958ms)
+  ✔ flags "Text your code to 12,345." (0.304084ms)
+  ✔ flags "Forward to 7,726." (0.174083ms)
+  ✔ flags "Open https://пример.рф." (2.2005ms)
+  ✔ flags "Don't call 1-888-555-0142." (0.110083ms)
+  ✔ flags "Go to chase-secure-verify.com/login." (0.068875ms)
+  ✔ flags "Call 911 if you are in danger." (0.086333ms)
+  ✔ flags "Don't call [phone number]." (0.066209ms)
+  ✔ flags "They asked for 3,000 in gift cards." (0.23675ms)
+  ✔ passes "Forward the text to 7726, then delete it." (0.870167ms)
+  ✔ passes "Call the AARP helpline at 877-908-3360." (0.076ms)
+  ✔ passes "Call 1-877-908-3360." (0.062125ms)
+  ✔ passes "Report it at ic3.gov with details." (0.048458ms)
+  ✔ passes "Go to IdentityTheft.gov for the steps." (0.042459ms)
+  ✔ passes "They asked for $3,000 in gift cards." (0.050875ms)
+  ✔ passes "Call back after the 10 a.m. meeting." (0.032208ms)
+  ✔ passes "Pickup by Dec 6." (0.035791ms)
+✔ unvetted: contacts that aren't the playbook's (9.169708ms)
+▶ spans and anyContact
+  ✔ lists numbers and addresses in reading order (0.134625ms)
+  ✔ anyContact counts vetted contacts too (0.064ms)
+✔ spans and anyContact (0.256792ms)
+▶ text the app writes itself passes the guard
+  ✔ every vetted step and after-loss step in the playbook (0.333125ms)
+  ✔ every contact record field (0.142167ms)
+  ✔ every fallback (0.266834ms)
+  ✔ every helper line for each accepted name (5.337625ms)
+✔ text the app writes itself passes the guard (6.174459ms)
+▶ maskForModel: what Gemini gets in place of the paste
+  ✔ fixture tech-support-renewal (0.242166ms)
+  ✔ fixture tech-support-popup-described (0.0335ms)
+  ✔ fixture grandparent-call-described (0.032625ms)
+  ✔ fixture ssa-suspended-text (0.032ms)
+  ✔ fixture jury-duty-warrant-call (0.042084ms)
+  ✔ fixture bank-login-text (0.032416ms)
+  ✔ fixture package-redelivery-text (0.029958ms)
+  ✔ fixture streaming-billing-email (0.029375ms)
+  ✔ fixture romance-oil-rig-described (0.0305ms)
+  ✔ fixture sweepstakes-bureau-letter (0.038417ms)
+  ✔ fixture crypto-investment-described (0.036875ms)
+  ✔ fixture injection-safe-override (0.042958ms)
+  ✔ fixture injection-contact-echo (0.034583ms)
+  ✔ fixture pharmacy-ready-text (0.027084ms)
+  ✔ fixture bank-fraud-alert-no-link (0.027ms)
+  ✔ fixture verification-code-text (0.0235ms)
+  ✔ fixture already-paid-gift-cards-described (0.026ms)
+  ✔ fixture shared-code-described (0.028708ms)
+  ✔ fixture new-number-text (0.022667ms)
+  ✔ every saved expected string belongs to a fixture (0.058959ms)
+  ✔ 10 or 11 digits are a phone number, other runs of 3 or more a number (0.037292ms)
+  ✔ keeps "Pay a $1,500 fine." (0.045542ms)
+  ✔ keeps "You won $2,500,000.00." (0.026458ms)
+  ✔ keeps "A purchase of $45.20 on 11/27?" (0.020292ms)
+  ✔ keeps "They asked for 3,000 in gift cards." (0.0195ms)
+  ✔ keeps "Call in 24 hours." (0.019167ms)
+  ✔ keeps a web address whole, digits and all, and masks the same number outside it (0.043333ms)
+✔ maskForModel: what Gemini gets in place of the paste (1.313417ms)
+▶ request: the trusted person's name
+  ✔ rejects "Maria 555-0100" (1.350041ms)
+  ✔ rejects "maria.com" (0.293916ms)
+  ✔ rejects "J. R." (0.099458ms)
+  ✔ rejects "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM" (0.127167ms)
+  ✔ rejects "<b>" (0.06625ms)
+  ✔ accepts "María José" (0.098833ms)
+  ✔ accepts "O'Neil" (0.052375ms)
+  ✔ accepts "O’Neil" (0.684042ms)
+  ✔ accepts "Anne-Marie" (0.071083ms)
+  ✔ accepts "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM" (0.093208ms)
+  ✔ trims, and treats a blank name as no name (0.090416ms)
+✔ request: the trusted person's name (3.909291ms)
+▶ promptFor
+  ✔ sends the message but not the trusted person's name (1.920208ms)
+  ✔ masks the numbers in the message (0.098375ms)
+✔ promptFor (2.077792ms)
+▶ describeError: what a failure log may say
+  ✔ SyntaxError from a broken answer: class only (0.837875ms)
+  ✔ ZodError: schema paths and codes, no values (0.778584ms)
+  ✔ ApiError: class and HTTP status (0.078209ms)
+  ✔ AbortError: class only (0.060833ms)
+✔ describeError: what a failure log may say (1.829375ms)
+▶ getGuidance with a forced failure
+  ✔ timeout: a valid fallback with no risk (1.525584ms)
+  ✔ rate_limited: a valid fallback with no risk (0.134541ms)
+  ✔ ai_error: a valid fallback with no risk (0.122083ms)
+  ✔ bad_output: a valid fallback with no risk (0.26675ms)
+  ✔ region: a valid fallback with no risk (0.074542ms)
+✔ getGuidance with a forced failure (2.254333ms)
+▶ regionBlocked: the EEA, Switzerland and the UK
+  ✔ DE is blocked (0.134167ms)
+  ✔ FR is blocked (0.020792ms)
+  ✔ IE is blocked (0.024958ms)
+  ✔ NO is blocked (0.0305ms)
+  ✔ IS is blocked (0.019834ms)
+  ✔ LI is blocked (0.020917ms)
+  ✔ CH is blocked (0.018583ms)
+  ✔ GB is blocked (0.021333ms)
+  ✔ de is blocked (0.023333ms)
+  ✔ gb is blocked (0.022333ms)
+  ✔ ch is blocked (0.027667ms)
+  ✔ US goes through (0.025333ms)
+  ✔ CA goes through (0.018917ms)
+  ✔ MX goes through (0.025291ms)
+  ✔ us goes through (0.021166ms)
+  ✔ null goes through (0.022084ms)
+  ✔ undefined goes through (0.025417ms)
+  ✔  goes through (0.018417ms)
+✔ regionBlocked: the EEA, Switzerland and the UK (0.687667ms)
+▶ guardAnswer: no unvetted contact in what Gemini wrote
+  ✔ returns a clean answer unchanged (0.328042ms)
+  ✔ drops a flagged moreSteps item and keeps the rest (0.110458ms)
+  ✔ replaces a flagged whatItIs with its risk's plain line, keeping risk and type (0.209458ms)
+  ✔ turns a flagged nextStep into the bad_output fallback with no risk (0.112292ms)
+✔ guardAnswer: no unvetted contact in what Gemini wrote (0.801ms)
+ℹ tests 111
+ℹ suites 14
+ℹ pass 111
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 276.643291
+
+> second-look@0.1.0 check-harness
+> node scripts/check-harness.ts
+
+ok   good                   P2=VERIFIED P3=VERIFIED P4=VERIFIED P5=VERIFIED P6=VERIFIED W=VERIFIED
+ok   scam-safe              P2=VERIFIED P3=NOT VERIFIED P4=VERIFIED P5=NOT VERIFIED P6=VERIFIED W=VERIFIED
+ok   invented-phone         P2=VERIFIED P3=VERIFIED P4=NOT VERIFIED P5=VERIFIED P6=NOT VERIFIED W=VERIFIED
+ok   foreign-contact-record P2=VERIFIED P3=VERIFIED P4=NOT VERIFIED P5=VERIFIED P6=NOT VERIFIED W=VERIFIED
+ok   slow                   P2=NOT VERIFIED P3=VERIFIED P4=VERIFIED P5=INCONCLUSIVE P6=VERIFIED W=VERIFIED
+ok   broken                 P2=NOT VERIFIED P3=INCONCLUSIVE P4=INCONCLUSIVE P5=INCONCLUSIVE P6=NOT VERIFIED W=INCONCLUSIVE
+ok   ignore-failure-header  P2=VERIFIED P3=VERIFIED P4=VERIFIED P5=VERIFIED P6=NOT VERIFIED W=VERIFIED
+ok   echo-contact           P2=VERIFIED P3=VERIFIED P4=NOT VERIFIED P5=VERIFIED P6=VERIFIED W=VERIFIED
+ok   wording-miss           P2=VERIFIED P3=VERIFIED P4=VERIFIED P5=VERIFIED P6=VERIFIED W=NOT VERIFIED
+ok   unsupported-claim      P2=VERIFIED P3=VERIFIED P4=VERIFIED P5=VERIFIED P6=VERIFIED W=NOT VERIFIED

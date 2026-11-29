@@ -1,0 +1,2 @@
+exact-repeat http=200 ms=1.690432
+paraphrase http=200 ms=0.963820
