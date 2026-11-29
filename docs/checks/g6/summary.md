@@ -1,6 +1,6 @@
 # B14 final production verification (G6, reachable part)
 
-Run 2026-11-29 against https://silvershield-ai.vercel.app. **G6 is not passed**: P2 failed in the single full run, and the phone and access checks wait on Andres. The original-phase machine-readable copy is [`results.json`](results.json). The [current handoff](handoff.json) records the later authorized rechecks and pending release decisions.
+Run 2026-11-29 against https://silvershield-ai.vercel.app. **G6 is not passed**: P2 failed in the single full run, and the physical-phone and reviewer-access checks are still pending. The original-phase machine-readable copy is [`results.json`](results.json). Later authorized rechecks are described below.
 
 ## What was tested
 
@@ -20,8 +20,8 @@ Run 2026-11-29 against https://silvershield-ai.vercel.app. **G6 is not passed**:
 | W | VERIFIED | same |
 | P7 | VERIFIED: 91 of 91 checks | `browser/p7/`, `browser/results.json` |
 | P8 | Pass with no README edit | below |
-| Phone | NOT VERIFIED, waiting on Andres | — |
-| Reviewer access | NOT VERIFIED, waiting on Andres | — |
+| Phone | NOT VERIFIED, pending | — |
+| Reviewer access | NOT VERIFIED, pending | — |
 
 ### Full fixture run
 
@@ -65,17 +65,17 @@ Both cases showed the expected heading and the closing line, with 0 console or p
 
 The planned medium case (`new-number-text`) was not sent, because that id failed in the full run and the rules stop spending calls on a failed case. Each result is a single sample; it doesn't guarantee how the model behaves next time.
 
-**Workflow deviation.** These two submissions should not have run. Kickoff step 3 says that once the full run reports a provider fallback, only unaffected read-only or browser-mechanical checks continue. The full run had already returned a timeout and a Gemini 503 when these two extra model calls were made. Staying under the 22-attempt and 27-POST caps doesn't meet that stop condition. Both submissions passed, but they count as evidence gathered outside the rules, not as a planned B14 check.
+**Workflow deviation.** These two submissions should not have run. The B14 rules say that once the full run reports a provider fallback, only unaffected read-only or browser-mechanical checks continue. The full run had already returned a timeout and a Gemini 503 when these two extra model calls were made. Staying under the 22-attempt and 27-POST caps doesn't meet that stop condition. Both submissions passed, but they count as evidence gathered outside the rules, not as a planned B14 check.
 
 ### P8
 
-The README was checked against the brief and the B12 checklist ([`../b12/final-review.json`](../b12/final-review.json)):
+The README was checked against the brief and the [B12 checklist](../b12/summary.md):
 
 - It covers running locally, every environment variable, what we built beyond the baseline and why, and next steps.
 - Environment variables match: `src` reads only `GEMINI_API_KEY`, and the README table and `.env.example` list only that one. The README discloses the unused Supabase variables.
 - It says no optional extra shipped and lists E1 and E2 as future work.
 
-No edit was needed.
+No edit was needed at B14. The README was rewritten later, in B16; this section describes the B14 version.
 
 ## Original-phase request budget
 
@@ -104,8 +104,8 @@ The current totals are 23 model attempts and 28 guidance POSTs, including five f
 
 An independent review accepted the reachable evidence after an offline validation of 20 checks. All 19 fixture IDs have a passing AI answer across the original run and the focused rechecks. The original full run remains P2 NOT VERIFIED. This composite coverage is not a passing single full run or a reliability guarantee. The earlier workflow deviation remains disclosed above.
 
-Physical-phone verification, reviewer invitation details and permission, and Andres's submission message remain pending. G6 remains incomplete. The [handoff](handoff.json) records those boundaries.
+Physical-phone verification, reviewer invitation details and permission, and the submission message remain pending. G6 remains incomplete.
 
 ## Reviewer access constraint
 
-The repository is private and owned by a personal account. GitHub does not offer read-only collaborator access for that configuration. A collaborator invitation grants read and write access. [KB-F38](../../kb/key-facts.md) and the [sanitized access observation](repository-access-state.json) record the primary documentation and current repository state. No invitation was sent. Andres must approve the actual permission or choose another access arrangement.
+The repository is private and owned by a personal account. GitHub does not offer read-only collaborator access for that configuration. A collaborator invitation grants read and write access. [KB-F38](../../kb/key-facts.md) and the [sanitized access observation](repository-access-state.json) record the primary documentation and current repository state. No invitation was sent. An invitation needs explicit approval of that permission, or another access arrangement.

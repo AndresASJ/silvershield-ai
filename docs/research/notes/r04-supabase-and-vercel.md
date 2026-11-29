@@ -7,7 +7,7 @@ Vendor docs are saved under `docs/kb/vendors/sources/` (git-ignored). What our o
 ## Supabase: vendor rules
 
 **R04-F1: Supabase pauses a Free plan project after about a week of low database activity, emails the owner about a week before and again once it's paused, and lets the owner restore it from the dashboard for up to a year. Paid plans are never paused.**
-- Reasoning: if the app ever depends on Supabase, a quiet week turns that feature off until Andres clicks "Resume project". Reviewers may open the app days after submission (due Sun 2026-11-29 09:00 ET). Only the owner can resume, so a paused project during review is a failure the reviewer can't fix.
+- Reasoning: if the app ever depends on Supabase, a quiet week turns that feature off until the project owner clicks "Resume project". Reviewers may open the app days after submission (due Sun 2026-11-29 09:00 ET). Only the owner can resume, so a paused project during review is a failure the reviewer can't fix.
 - Evidence: [SRC] https://supabase.com/docs/guides/platform/free-project-pausing, sections "How automatic pausing works" ("does not receive sufficient user database activity over the past week"; "Supabase sends two emails to the project owner"), "Restoring a paused project" ("up to 1 year after it was paused"; "Click Resume project"). Accessed 2026-11-28. (`supabase-free-project-pausing.md`)
             [SRC] https://supabase.com/pricing (via https://supabase.com/llms-full.txt, "Pricing"): "Free projects are paused after 1 week of inactivity"; feature table "Pausing: After 1 week of inactivity / Never" (Pro, Team, Enterprise). Accessed 2026-11-28. (`supabase-pricing.md`)
 - Revision note: some third-party pages still quote a 90-day restore window (a 2024 changelog). Supabase's current docs say one year.
@@ -66,7 +66,7 @@ D3, persistence. Options, with what R03 and R04 say about each:
 
 D6, reviewer access and abuse:
 - Send reviewers the production URL only (R04-F8). Don't send deployment-specific URLs.
-- If "Vercel deployment access" for vamsi means the dashboard, Hobby can't add a member (R04-F6). Andres picks among production URL only, one approved access request, or a Shareable Link. All but the first are invitations and need his OK.
+- If "Vercel deployment access" for vamsi means the dashboard, Hobby can't add a member (R04-F6). The options are production URL only, one approved access request, or a Shareable Link. All but the first are invitations and need approval.
 - If D3 lands on B or C: before submission, record that Supabase pausing needs about a week of silence (R04-F1), and either accept the risk with a fail-soft path or plan a keep-alive.
 
 ## Open questions

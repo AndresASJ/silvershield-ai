@@ -27,7 +27,7 @@ U0's claims KB-F1 to KB-F8 already cover the product, the answer format and the 
 
 ## Open question
 
-**R00-Q1: Does SilverShield have an internal style guide or reading-level target?** None is public on the saved pages. If Andres receives one, it overrides `voice.md` where they conflict.
+**R00-Q1: Does SilverShield have an internal style guide or reading-level target?** None is public on the saved pages. If SilverShield shares one, it overrides `voice.md` where they conflict.
 
 ## Decisions informed
 

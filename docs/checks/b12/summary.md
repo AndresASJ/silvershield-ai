@@ -4,8 +4,8 @@ Status: an independent review of the baseline README passed. B12-R1 and B12-R2 a
 
 ## Review responses
 
-- B12-R1: P4 now distinguishes unvetted shapes from allowlisted playbook contacts, covers unvetted echoes, checks exact contact records, and retains the spelled-out-form limitation. See `README.md:86`.
-- B12-R2: Local checks, the foreground dev server and the focused two-fixture smoke command now use separate instructions and terminal blocks. The README explains the valid-key and quota requirement, expected P5 `INCONCLUSIVE`, and expected exit 1. See `README.md:64-84`.
+- B12-R1: P4 now distinguishes unvetted shapes from allowlisted playbook contacts, covers unvetted echoes, checks exact contact records, and retains the spelled-out-form limitation. See `README.md:86` at B12.
+- B12-R2: Local checks, the foreground dev server and the focused two-fixture smoke command now use separate instructions and terminal blocks. The README explains the valid-key and quota requirement, expected P5 `INCONCLUSIVE`, and expected exit 1. See `README.md:64-84` at B12.
 
 ## P8 and environment inventory
 

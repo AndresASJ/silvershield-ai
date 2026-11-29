@@ -86,4 +86,4 @@ Accepted. Section 4 calls P4 a scripted shape check that proves the absence of t
 
 ## Remaining blockers
 
-None. The plan still needs Andres for the release decisions in section 9 (personal data residual before B14, the WAF rule before B10, the real-phone passes). The plan builds the recommended option for each and says what changes if he picks another; none of them blocks G2.
+None. The plan still has release decisions open in section 9 (personal data residual before B14, the WAF rule before B10, the real-phone passes). The plan builds the recommended option for each and says what changes if another is picked; none of them blocks G2.

@@ -18,11 +18,11 @@ From the assignment brief; none of them is reopened here.
 - No no-code builders. No authentication. No CAPTCHA (R02-F9).
 - A real backend: `POST /api/guidance` takes the onboarding data and the message and returns guidance.
 - Persist only what earns its place, and explain it in the README.
-- D7 stays: one `gemini-3.5-flash-lite` call per message, every playbook type's vetted advice in the prompt, the model picks the type and words the steps, the server writes contacts. No second call, no other provider, no Gemini models in the build process. Don't create another Google project (blocked twice).
+- D7 stays: one `gemini-3.5-flash-lite` call per message, every playbook type's vetted advice in the prompt, the model picks the type and words the steps, the server writes contacts. No second call and no other provider. Don't create another Google project (blocked twice).
 - Approved U5 design (refinement README, Andres 2026-11-28): onboarding B with the trusted person's name on its own screen and an equal **Skip this**, no user first name, no channel question; the tightened paste screen; compact guidance A with labeled sections, the risk in words, no risk scale and the closing line; the AI-unavailable answer has no risk label; Identity 3 "Talk it over" (teal speech-bubble tile, humanist headings); Screen colors with Device setting, Light and Dark; motion only after a tap (24 px / 280 ms slide, answer opacity from 20% over 240 ms with no movement, none under reduced motion); no artificial delay or countdown.
 - No on-screen privacy notice (Andres). The README is the disclosure. That choice changes no data flow, so section 4 settles the flows separately.
-- U6's historical ranking is E1 share note, then E2 tap-to-call. Andres cut both from this submission; neither is pending checks or in the build sequence. See `docs/research/arena/u6/extras.md` for the decision.
-- Permissions: commit and push `main`, deploy, change Vercel env vars. Ask Andres before spending, inviting anyone, sending messages, deleting resources, making the repo public or force-pushing.
+- U6's historical ranking is E1 share note, then E2 tap-to-call. Both were cut from this submission; neither is pending checks or in the build sequence. See `docs/research/arena/u6/extras.md` for the decision.
+- Approval is needed before spending money, inviting anyone, sending messages, deleting resources, making the repo public or force-pushing.
 
 ## 3. Current state and target state
 
@@ -35,7 +35,7 @@ From the assignment brief; none of them is reopened here.
 | Contacts in model text | Prompt forbids them; nothing enforces it; P4 allows numbers and links echoed from the message [CODE] `contactsIn()` | Server guard replaces any model line holding an unvetted number, short code or address; P4 fails on any echo |
 | Failure logs | `String(error).slice(0, 300)`, which can quote echoed paste text (R03-F8) | Error class, HTTP status and zod issue paths only |
 | Regions | Nothing enforces the US-only rule (R03-F3) | Requests from the EEA, Switzerland and the UK get fixed advice without a Gemini call |
-| Abuse | Gemini 429 falls back to safe advice; no per-client limit | Same, plus one Vercel WAF rate-limit rule per IP (needs Andres's go) |
+| Abuse | Gemini 429 falls back to safe advice; no per-client limit | Same, plus one Vercel WAF rate-limit rule per IP (needs approval) |
 | Persistence | None. Supabase project exists and is unused (R04-F4) | Server stores nothing. The browser stores only the Screen colors override |
 | Checks | `typecheck`, `check-harness`, `check-fixtures` (P2–P6, 15 fixtures) | Plus unit tests (`node --test`), stricter P4, wording check W, 19 fixtures, browser checks for P1 and P7, real-phone passes |
 | README | Run, env vars, how an answer is made, privacy; "beyond the baseline" and "next" say *Coming* | Complete for P8 |
@@ -133,7 +133,7 @@ Feasibility [EXP] `node docs/research/u7/contact-spike.mjs` (revised after the r
 | Trusted person's name | No | Browser memory and the request | A shared or library device would keep someone's name; one screen with **Skip this** is cheap to repeat |
 | Screen colors override | Yes | Browser `localStorage`, key `second-look-colors`, value `light` or `dark`; no key means Device setting | Someone who picked Dark expects it next time; not personal; no server involved |
 | Answers, counts, IPs | No | — | No feature needs them. Vercel's WAF keeps its own per-IP counters (D6) |
-| Supabase | Unused | Project `silvershield-ai` stays, unused | Every option for it (usage counts, rate-limit counters) needs a fail-open or fail-closed choice against a free project that pauses after a quiet week (R04-F1, R04-F2) and has no backups (R04-F3). The edge rule in D6 covers abuse without that state. Deleting the project needs Andres's OK and isn't needed |
+| Supabase | Unused | Project `silvershield-ai` stays, unused | Every option for it (usage counts, rate-limit counters) needs a fail-open or fail-closed choice against a free project that pauses after a quiet week (R04-F1, R04-F2) and has no backups (R04-F3). The edge rule in D6 covers abuse without that state. Deleting the project needs approval and isn't needed |
 
 The Screen colors override is applied before first paint by an inline script in `<head>` that reads `localStorage` inside `try/catch` and sets `data-theme` on `<html>` (Next.js guide `node_modules/next/dist/docs/01-app/02-guides/preventing-flash-before-hydration.md`, section "Themes"). If storage throws (private browsing, blocked storage), the page follows the device and the control still works for the visit.
 
@@ -155,7 +155,7 @@ What masking does not do: names, street names, email addresses, account details 
 
 Region detail: `x-vercel-ip-country` is set by Vercel from the requester's IP (KB-F37). Whether Vercel overwrites a client-supplied copy isn't documented. B5 proves the gate locally through the real route and records what a production spoof probe shows; a real request from a blocked country isn't available to us, so the geographic end-to-end path stays NOT VERIFIED and the README says so. Either way the gate covers ordinary visitors, not someone hiding their location.
 
-**Residual that needs Andres's release call (section 9, item 1).** Even with names out, numbers masked and the region gate, free-text personal details in a paste still reach Gemini's unpaid tier, where Google may use them to improve products and human reviewers may read them, and Google tells developers not to submit personal information (R03-F1). No free-tier design for a paste-checking app removes that. The plan builds the conservative version by default. Release (G6) waits for Andres to accept that residual in writing or pick another option.
+**Residual that needs a release call (section 9, item 1).** Even with names out, numbers masked and the region gate, free-text personal details in a paste still reach Gemini's unpaid tier, where Google may use them to improve products and human reviewers may read them, and Google tells developers not to submit personal information (R03-F1). No free-tier design for a paste-checking app removes that. The plan builds the conservative version by default. Release (G6) waits for that residual to be accepted in writing or another option to be picked.
 
 ### D6 Abuse, quota and access with no auth
 
@@ -179,11 +179,11 @@ Source IP: Vercel overwrites `X-Forwarded-For` to prevent spoofing [SRC] `vercel
 
 The rule is a project setting, not code, and the dashboard shows a pricing dialog the first time, so B10 starts only after explicit approval (section 9, item 2). Without it, B10 is skipped and the README states the gap.
 
-Reviewer access: reviewers use the production URL, which is public (R04-F8). Never send a per-deployment URL. GitHub and Vercel dashboard access are invitations for Andres (section 8).
+Reviewer access: reviewers use the production URL, which is public (R04-F8). Never send a per-deployment URL. GitHub and Vercel dashboard access are invitations that need approval (section 8).
 
 ### D5 and D7
 
-D5 remains the historical U6 ranking in `docs/research/arena/u6/extras.md`: E1 share note, then E2 tap-to-call, cut after two. Andres cut both from this submission. D7 is unchanged.
+D5 remains the historical U6 ranking in `docs/research/arena/u6/extras.md`: E1 share note, then E2 tap-to-call, cut after two. Both were cut from this submission. D7 is unchanged.
 
 ## 5. Build units and order
 
@@ -198,7 +198,7 @@ B1 contract v2 ─┬─ B2 safe logs
 
 Units run one at a time in this order: B1 to B12, then B13 and B14. E1 and E2 remain future work and are not in this submission; their historical specs stay below for reference. The graph shows what each needs; it doesn't mean parallel writers. B2 and B5 could swap places with neighbors, but they edit `get-guidance.ts` like B3 and B4, so keeping one owner at a time avoids conflicts.
 
-**Original extras gate (historical only):** on production, P1 to P7 and W are VERIFIED (B11), and the baseline README passes the P8 checklist (B12). This gate described when E1 and E2 could begin. Andres cut both from this submission, so it does not gate the current build.
+**Original extras gate (historical only):** on production, P1 to P7 and W are VERIFIED (B11), and the baseline README passes the P8 checklist (B12). This gate described when E1 and E2 could begin. Both were cut from this submission, so it does not gate the current build.
 
 Common rules for every unit:
 
@@ -271,7 +271,7 @@ Common rules for every unit:
 
 ### B4 Mask numbers before Gemini
 
-- Prerequisites: [ ] B3 on production; [ ] section 9 item 1 is not "ship without masking" (if Andres picks that, skip B4 and say so in the README)
+- Prerequisites: [ ] B3 on production; [ ] section 9 item 1 is not "ship without masking" (if that is picked, skip B4 and say so in the README)
 - Files: [ ] `src/lib/contact-like.ts` (`maskForModel(text)`); [ ] `src/lib/get-guidance.ts` (`promptFor` uses it; prompt says markers stand for numbers and must not be repeated); [ ] tests; [ ] `README.md` privacy section: what is masked and what still goes
 - Change: digit runs are replaced before the paste leaves the server.
 - Visible result: none on screen. Google receives `[phone number]` instead of the number.
@@ -358,7 +358,7 @@ Common rules for every unit:
 
 ### B10 Edge rate limit
 
-- Prerequisites: [ ] B9 on production (the page handles a 429); [ ] Andres's yes (section 9 item 2)
+- Prerequisites: [ ] B9 on production (the page handles a 429); [ ] approval (section 9 item 2)
 - Files: [ ] the rule itself lives in the Vercel project's firewall, set in the dashboard or through the firewall API (`vercel.json` routes support only `challenge` and `deny` [SRC] `docs/kb/vendors/sources/vercel-waf-custom-rules.md` "Configuration in vercel.json"); its exported configuration and screenshots go in `docs/checks/b10/`; [ ] `README.md` (the limit, what it doesn't stop)
 - Change: the rule in D6, on every `POST /api/guidance` with no header exemption.
 - Visible result: after 30 requests in 10 minutes from one IP, the 31st gets the safe fallback.
@@ -377,7 +377,7 @@ Common rules for every unit:
   - [ ] P2–P6 and W: `node scripts/check-fixtures.ts https://silvershield-ai.vercel.app --label b11-production` (19 calls and 5 forced, 24 requests, inside one rate-limit window) → all VERIFIED. Run it with nothing else sending from this IP for 10 minutes before and during the run
   - [ ] P1: managed Chromium from a fresh profile: landing (step 1) → paste screen in 2 screens, both paths (named and skipped); screenshots
   - [ ] P7: axe-core (devDependency, injected from `node_modules/axe-core/axe.min.js`) on step 1, step 2 with an error, high, medium, low, fallback and region answers, light and dark: 0 violations; text ≥ 18 px; manual keyboard pass over every control; 200% text and 320 px reflow
-  - [ ] Real phone (Andres; section 9 item 3): open production on his phone, paste a fixture text with the keyboard open and confirm Get guidance is reachable without hiding the text; low answer: teal brand and low-risk green read as different colors; screenshots. Fresh submissions: at most 2 calls
+  - [ ] Real phone (section 9 item 3): open production on a phone, paste a fixture text with the keyboard open and confirm Get guidance is reachable without hiding the text; low answer: teal brand and low-risk green read as different colors; screenshots. Fresh submissions: at most 2 calls
 - Records G3 when P1–P6 are VERIFIED (the protocol's definition). P1–P7 and W remain baseline checks for B11; they no longer gate optional extras in this submission. A P7 failure goes back to the unit that owns the screen.
 
 ### B12 Baseline README (P8)
@@ -397,7 +397,7 @@ Common rules for every unit:
 - Verification
   - [ ] Unit (extras.md check 1): clean high, medium and low give the full form with the right verdict line; each of `1-888-555-0142`, `+44 20 7946 0018`, `12345`, `12,345`, `7,726`, `7726`, `911`, `3,000`, `chase-secure-verify.com/login`, `https://пример.рф` in `whatItIs`, then in `nextStep`, gives the fixed form; `877-908-3360` in `nextStep` gives the fixed form; `$3,000` keeps the full form; fallback gives the unassessed text with no risk words; output never contains the paste or the helper name
   - [ ] Production browser (extras.md check 2) at 390x844 and 375x667, answers replayed from `docs/checks/b9/` and B11 (0 to 5 calls): with a `navigator.share` recorder, exactly one payload equal to the panel text and no network request on open, share or cancel; with `navigator.share` removed, Copy puts the same text on the clipboard and announces "Copied."; with the clipboard denied, the note is selected and no "Copied"; keyboard path and focus return. A recorder proves the payload, not the share sheet
-  - [ ] Real phone (Andres): the share sheet opens with the note; cancel leaves the panel; nothing is sent; screenshot. Without this check, a future E1 release is NOT VERIFIED and must not ship
+  - [ ] Real phone: the share sheet opens with the note; cancel leaves the panel; nothing is sent; screenshot. Without this check, a future E1 release is NOT VERIFIED and must not ship
 - Stop, if reconsidered: a failed E1 check means fix or remove E1. E2 is a separate future-work decision.
 
 ### E2 Tap to call the vetted helplines (future work, cut from this submission)
@@ -409,7 +409,7 @@ Common rules for every unit:
   - [ ] Unit: `telHref` gives `tel:+18779083360` and `tel:+18333728311` for the two call records and nothing for 7726 or websites
   - [ ] Harness: the contact-record equality in P4 (from B1) already fails a foreign record; no new predicate
   - [ ] Production browser on high, medium, low, fallback (replayed answers) and fresh `tech-support-popup-described` and `ssa-suspended-text` (2 calls): every `a[href^="tel:"]` is one of the two numbers; no `sms:` link; 1-844-555-0177 and 1-877-555-0113 in no `href`; each link ≥ 44 px tall and reachable by Tab; light, dark, 200% text; next step still in the first view
-  - [ ] Real phone (Andres): tapping the AARP link shows 877-908-3360 in the dialer or call prompt; cancel; no call placed; screenshot. Without this check, a future E2 release is NOT VERIFIED and must not ship; the numbers stay text
+  - [ ] Real phone: tapping the AARP link shows 877-908-3360 in the dialer or call prompt; cancel; no call placed; screenshot. Without this check, a future E2 release is NOT VERIFIED and must not ship; the numbers stay text
 - Stop, if reconsidered: if E2's check fails, omit E2. Keep E1 only if its own checks passed.
 
 ### B13 Code review and decision-log audit (G5)
@@ -421,7 +421,7 @@ Common rules for every unit:
 
 ### B14 Final production pass and handoff (G6)
 
-- Prerequisites: [ ] B13 done; [ ] section 9 item 1 answered by Andres
+- Prerequisites: [ ] B13 done; [ ] section 9 item 1 answered
 - Files: [ ] `README.md` (states that only the baseline ships and lists E1 and E2 as future work); [ ] `fixtures/runs/g6-production.json`; [ ] `docs/checks/g6/`
 - Change: the README update above; no app change unless a final check fails, in which case the owning unit's stop rule applies.
 - Verification on production after the last deploy
@@ -486,13 +486,13 @@ Rules: run fixtures sequentially with the default 5 s delay (12 a minute, under 
 Each step needs explicit approval first.
 
 - [ ] Reviewers get https://silvershield-ai.vercel.app, the public production URL. Never a per-deployment URL (R04-F5).
-- [ ] GitHub: Andres gives the reviewer's GitHub username and explicitly approves the invitation. This private personal repository supports write-capable collaborators, not read-only access (KB-F38). No invitation is sent until Andres approves that permission or chooses another access arrangement. The repo stays private unless Andres says otherwise.
-- [ ] Vercel: Hobby has no team seats. If Andres wants vamsi to see more than the public URL, the options are approving one external access request or a Shareable Link (R04-F6). Each is an invitation and needs his OK.
-- [ ] The submission message goes from Andres.
+- [ ] GitHub: the reviewer's GitHub username is supplied and the invitation is explicitly approved. This private personal repository supports write-capable collaborators, not read-only access (KB-F38). No invitation is sent until that permission is approved or another access arrangement is chosen. The repo stays private unless that is changed on purpose.
+- [ ] Vercel: Hobby has no team seats. If vamsi needs more than the public URL, the options are approving one external access request or a Shareable Link (R04-F6). Each is an invitation and needs approval.
+- [ ] The submission message is sent by hand.
 
-## 9. Decisions that need Andres
+## 9. Release decisions
 
-Each is a product or release call no run can settle. None blocks G2: the plan builds the recommended option and says what changes if he picks another.
+Each is a product or release call no run can settle. None blocks G2: the plan builds the recommended option and says what changes if another is picked.
 
 1. **Personal data still sent to Gemini's unpaid tier (D4).** Recommended: accept the residual with the conservative build (names out, numbers masked, region gate, logs clean, README disclosure). Alternatives: ship without masking (B4 skipped, README says numbers are sent), or hold release. Needed before B14.
 2. **The Vercel WAF rate-limit rule (D6).** Recommended: yes. It's free on Hobby, but it's a project setting and the dashboard shows a pricing dialog the first time. If no, B10 is skipped and the README states the gap. Needed before B10.

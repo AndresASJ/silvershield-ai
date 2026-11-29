@@ -1,6 +1,8 @@
 # Second Look
 
-Second Look helps an older adult decide what to do about a message that feels off. Name someone you trust or skip, paste or describe the message, then read a risk level and clear next steps.
+Second Look helps an older adult decide what to do about a message that feels off. They name someone they trust or skip that step, paste or describe the message, and get a risk level with clear next steps.
+
+I built it as a take-home demo for SilverShield.ai. It is aimed at US users, and its reporting contacts are US agencies and helplines.
 
 ## Run it locally
 
@@ -12,7 +14,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Add a Google AI Studio key to `.env.local` to get Gemini answers. Without a key, the app returns its fixed safe advice.
+Open http://localhost:3000. Add a Google AI Studio key to `.env.local` to get Gemini answers. Without a key, the app still runs and returns its fixed safe advice.
 
 ## Environment variables
 
@@ -20,48 +22,30 @@ Add a Google AI Studio key to `.env.local` to get Gemini answers. Without a key,
 |---|---|
 | `GEMINI_API_KEY` | Server-only key for the Gemini API. |
 
-The Vercel project also holds three Supabase variables from setup. The app does not read them. They are not needed locally and are omitted from `.env.example`.
+That is the only variable the app reads. The Vercel project also has three Supabase variables left from the initial setup. The app doesn't use them, so you don't need them locally.
 
 ## How an answer is made
 
 1. The page sends `{ onboarding: { helperName? }, message }` to `POST /api/guidance`. The server accepts a message of 1 to 5,000 characters and an optional trusted person's name of up to 40 letters, spaces, apostrophes or hyphens.
-2. The server masks number runs in the message, then makes one `gemini-3.5-flash-lite` call. The prompt includes vetted signs and steps for all 11 types in [`docs/kb/scam-playbook.json`](docs/kb/scam-playbook.json). Gemini returns structured JSON with a risk level, type, explanation and next steps. The trusted person's name stays out of the prompt.
-3. The server checks the model's text for unvetted numbers and web addresses. It drops a flagged extra step, replaces a flagged explanation with a fixed line for that risk, or returns safe fallback advice if the next step is flagged. The server adds contacts from the playbook.
-4. When Gemini fails, the answer has fixed safe advice and no risk label. The same fallback appears for a network error or a request refused by Vercel. The app also returns safe advice without calling Gemini for requests from the European Economic Area, Switzerland or the United Kingdom.
+2. The server masks number runs in the message and makes one `gemini-3.5-flash-lite` request. The prompt carries the vetted warning signs and steps for all 11 scam types in [`docs/kb/scam-playbook.json`](docs/kb/scam-playbook.json), a curated file with a source for each entry. Gemini picks a type and returns JSON with a risk level, a short explanation and next steps written from that type's advice. The trusted person's name is not sent.
+3. The server checks Gemini's text for phone numbers and web addresses that aren't in the playbook. It drops a flagged extra step and replaces a flagged explanation with a fixed line for that risk. If the main next step is flagged, the whole answer becomes the fixed safe advice. The server then adds the vetted contacts for the chosen type from the playbook, and writes the reminder to talk to the trusted person.
+4. If Gemini fails or times out, the answer is fixed safe advice with no risk label. Requests from the European Economic Area, Switzerland or the United Kingdom get fixed safe advice without a Gemini request, because Google's terms don't allow the unpaid tier for users there.
 
-The model still judges the risk and writes most of the explanation. A checked phrase or a valid JSON response does not prove that its judgment is right.
+Gemini still judges the risk and writes most of the explanation. A valid response is not proof that its judgment is right.
 
-## Privacy and limits
+## Data and privacy
 
-### Data sent and stored
+- The masked message goes to Google's Gemini API on the unpaid tier. Google's terms say it can use unpaid-tier prompts and responses to improve its products, and human reviewers may read them. See [R03](docs/research/notes/r03-gemini-terms-and-limits.md).
+- Masking replaces runs of three or more digits with `[phone number]` or `[number]`. Dollar amounts, web addresses, names, email addresses and details written in words are sent as written, so masking does not remove all personal information.
+- The app doesn't save messages, names or answers. They stay in the page until it reloads, and the server logs leave them out. The only thing saved is the screen-color choice, in the browser's local storage.
 
-The browser keeps the helper name, message and answer in page memory. Reloading clears them. The application stores no message, name, answer, usage count or IP address. The only browser storage is the optional screen-color choice: `light` or `dark` under the `second-look-colors` local-storage key. Device setting removes that key.
+## Why there is no database
 
-The server sends the message to Google's Gemini API after masking. It uses the helper name to write the line that reminds the person to talk to someone they trust. The name is not sent to Gemini, logged or stored.
-
-Number masking replaces runs of three or more digits with `[phone number]` for 10 or 11 digits, and `[number]` otherwise. Dollar amounts, comma-grouped amounts and whole web addresses stay as written. Names, email addresses and personal details written in words also remain. Masking reduces numeric identifiers; it is not redaction.
-
-This project uses Gemini's unpaid tier. Google's terms say it uses submitted content and responses to improve its products, and human reviewers may read them. Google asks developers not to send sensitive, confidential or personal information. The terms and pages we checked give no retention period for unpaid prompts. The app has no on-screen privacy notice; this section is the disclosure. See [R03](docs/research/notes/r03-gemini-terms-and-limits.md).
-
-The app does not use Supabase. It has no account or message-history feature, so a database adds exposure without helping the person. Supabase Free projects can pause after a week of low database activity and have no automatic backups. The provisioned project remains unused. See [R04](docs/research/notes/r04-supabase-and-vercel.md).
-
-Vercel keeps this app's runtime logs for one hour. Failure logs include the fallback event and reason, the forced-failure reason or `null`, and a safe error summary: error name, HTTP status or schema issue paths and codes. When the output guard changes an answer, it logs field names only. Logs omit the message, helper name, model text and error message. Google's retention is separate and unspecified for this unpaid use.
-
-### Output and location limits
-
-The output guard looks for number and web-address shapes. It misses forms written in words, such as "eight seven seven" or "chase dot com". A missed form stays plain text; the app never turns model text into a link. The detector can also remove harmless text, such as a bare `3,000`, which can look like a code without a dollar sign. It narrows what the answer can repeat; it is not a complete filter.
-
-This is a demo for US users, and its reporting contacts serve the US. The server blocks Gemini calls for the 30 European Economic Area countries, Switzerland and the United Kingdom. Other countries and requests without a country header go through. A test from a US connection showed Vercel replaced or dropped a client-supplied country header. We could not test a real request from a blocked country, so that geographic path is not verified end to end. See KB-F37 in [the key facts](docs/kb/key-facts.md) and the [B5 probe](docs/checks/b5/spoof-probe.txt).
-
-### Abuse and quota limits
-
-One Vercel Firewall rule counts every `POST /api/guidance` by IP in a fixed 10-minute window. Request 31 gets a 429 before the app runs. The rule is project configuration, not code. Hobby allows one rate-limit rule, and its counters are per region. Requests that force a fallback still count. The rule does not stop traffic spread across IP addresses, and people on the same network share a limit.
-
-AI Studio showed these project limits on 2026-11-28 for `gemini-3.5-flash-lite`: 15 requests per minute, 250,000 tokens per minute and 500 requests per day. Google says limits can change and are not guaranteed. The daily limit is shared by all visitors and tests and resets at midnight Pacific. One IP can still send up to 4,320 requests a day in one region at the edge limit: 30 requests times six 10-minute windows per hour times 24 hours. That exceeds the shared Gemini daily limit. A caller can use the quota and leave everyone with fallback advice until it resets. See [R03](docs/research/notes/r03-gemini-terms-and-limits.md) and the [Vercel limit evidence](docs/checks/b10/summary.md).
+I chose not to store anything on the server. No feature in this demo needs it: there are no accounts and no message history, so a database would only hold people's messages without helping them. I set up a Supabase project at the start and left it unused. I'd add a database only when a feature needs saved data.
 
 ## Checks
 
-Run the local checks in the project directory:
+Run these in the project directory:
 
 ```sh
 npm run typecheck
@@ -69,42 +53,30 @@ npm test
 npm run check-harness
 ```
 
-Start the dev server in its own foreground terminal:
+`npm test` runs the unit tests with no network. `check-harness` runs the fixture checker against a local stub server.
 
-```sh
-npm run dev
-```
-
-Keep the server running. Open a second terminal in the project directory for this focused smoke check:
+To check real answers, start `npm run dev` in one terminal and run this in a second one:
 
 ```sh
 npm run check-fixtures -- http://localhost:3000 --only pharmacy-ready-text,bank-login-text --label local-smoke
 ```
 
-The normal fixture rows can call Gemini and need a valid `GEMINI_API_KEY` and available quota. The checker also sends five forced-fallback requests; they bypass Gemini. This selection has no injection fixture, so P5 is `INCONCLUSIVE` and the command exits 1 even when all exercised checks pass. That status is expected for this subset. Do not add a fixture or extra call to make it exit 0. On production, forced requests still count against the Vercel IP limit. A full run sends 24 requests: 19 normal rows and five forced fallbacks. Use `--only` while iterating; full production runs belong to the release checks.
+This sends two sample messages from [`fixtures/messages.json`](fixtures/messages.json) to Gemini, plus five requests that force the fallback without a Gemini call. It needs a valid `GEMINI_API_KEY` and free-tier quota. A run with `--only` exits with status 1 because it skips the prompt-injection samples, so read the result table for the rows you ran. Without `--only`, the checker sends all 19 samples.
 
-P4 rejects unvetted number and web-address shapes in the guidance text, including unvetted shapes repeated from the pasted message. It also fails if a returned contact record differs from the playbook. Allowlisted playbook contacts can appear in both the message and answer without failing P4. P4 does not catch every spelling, including numbers or addresses written in words.
+The checker looks for unvetted phone numbers and web addresses, and for expected phrases in each answer. It can't catch numbers or addresses written in words, and a phrase match doesn't prove the advice is right.
 
-W checks fixture-specific phrases and banned jargon in the returned answer. It checks that described calls start with "Hang up", that answers name requested payments, and that after-loss advice comes first when the message says someone already paid or shared a code. The ambiguous new-number fixture also checks that the answer avoids unsupported claims such as "secret", "pretending" or "in trouble". W checks phrases, not whether the advice is correct.
+## What I built beyond the baseline, and why
 
-P1 and P7 use separate browser checks. Phone-dependent checks need a real phone; see the saved evidence under [`docs/checks/b11/`](docs/checks/b11/).
+- **A trusted-person step.** The first screen asks who the person would talk to, with an equal **Skip this**. Scammers push people to act alone and fast, so every answer includes a reminder to check with that person first. The name isn't sent to Gemini.
+- **Answers grounded in vetted advice.** I built a playbook of 11 scam types from FTC, FBI, DOJ and AARP guidance, with a source for each step. Gemini picks the type and words the advice in one request, and the server supplies the phone numbers and websites. I also tested a version with two Gemini requests per message. It doubled the requests counted against the free daily quota and lost 8 of 30 answers to rate limits, so I kept one request.
+- **Guards on what goes in and comes out.** Number masking cuts what reaches Gemini. The output check stops Gemini from putting a made-up phone number or website in front of someone who might call it. Every failure returns fixed safe steps instead of an error page.
+- **A per-IP limit.** A Vercel Firewall rule allows 30 guidance requests per IP address in 10 minutes. It slows one visitor from using up the shared free Gemini quota.
+- **Screen colors.** A **Device setting**, **Light** and **Dark** control lets the person pick what is easiest to read.
 
-## What we built beyond the baseline, and why
+## What I'd do next
 
-- A two-screen flow asks who the person trusts, with an equal **Skip this** choice. The person can have someone to talk to without sharing a name with Gemini.
-- One-call lookup grounding gives Gemini the sourced advice in the playbook. The server supplies vetted contacts. This avoids a second model request and a vector database.
-- Number masking, an output guard and fixed fallbacks limit what reaches Gemini and what its answer can repeat.
-- A country gate aims the free-tier demo at US users, and a per-IP edge limit reduces one-IP abuse.
-- A **Device setting**, **Light** and **Dark** control lets the person choose screen colors. Only that choice persists.
-
-- No optional extra has shipped. Andres cut both U6 extras from this submission. The helper reminder already prompts a handoff; demand for a separate share note is unvalidated, and the note could forward an incorrect model verdict. Core quality comes first. Phone numbers and websites remain plain text.
-
-## What we'd do next
-
-- Revisit the share note only after validating demand. It would need a preview and contact checks because it could forward an incorrect model verdict. Run its browser and real-phone checks before shipping.
-- Revisit tap-to-call after core checks. The phone numbers stay readable. A call link needs a real-phone check to confirm it opens the dialer without placing a call.
-- Keep the lower-ranked recovery shortcut out because it needs a new advice branch and there is no evidence that people often leave a loss out of the message. Keep warning-sign keywords off the AI-unavailable answer because ordinary sentences trigger false matches. Keep **Try again** off that answer because it repeats a model request during a rate limit. These are the reasons in [`docs/research/arena/u6/extras.md`](docs/research/arena/u6/extras.md).
-- Add safe website links while keeping the answer available when someone returns from the browser. Add short-lived answer history for the phone's Back button without storing pasted messages.
-- Evaluate vector search if the sourced playbook grows. Keep the current one-call approach while all 11 types fit in the prompt.
-- Use a paid Gemini tier before offering the app in the European Economic Area, Switzerland or the United Kingdom.
-- Add Supabase only if a feature needs stored data and earns the extra failure and privacy risks.
+- Keep the last answer available when someone taps Back or returns from another app, without saving the pasted message.
+- Make the vetted phone numbers and websites tappable.
+- Watch a few older adults use it on their own phones and fix where they get stuck.
+- Catch phone numbers and web addresses written in words in the output check.
+- Move the playbook to search-based retrieval if it grows past what fits in one prompt. All 11 types fit today.

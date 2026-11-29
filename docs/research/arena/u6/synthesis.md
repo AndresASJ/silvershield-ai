@@ -89,13 +89,13 @@ Read after this synthesis was written, only for a worthwhile difference. It conv
 |---|---|---|---|
 | Preview before sharing | None: the share sheet's compose window, or a read-only block after copying, shows the text | One panel on the same answer with the exact note, one action, and Back | Kept the panel. The note can carry echoed names and amounts, so the person should see it before it leaves, and the compose window's preview isn't checked on any phone [INFERENCE, med]. It is off the main path: the next step is already on screen. A real-phone try can remove it if it reads as a needless extra tap |
 | Which text goes in | `whatItIs`, `nextStep`, `moreSteps`, with vetted contacts allowed | `whatItIs` and `nextStep`, no contacts at all | Kept the shorter note. With no contacts allowed, the rule needs no allowlist |
-| Contact guard | Removes vetted numbers and hosts, then flags 5+ digit runs, schemes, `www.` and `name.tld` in any script; 12 of 12 cases, 0 of 20 saved answers flagged (`probes/share-guard.mjs`) | No allowlist; flags 3+ digit runs outside dollar amounts, so short codes like 7726 and 911 fail closed; 18 of 18 cases, 0 of 50 saved answers (`lead-probe.mjs`) | Independent agreement that a broad, fail-safe rule costs little on real answers |
-| Open call for Andres | The note shares the answer, not the message; a second explicit "Include the message" choice if helpers need it | Had "no new Andres-only decision" | Grafted into `extras.md` "Uncertainty and open calls" |
+| Contact guard | Removes vetted numbers and hosts, then flags 5+ digit runs, schemes, `www.` and `name.tld` in any script; 12 of 12 cases, 0 of 20 saved answers flagged (draft probe, not published) | No allowlist; flags 3+ digit runs outside dollar amounts, so short codes like 7726 and 911 fail closed; 18 of 18 cases, 0 of 50 saved answers (`lead-probe.mjs`) | Independent agreement that a broad, fail-safe rule costs little on real answers |
+| Open product call | The note shares the answer, not the message; a second explicit "Include the message" choice if helpers need it | Had "no new product decision" | Grafted into `extras.md` "Uncertainty and open calls" |
 | Below-cut items | Go to the README's "What we'd do next" | Didn't say | Grafted |
 | Browser-check call budget | Four real Gemini calls, stated | Unstated | Grafted: at most five fresh calls, none if P1 answers are reused |
-| KB edits | INDEX section listing `outcome.md` and `probes/`; vision.md "Open" replaced, pointing at `outcome.md` | None | Rewritten to point at `extras.md`; `outcome.md` and `probes/` are not listed |
+| KB edits | INDEX section listing the draft; vision.md "Open" replaced, pointing at the draft | None | Rewritten to point at `extras.md`; the draft is not listed |
 
-The draft's `probes/fallback-signs.mjs` reproduces B's printed patterns (6 of 12 scam fixtures, 0 of 3 legitimate, and B's three extra sentences). It agrees with the judge's rerun. Nothing in this outcome depends on it.
+The draft's warning-sign probe reproduces B's printed patterns (6 of 12 scam fixtures, 0 of 3 legitimate, and B's three extra sentences). It agrees with the judge's rerun. Nothing in this outcome depends on it.
 
 ## Verification
 

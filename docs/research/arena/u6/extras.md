@@ -8,7 +8,7 @@ Tags follow the brief: `[SRC]` KB claim, note or file; `[CODE]` source read, not
 
 ## Current submission status
 
-Andres cut E1 and E2 from this submission and started B13 on 2026-11-28. Both remain future work; neither is waiting on checks. The ranking and acceptance criteria below preserve U6's historical proposal. The trusted-person reminder already prompts a handoff. Demand for a separate share note is unvalidated, and it could forward an incorrect model verdict. Core quality comes first.
+E1 and E2 were cut from this submission on 2026-11-28, before B13. Both remain future work; neither is waiting on checks. The ranking and acceptance criteria below preserve U6's historical proposal. The trusted-person reminder already prompts a handoff. Demand for a separate share note is unvalidated, and it could forward an incorrect model verdict. Core quality comes first.
 
 
 ## Summary
@@ -176,4 +176,4 @@ These go to the README's "What we'd do next", each with its reason.
 - **Share and dialer behavior on real phones** is unchecked; U5 ran headless Chromium only [SRC] refinement README "Limits of this check". Both device checks gate shipping.
 - **The contact rule's false-positive rate** after the U5 build. Saved answers never tripped it, but the build changes the prompt (names out, wording checks). A higher rate makes notes thinner, not unsafe.
 - **The detector's patterns** belong to the U7 spec. `lead-probe.mjs` shows one rule that catches the judge's counterexamples; it is not proof of coverage.
-- No new Andres-only decision is needed to rank these. Release calls stay open in U7: personal data in pastes and regional availability (R03-F1, R03-F3, R03-Q3), D3 and D6.
+- No new product decision is needed to rank these. Release calls stay open in U7: personal data in pastes and regional availability (R03-F1, R03-F3, R03-Q3), D3 and D6.

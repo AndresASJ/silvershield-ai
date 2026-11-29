@@ -4,7 +4,7 @@ Production: `https://silvershield-ai.vercel.app`, deployment `dpl_HnKRSnT8KkA2M9
 
 ## Result
 
-G3 is met: P1 to P6 are VERIFIED on production. P7 and W are VERIFIED in the browser and fixture runs. The real-phone checks are NOT VERIFIED yet (Andres's phone), so B11 is not done and the extras gate stays shut.
+G3 is met: P1 to P6 are VERIFIED on production. P7 and W are VERIFIED in the browser and fixture runs. The real-phone checks are NOT VERIFIED yet (they need a physical phone), so B11 is not done and the extras gate stays shut.
 
 | Check | Verdict | Evidence |
 |---|---|---|
@@ -13,7 +13,7 @@ G3 is met: P1 to P6 are VERIFIED on production. P7 and W are VERIFIED in the bro
 | P7 axe, 9 screens x light and dark | VERIFIED, 0 violations | `production/results.json`; `production/p7/axe-*.png` |
 | P7 18 px floor, contrast, no sideways scroll at 390x844, 320x568, 320x568 with 200% text | VERIFIED (54) | `production/p7/layout-*.png` |
 | P7 keyboard: every control reached by Tab with a visible ring, 9 screens x 2 themes; arrows and Enter operate Screen colors, Next, Back, Skip this, Get guidance, Check another message | VERIFIED (19) | `production/p7/keyboard-*.png` |
-| Real phone: paste with the keyboard open, Get guidance reachable | NOT VERIFIED | waiting on Andres; `docs/checks/device/` |
+| Real phone: paste with the keyboard open, Get guidance reachable | NOT VERIFIED | pending; `docs/checks/device/` |
 | Real phone: teal brand and low-risk green look different | NOT VERIFIED | same |
 
 ## Full fixture run

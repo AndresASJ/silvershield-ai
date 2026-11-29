@@ -63,7 +63,7 @@ For every unit and every fork:
 3. Check the real artifact: the production URL, the harness output, the screenshot. Never a summary of it.
 4. Keep it if the check moved the right way; undo it if not. Log a row either way.
 
-A question we can answer by running something gets run, not debated or researched. Ask Andres only for a product or preference call that no run can settle.
+A question we can answer by running something gets run, not debated or researched. Escalate only a product or preference call that no run can settle.
 
 ## Evidence standard
 

@@ -10,9 +10,9 @@ Production: `https://silvershield-ai.vercel.app`, deployment `dpl_4271X336oPCXGY
 | Conditions (AND) | path equals `/api/guidance`; method equals `POST`. No header condition, so no exemption |
 | Action | rate limit, fixed window, 600 s, 30 requests, key `ip`, when exceeded `rate_limit` (429) |
 | Published | 2026-11-29T00:18:42Z, Vercel CLI 68.0.0 (`vercel firewall rules add` then `vercel firewall publish`) |
-| Plan | Hobby. Neither command showed a pricing step, a charge or an upgrade. The CLI's only prompts were "Create this rule?" and a publish confirmation whose single listed effect was "Makes 1 draft change live for silvershield-ai immediately." Andres approved the rule beforehand (journal row 146) |
+| Plan | Hobby. Neither command showed a pricing step, a charge or an upgrade. The CLI's only prompts were "Create this rule?" and a publish confirmation whose single listed effect was "Makes 1 draft change live for silvershield-ai immediately." The rule was approved before it was added |
 
-Exported config: `firewall-config-active.json` (`GET /v1/security/firewall/config/active`, version 1, `firewallEnabled: true`), `rules-export.json` (`vercel firewall rules list --json`), `rule-inspect.txt`, `firewall-status.txt`. CLI output: `rule-add.log`, `draft-diff.log`, `publish.log`.
+Exported config: `firewall-config-active.json` (`GET /v1/security/firewall/config/active`, version 1, `firewallEnabled: true`) and `rules-export.json` (`vercel firewall rules list --json`). The CLI transcripts (`rules add`, the draft diff, `publish`, `rules inspect` and firewall status) are kept locally and not published.
 
 No dashboard screenshot: the rule was made through the CLI, without a dashboard session. The JSON export is the record of the live config. The screenshots here are of the app.
 

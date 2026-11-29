@@ -20,7 +20,7 @@ Sources are saved under `docs/kb/vendors/sources/` (git-ignored). Account observ
 **R03-F3: Apps offered to users in the EEA, Switzerland or the UK may use only the paid tier. For developers located there, the paid data terms cover free use too. Whether that second rule applies to us is unconfirmed.**
 - Reasoning: two separate rules. (1) Use restrictions: "You may use only Paid Services when making API Clients available to users in the European Economic Area, Switzerland, or the United Kingdom." Second Look on the free tier must therefore be presented as a US demo, which matches its US-only reporting contacts (FTC, IC3, AARP, 7726). (2) "If you're in the European Economic Area, Switzerland, or the United Kingdom", the paid data-use terms apply to all Services, including unpaid quota. Rule (2) depends on where the developer is, and nothing collected in U4 establishes that. The ET deadline, US hosting regions and US accounts don't prove a location. If rule (2) applied, the data-use picture would be more private, not less. Assuming the unpaid terms is the conservative disclosure, so no claim in the README depends on the answer.
 - Evidence: [SRC] same terms, sections "Use Restrictions" and "Unpaid Services" (last paragraph). Accessed 2026-11-28.
-            [INFERENCE, low] the developer is outside the EEA, Switzerland and the UK. Not confirmed; Andres can state it in one line.
+            [INFERENCE, low] the developer is outside the EEA, Switzerland and the UK. Not confirmed here.
 - Revised 2026-11-28: the first version labeled US location [INFERENCE, high] from the ET deadline and US accounts. Neither establishes location.
 
 **R03-F4: The terms also bar apps aimed at, or likely used by, people under 18, and say Gemini is for developers' professional or business use.**
@@ -84,4 +84,4 @@ For D6:
 
 **R03-Q2: Which limit did the U3 arm-B 429s hit?** [INFERENCE, high] per-minute (R03-F10). Settles only if the server logs Google's quota metric on a 429; the logged error string (at most 300 characters) would likely show it.
 
-**R03-Q3: Is the developer located in the EEA, Switzerland or the UK?** Decides whether rule (2) of R03-F3 puts our free use under the paid data terms. Unconfirmed; Andres can answer in one line. The README already assumes the unpaid terms, the less private case, so no current claim changes with the answer.
+**R03-Q3: Is the developer located in the EEA, Switzerland or the UK?** Decides whether rule (2) of R03-F3 puts our free use under the paid data terms. Unconfirmed here. The README already assumes the unpaid terms, the less private case, so no current claim changes with the answer.

@@ -1,6 +1,6 @@
 # Real-phone checks (B11, plan section 9 item 3)
 
-Status: NOT VERIFIED. Waiting on Andres's phone. A browser replay never stands in for this.
+Status: NOT VERIFIED. Waiting on a physical phone. A browser replay never stands in for this.
 
 Budget: at most 2 fresh submissions. Send them only after the B11 full fixture run ended (2026-11-29T00:48:56Z).
 
