@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2026-11-29T06:16:32.879Z",
+  "repository": "AndresASJ/silvershield-ai",
+  "ownerType": "User",
+  "private": true,
+  "collaborators": [
+    "AndresASJ"
+  ],
+  "pendingInvitations": 0,
+  "readOnlyCollaboratorSupported": false,
+  "collaboratorAccess": "read and write",
+  "invitationSent": false,
+  "requiredAction": "Andres must provide the exact reviewer login and explicitly approve write-capable collaborator access, or choose another access arrangement.",
+  "evidence": {
+    "repositoryCommand": "gh api repos/AndresASJ/silvershield-ai",
+    "collaboratorsCommand": "gh api --paginate --slurp repos/AndresASJ/silvershield-ai/collaborators",
+    "invitationsCommand": "gh api --paginate --slurp repos/AndresASJ/silvershield-ai/invitations",
+    "primarySource": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/permission-levels-for-a-personal-account-repository",
+    "quote": "In a private repository, repository owners can only grant write access to collaborators. Collaborators can't have read-only access to repositories owned by a personal account."
+  }
+}

@@ -486,7 +486,7 @@ Rules: run fixtures sequentially with the default 5 s delay (12 a minute, under 
 Each step needs explicit approval first.
 
 - [ ] Reviewers get https://silvershield-ai.vercel.app, the public production URL. Never a per-deployment URL (R04-F5).
-- [ ] GitHub: Andres gives the reviewer's GitHub username; Andres invites it to `AndresASJ/silvershield-ai` with read access. The repo stays private unless Andres says otherwise.
+- [ ] GitHub: Andres gives the reviewer's GitHub username and explicitly approves the invitation. This private personal repository supports write-capable collaborators, not read-only access (KB-F38). No invitation is sent until Andres approves that permission or chooses another access arrangement. The repo stays private unless Andres says otherwise.
 - [ ] Vercel: Hobby has no team seats. If Andres wants vamsi to see more than the public URL, the options are approving one external access request or a Shareable Link (R04-F6). Each is an invitation and needs his OK.
 - [ ] The submission message goes from Andres.
 

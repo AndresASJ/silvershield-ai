@@ -12,7 +12,7 @@ Rules:
 
 | File | What it holds | Status |
 |---|---|---|
-| `key-facts.md` | Facts from the saved sources as claim blocks (KB-F1…): what SilverShield does and how it talks, elder-fraud numbers, verified reporting contacts; KB-F24–F35 added in U4 (Gemini terms and limits, Supabase, Vercel, FTC 2025 data, WCAG sizes, phone ownership); KB-F36–F37 added in U7 (Vercel WAF rate limiting, request headers); KB-F37 updated in B5 with the header spoof probe | started 2026-11-27; U4 additions 2026-11-28; U7 additions 2026-11-28; B5 update 2026-11-28 |
+| `key-facts.md` | Facts from the saved sources as claim blocks (KB-F1…): what SilverShield does and how it talks, elder-fraud numbers, verified reporting contacts; KB-F24–F35 added in U4 (Gemini terms and limits, Supabase, Vercel, FTC 2025 data, WCAG sizes, phone ownership); KB-F36–F37 added in U7 (Vercel WAF rate limiting, request headers); KB-F37 updated in B5 with the header spoof probe; KB-F38 added in B14 (private personal GitHub repositories cannot grant read-only collaborator access) | started 2026-11-27; U4/U7/B5 updates 2026-11-28; B14 access update 2026-11-29 |
 | `vision.md` | Who the app is for, how it must feel, what we won't build, how the helper is brought in | written 2026-11-27; helper section updated 2026-11-28 (U6) |
 | `users.md` | Who checks a message, how scams reach them, what they need from the screen, evidence for each onboarding field | written 2026-11-28 (U4, from R00–R02) |
 | `voice.md` | How the app talks: rules, words to use and avoid, sample sentences, privacy line | written 2026-11-28 (U4, from KB-F1–F6 and R00–R03) |
@@ -136,3 +136,9 @@ Added in U7, accessed 2026-11-28:
 | `vercel-waf-custom-rules.md` | https://vercel.com/docs/vercel-firewall/vercel-waf/custom-rules | Custom rules; `vercel.json` supports only challenge and deny |
 | `vercel-waf-rule-configuration.md` | https://vercel.com/docs/vercel-firewall/vercel-waf/rule-configuration | Rule parameters and operators, including header "Does not exist" |
 | `vercel-request-headers.md` | https://vercel.com/docs/headers/request-headers | `x-forwarded-for` overwritten against spoofing; `x-vercel-ip-country` |
+
+Added in B14, accessed 2026-11-29:
+
+| File | URL | Covers |
+|---|---|---|
+| `github-personal-repository-permissions.md` | https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/permission-levels-for-a-personal-account-repository | Private personal repositories grant collaborators read and write access; read-only collaborator access is unavailable |

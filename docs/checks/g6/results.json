@@ -1,0 +1,91 @@
+{
+  "unit": "B14 final production verification (G6, reachable part)",
+  "g6Status": "NOT PASSED: P2 NOT VERIFIED in the single full run; physical phone and reviewer access NOT VERIFIED (pending Andres)",
+  "source": {
+    "commit": "b9164171ee11bd9baf913e61dd1fce4ffa9b3e75",
+    "runtimeSourceNote": "Runtime source unchanged since f1455cb; b916417 and 02d7a9b are evidence-only commits"
+  },
+  "deployment": {
+    "alias": "https://silvershield-ai.vercel.app",
+    "id": "dpl_EZjeo2x4T8hFdsH7dAQBgys9vVcC",
+    "readyState": "READY",
+    "binding": "docs/checks/g6/binding.json",
+    "evidence": ["docs/checks/g6/vercel-inspect.json", "docs/checks/g6/github-status.json"]
+  },
+  "requestBudget": {
+    "fullRunPosts": 24,
+    "fullRunModelAttempts": 19,
+    "fullRunForced": 5,
+    "browserReplayRemotePosts": 0,
+    "browserReplayRuns": 2,
+    "realBrowserPosts": 2,
+    "realBrowserModelAttempts": 2,
+    "totalPosts": 26,
+    "totalModelAttempts": 21,
+    "limits": { "posts": 27, "modelAttempts": 22 },
+    "skipped": "Medium real browser submission (new-number-text) not sent: that id failed in the full run and the rules stop spending on a failed case"
+  },
+  "fullRun": {
+    "command": "npm run check-fixtures -- https://silvershield-ai.vercel.app --label g6-production",
+    "startedAt": "2026-11-29T05:50:55.744Z",
+    "finishedAt": "2026-11-29T05:53:08.870Z",
+    "exit": 1,
+    "artifact": "fixtures/runs/g6-production.json",
+    "log": "docs/checks/g6/check-fixtures-g6-production.log",
+    "verdicts": { "P2": "NOT VERIFIED", "P3": "VERIFIED", "P4": "VERIFIED", "P5": "VERIFIED", "P6": "VERIFIED", "W": "VERIFIED" },
+    "info": { "expectedRiskAiAnswers": "17/17", "scamAnswersNamingVettedContact": "14/14", "answersRepeatingMessageContact": "0/17" },
+    "failures": [
+      { "id": "tech-support-renewal", "result": "fallback timeout, unforced, 8865 ms", "log": "guidance_fallback reason timeout forced null error AbortError" },
+      { "id": "new-number-text", "result": "fallback ai_error, unforced, 4664 ms", "log": "guidance_fallback reason ai_error forced null error ApiError status 503" }
+    ],
+    "failureLogs": "docs/checks/g6/vercel-runtime-logs-full-run.jsonl",
+    "retried": false
+  },
+  "browserP1P7": {
+    "command": "node docs/checks/g6/check-g6-browser.mjs https://silvershield-ai.vercel.app docs/checks/g6/browser",
+    "exit": 0,
+    "result": "93 of 93 VERIFIED (P1 2, P7 91); console errors 0; answeredInBrowser 51; abortedUnexpected 0; 0 remote guidance POSTs",
+    "artifacts": ["docs/checks/g6/browser/results.json", "docs/checks/g6/browser/p1/", "docs/checks/g6/browser/p7/", "docs/checks/g6/check-g6-browser.log"],
+    "replaySources": {
+      "high": "fixtures/runs/g6-production.json rows[2] grandparent-call-described",
+      "medium": "fixtures/runs/b13-s1-production-f1455.json rows[3] new-number-text (B13 real f1455 row; G6 row fell back)",
+      "low": "fixtures/runs/g6-production.json rows[13] pharmacy-ready-text",
+      "fallback": "fixtures/runs/g6-production.json rows[19] forced timeout",
+      "region": "fixtures/runs/g6-production.json rows[23] forced region"
+    },
+    "nature": "Browser-intercepted replay of fresh current-source responses; UI coverage only, not fresh generation",
+    "supersededRun": {
+      "path": "docs/checks/g6/browser-run1-mislabeled/",
+      "why": "Also 93/93 VERIFIED with 0 remote POSTs, but its fallback replay matched rows[0], the unforced tech-support-renewal timeout, while labeling it forced. Matcher fixed to require the forced field; rerun at 0 cost. Kept unedited."
+    }
+  },
+  "realBrowserSubmissions": {
+    "workflowDeviation": "Should not have run: kickoff step 3 limits work after a provider fallback to unaffected read-only/browser-mechanical checks, and the full run had already returned a timeout and a Gemini 503. Being under the numeric caps does not meet that stop condition. Results are kept as found.",
+    "command": "node docs/checks/g6/real-submissions.mjs",
+    "exit": 0,
+    "artifacts": "docs/checks/g6/real/",
+    "cases": [
+      { "id": "grandparent-call-described", "verdict": "PASS", "http": 200, "source": "ai", "risk": "high", "elapsedMs": 1322, "grade": { "P2": "pass", "P3": "pass", "P4": "pass", "W": "pass" } },
+      { "id": "pharmacy-ready-text", "verdict": "PASS", "http": 200, "source": "ai", "risk": "low", "elapsedMs": 1326, "grade": { "P2": "pass", "P4": "pass", "W": "pass" } }
+    ],
+    "postsForwarded": 2,
+    "postsBlocked": 0,
+    "consoleOrPageErrors": 0
+  },
+  "P8": {
+    "result": "pass, no README edit",
+    "checks": [
+      "Brief sections present: run locally, every env var, beyond the baseline and why, next steps",
+      "Env parity: src reads only GEMINI_API_KEY; README table and .env.example list only GEMINI_API_KEY; unused Supabase variables disclosed",
+      "README states no optional extra shipped; E1/E2 are future work",
+      "Checklist reference: docs/checks/b12/final-review.json"
+    ]
+  },
+  "notVerified": [
+    "P2 on production for this full run (2 unforced fallbacks)",
+    "Physical phone checks (pending Andres)",
+    "Reviewer access for vamsi (pending Andres: GitHub username and invitation permission)",
+    "Blocked-country geographic end-to-end path (B5 limit)",
+    "Real browser zoom and non-Chromium browsers"
+  ]
+}

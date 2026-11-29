@@ -1,0 +1,14 @@
+{
+  "checkedAt": "2026-11-29T05:50:55Z",
+  "result": "passed",
+  "sourceCommit": "b9164171ee11bd9baf913e61dd1fce4ffa9b3e75",
+  "productionAlias": "https://silvershield-ai.vercel.app",
+  "deploymentId": "dpl_EZjeo2x4T8hFdsH7dAQBgys9vVcC",
+  "readyState": "READY",
+  "githubVercelStatusTarget": "https://vercel.com/asj17/silvershield-ai/EZjeo2x4T8hFdsH7dAQBgys9vVcC",
+  "commands": [
+    "vercel inspect https://silvershield-ai.vercel.app --json",
+    "gh api repos/AndresASJ/silvershield-ai/commits/b9164171ee11bd9baf913e61dd1fce4ffa9b3e75/status"
+  ],
+  "method": "Alias resolves to Ready production deployment; the commit-specific GitHub Vercel status for HEAD targets the same deployment id. CLI inspect exposes no source SHA."
+}

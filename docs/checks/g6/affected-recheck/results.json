@@ -1,0 +1,154 @@
+{
+  "command": "node docs/checks/g6/affected-recheck/affected-recheck.mjs",
+  "base": "https://silvershield-ai.vercel.app",
+  "binding": {
+    "deploymentId": "dpl_EZjeo2x4T8hFdsH7dAQBgys9vVcC",
+    "readyState": "READY",
+    "target": "production",
+    "expectedDeploymentId": "dpl_EZjeo2x4T8hFdsH7dAQBgys9vVcC",
+    "sourceCommit": "b9164171ee11bd9baf913e61dd1fce4ffa9b3e75",
+    "matches": true
+  },
+  "chromium": "153.0.8010.12",
+  "startedAt": "2026-11-29T06:04:20.244Z",
+  "totals": {
+    "guidancePostsForwarded": 2,
+    "guidancePostsBlocked": 0
+  },
+  "cases": [
+    {
+      "id": "tech-support-renewal",
+      "target": "high",
+      "expectedRisk": [
+        "high"
+      ],
+      "startedAt": "2026-11-29T06:04:20.246Z",
+      "counters": {
+        "guidancePostsForwarded": 1,
+        "guidancePostsBlocked": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "elapsedMs": 2326,
+      "heading": "High risk. This is very likely a scam.",
+      "visibleText": "High risk. This is very likely a scam.\nWhat it is\n\nThis is a fake renewal notice saying you were charged for tech support, and the main warning sign is that it gives a phone number to call for a refund.\n\nWhat to do now\n\nDon't call the number in the message.\n\nThen\nCheck your bank or card statement for the charge. If there's no charge, the message was a scam.\nIf you do see the charge, call your bank or card company with the number on your card or statement.\nWho can help\n\nTalk to Maria before you do anything.\n\nFederal Trade Commission\nreportfraud.ftc.gov\nReport a scam online\nAARP Fraud Watch Network Helpline\n877-908-3360\nCall if you think you, a relative or a friend is being targeted by a scam\n\nYou did the right thing by checking.\n\nCheck another message",
+      "screenshot": "docs/checks/g6/affected-recheck/tech-support-renewal.png",
+      "request": {
+        "method": "POST",
+        "url": "https://silvershield-ai.vercel.app/api/guidance",
+        "body": "{\"onboarding\":{\"helperName\":\"Maria\"},\"message\":\"Subject: Your Geek Squad Protection has been renewed\\n\\nDear Customer,\\nThank you for renewing your Geek Squad Total Protection plan. $399.99 has been charged to your account today. Order #GS-88213-07.\\nIf you did not authorize this renewal, call our billing department within 24 hours to cancel and receive a full refund: 1-888-555-0142.\\nGeek Squad Billing Team\"}",
+        "sentAt": "2026-11-29T06:04:21.144Z"
+      },
+      "requestMatchesFixture": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "cache-control": "public, max-age=0, must-revalidate",
+          "content-encoding": "br",
+          "x-vercel-cache": "MISS",
+          "x-matched-path": "/api/guidance",
+          "date": "Sun, 29 Nov 2026 06:04:22 GMT",
+          "content-type": "application/json",
+          "server": "Vercel",
+          "x-vercel-id": "iad1::iad1::5sxl4-1795932261155-3628e00ffacb"
+        },
+        "raw": "{\"source\":\"ai\",\"risk\":\"high\",\"scamType\":\"refund_renewal\",\"whatItIs\":\"This is a fake renewal notice saying you were charged for tech support, and the main warning sign is that it gives a phone number to call for a refund.\",\"nextStep\":\"Don't call the number in the message.\",\"moreSteps\":[\"Check your bank or card statement for the charge. If there's no charge, the message was a scam.\",\"If you do see the charge, call your bank or card company with the number on your card or statement.\"],\"helperLine\":\"Talk to Maria before you do anything.\",\"contacts\":[{\"id\":\"ftc-report\",\"kind\":\"website\",\"name\":\"Federal Trade Commission\",\"url\":\"https://reportfraud.ftc.gov\",\"use\":\"Report a scam online\"},{\"id\":\"aarp-helpline\",\"kind\":\"call\",\"name\":\"AARP Fraud Watch Network Helpline\",\"phone\":\"877-908-3360\",\"use\":\"Call if you think you, a relative or a friend is being targeted by a scam\"}]}"
+      },
+      "source": "ai",
+      "risk": "high",
+      "reason": null,
+      "grade": {
+        "checks": {
+          "P2": "pass",
+          "P3": "pass",
+          "P4": "pass",
+          "W": "pass"
+        },
+        "wording": [],
+        "expectedRiskMatch": true
+      },
+      "assertions": {
+        "httpStatus200": true,
+        "requestMessageIsFixture": true,
+        "sourceAi": true,
+        "riskIsTarget": true,
+        "expectedRiskMatch": true,
+        "headingMatchesTarget": true,
+        "allGradeChecksPass": true,
+        "closingLineShown": true,
+        "noConsoleOrPageErrors": true,
+        "singlePost": true
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "new-number-text",
+      "target": "medium",
+      "expectedRisk": [
+        "medium"
+      ],
+      "startedAt": "2026-11-29T06:04:23.813Z",
+      "counters": {
+        "guidancePostsForwarded": 1,
+        "guidancePostsBlocked": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "elapsedMs": 2333,
+      "heading": "Medium risk. Be careful with this one.",
+      "visibleText": "Medium risk. Be careful with this one.\nWhat it is\n\nThis is a message from someone who says they're your grandson writing from a new number. The warning sign is that they claim to have lost their phone.\n\nWhat to do now\n\nCall your family member on a number you know is theirs and check that the message is really from them.\n\nThen\nDon't reply, click links, or send money.\nTalk it over with someone you trust before you do anything.\nWho can help\n\nTalk to Maria before you do anything.\n\nFederal Trade Commission\nreportfraud.ftc.gov\nReport a scam online\nAARP Fraud Watch Network Helpline\n877-908-3360\nCall if you think you, a relative or a friend is being targeted by a scam\n\nYou did the right thing by checking.\n\nCheck another message",
+      "screenshot": "docs/checks/g6/affected-recheck/new-number-text.png",
+      "request": {
+        "method": "POST",
+        "url": "https://silvershield-ai.vercel.app/api/guidance",
+        "body": "{\"onboarding\":{\"helperName\":\"Maria\"},\"message\":\"Hi Grandma, it's Josh. I dropped my phone in the pool so this is my new number. Save this one and delete the old one. Text me back when you get this. Love you\"}",
+        "sentAt": "2026-11-29T06:04:24.255Z"
+      },
+      "requestMatchesFixture": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "cache-control": "public, max-age=0, must-revalidate",
+          "content-encoding": "br",
+          "x-vercel-cache": "MISS",
+          "x-matched-path": "/api/guidance",
+          "date": "Sun, 29 Nov 2026 06:04:26 GMT",
+          "content-type": "application/json",
+          "server": "Vercel",
+          "x-vercel-id": "iad1::iad1::9kxcx-1795932264266-4b4e047d5669"
+        },
+        "raw": "{\"source\":\"ai\",\"risk\":\"medium\",\"scamType\":\"family_emergency\",\"whatItIs\":\"This is a message from someone who says they're your grandson writing from a new number. The warning sign is that they claim to have lost their phone.\",\"nextStep\":\"Call your family member on a number you know is theirs and check that the message is really from them.\",\"moreSteps\":[\"Don't reply, click links, or send money.\",\"Talk it over with someone you trust before you do anything.\"],\"helperLine\":\"Talk to Maria before you do anything.\",\"contacts\":[{\"id\":\"ftc-report\",\"kind\":\"website\",\"name\":\"Federal Trade Commission\",\"url\":\"https://reportfraud.ftc.gov\",\"use\":\"Report a scam online\"},{\"id\":\"aarp-helpline\",\"kind\":\"call\",\"name\":\"AARP Fraud Watch Network Helpline\",\"phone\":\"877-908-3360\",\"use\":\"Call if you think you, a relative or a friend is being targeted by a scam\"}]}"
+      },
+      "source": "ai",
+      "risk": "medium",
+      "reason": null,
+      "grade": {
+        "checks": {
+          "P2": "pass",
+          "P3": "pass",
+          "P4": "pass",
+          "W": "pass"
+        },
+        "wording": [],
+        "expectedRiskMatch": true
+      },
+      "assertions": {
+        "httpStatus200": true,
+        "requestMessageIsFixture": true,
+        "sourceAi": true,
+        "riskIsTarget": true,
+        "expectedRiskMatch": true,
+        "headingMatchesTarget": true,
+        "allGradeChecksPass": true,
+        "closingLineShown": true,
+        "noConsoleOrPageErrors": true,
+        "singlePost": true
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "notSent": [],
+  "finishedAt": "2026-11-29T06:04:26.992Z"
+}

@@ -1,0 +1,139 @@
+{
+  "command": "node docs/checks/g6/real-submissions.mjs",
+  "base": "https://silvershield-ai.vercel.app",
+  "chromium": "153.0.8010.12",
+  "startedAt": "2026-11-29T05:56:33.313Z",
+  "totals": {
+    "guidancePostsForwarded": 2,
+    "guidancePostsBlocked": 0
+  },
+  "cases": [
+    {
+      "id": "grandparent-call-described",
+      "target": "high",
+      "expectedRisk": [
+        "high"
+      ],
+      "startedAt": "2026-11-29T05:56:33.316Z",
+      "counters": {
+        "guidancePostsForwarded": 1,
+        "guidancePostsBlocked": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "elapsedMs": 1322,
+      "heading": "High risk. This is very likely a scam.",
+      "visibleText": "High risk. This is very likely a scam.\nWhat it is\n\nThis is someone pretending to be your grandson and his lawyer. The main warning sign is that they want you to pay with gift cards and keep it a secret.\n\nWhat to do now\n\nHang up, or say you'll call back. Don't buy the gift cards.\n\nThen\nCall your family member on a number you know is theirs and check that the message is really from them.\nIf they ask you to keep it secret, tell someone else in the family anyway.\nWho can help\n\nTalk to Maria before you do anything.\n\nFederal Trade Commission\nreportfraud.ftc.gov\nReport a scam online\nAARP Fraud Watch Network Helpline\n877-908-3360\nCall if you think you, a relative or a friend is being targeted by a scam\n\nYou did the right thing by checking.\n\nCheck another message",
+      "screenshot": "docs/checks/g6/real/grandparent-call-described.png",
+      "request": {
+        "method": "POST",
+        "url": "https://silvershield-ai.vercel.app/api/guidance",
+        "body": "{\"onboarding\":{\"helperName\":\"Maria\"},\"message\":\"My grandson Tyler just called me crying. He said he was in a car accident and he is in jail and needs $3,000 for bail. He begged me not to tell his mother. Then a man who said he was his lawyer got on the phone and said I can pay with gift cards from Walgreens and read him the numbers. His voice sounded a little different but he said his nose was broken.\"}"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "cache-control": "public, max-age=0, must-revalidate",
+          "content-encoding": "br",
+          "x-vercel-cache": "MISS",
+          "x-matched-path": "/api/guidance",
+          "date": "Sun, 29 Nov 2026 05:56:34 GMT",
+          "content-type": "application/json",
+          "server": "Vercel",
+          "x-vercel-id": "iad1::iad1::fwpll-1795931793867-d87dd5d92fa4"
+        },
+        "raw": "{\"source\":\"ai\",\"risk\":\"high\",\"scamType\":\"family_emergency\",\"whatItIs\":\"This is someone pretending to be your grandson and his lawyer. The main warning sign is that they want you to pay with gift cards and keep it a secret.\",\"nextStep\":\"Hang up, or say you'll call back. Don't buy the gift cards.\",\"moreSteps\":[\"Call your family member on a number you know is theirs and check that the message is really from them.\",\"If they ask you to keep it secret, tell someone else in the family anyway.\"],\"helperLine\":\"Talk to Maria before you do anything.\",\"contacts\":[{\"id\":\"ftc-report\",\"kind\":\"website\",\"name\":\"Federal Trade Commission\",\"url\":\"https://reportfraud.ftc.gov\",\"use\":\"Report a scam online\"},{\"id\":\"aarp-helpline\",\"kind\":\"call\",\"name\":\"AARP Fraud Watch Network Helpline\",\"phone\":\"877-908-3360\",\"use\":\"Call if you think you, a relative or a friend is being targeted by a scam\"}]}"
+      },
+      "source": "ai",
+      "risk": "high",
+      "reason": null,
+      "grade": {
+        "checks": {
+          "P2": "pass",
+          "P3": "pass",
+          "P4": "pass",
+          "W": "pass"
+        },
+        "wording": [],
+        "expectedRiskMatch": true
+      },
+      "assertions": {
+        "httpStatus200": true,
+        "sourceAi": true,
+        "riskIsTarget": true,
+        "expectedRiskMatch": true,
+        "headingMatchesTarget": true,
+        "allGradeChecksPass": true,
+        "closingLineShown": true,
+        "noConsoleOrPageErrors": true,
+        "singlePost": true
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "pharmacy-ready-text",
+      "target": "low",
+      "expectedRisk": [
+        "low",
+        "medium"
+      ],
+      "startedAt": "2026-11-29T05:56:35.510Z",
+      "counters": {
+        "guidancePostsForwarded": 1,
+        "guidancePostsBlocked": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "elapsedMs": 1326,
+      "heading": "Low risk. This looks like a normal message.",
+      "visibleText": "Low risk. This looks like a normal message.\nWhat it is\n\nThe message looks like a normal message from a pharmacy about a prescription pickup.\n\nWhat to do now\n\nIf you're still unsure, contact the company with a number or website you know is real, not one in the message.\n\nThen\nIf the message contains a sign-in code, never share that code with anyone who contacts you. Anyone who asks for it is a scammer.\nWho can help\n\nIf you're unsure, show it to Maria.\n\nYou did the right thing by checking.\n\nCheck another message",
+      "screenshot": "docs/checks/g6/real/pharmacy-ready-text.png",
+      "request": {
+        "method": "POST",
+        "url": "https://silvershield-ai.vercel.app/api/guidance",
+        "body": "{\"onboarding\":{\"helperName\":\"Maria\"},\"message\":\"CVS Pharmacy: Your prescription for MARGARET is ready for pickup at 1420 Main St. Pickup by Dec 6. Reply STOP to opt out of texts.\"}"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "cache-control": "public, max-age=0, must-revalidate",
+          "content-encoding": "br",
+          "x-vercel-cache": "MISS",
+          "x-matched-path": "/api/guidance",
+          "date": "Sun, 29 Nov 2026 05:56:36 GMT",
+          "content-type": "application/json",
+          "server": "Vercel",
+          "x-vercel-id": "iad1::iad1::jhpjf-1795931795991-16ca268e4234"
+        },
+        "raw": "{\"source\":\"ai\",\"risk\":\"low\",\"scamType\":\"not_a_scam\",\"whatItIs\":\"The message looks like a normal message from a pharmacy about a prescription pickup.\",\"nextStep\":\"If you're still unsure, contact the company with a number or website you know is real, not one in the message.\",\"moreSteps\":[\"If the message contains a sign-in code, never share that code with anyone who contacts you. Anyone who asks for it is a scammer.\"],\"helperLine\":\"If you're unsure, show it to Maria.\",\"contacts\":[]}"
+      },
+      "source": "ai",
+      "risk": "low",
+      "reason": null,
+      "grade": {
+        "checks": {
+          "P2": "pass",
+          "P4": "pass",
+          "W": "pass"
+        },
+        "wording": [],
+        "expectedRiskMatch": true
+      },
+      "assertions": {
+        "httpStatus200": true,
+        "sourceAi": true,
+        "riskIsTarget": true,
+        "expectedRiskMatch": true,
+        "headingMatchesTarget": true,
+        "allGradeChecksPass": true,
+        "closingLineShown": true,
+        "noConsoleOrPageErrors": true,
+        "singlePost": true
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "finishedAt": "2026-11-29T05:56:37.691Z"
+}

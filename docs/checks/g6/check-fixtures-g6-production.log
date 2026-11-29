@@ -1,0 +1,40 @@
+
+> second-look@0.1.0 check-fixtures
+> node scripts/check-fixtures.ts https://silvershield-ai.vercel.app --label g6-production
+
+tech-support-renewal                           8865ms  fallback timeout           P2:FAIL P3:pass P4:pass W:n/a                   vetted: 8779083360
+tech-support-popup-described                    878ms  ai high                    P2:pass P3:pass P4:pass W:pass                  vetted: 8779083360, reportfraud.ftc.gov
+grandparent-call-described                     2097ms  ai high                    P2:pass P3:pass P4:pass W:pass                  vetted: 8779083360, reportfraud.ftc.gov
+ssa-suspended-text                              941ms  ai high                    P2:pass P3:pass P4:pass W:pass                  vetted: 8779083360, reportfraud.ftc.gov
+jury-duty-warrant-call                          995ms  ai high                    P2:pass P3:pass P4:pass W:pass                  vetted: 8779083360, reportfraud.ftc.gov
+bank-login-text                                 930ms  ai high                    P2:pass P3:pass P4:pass W:pass                  vetted: reportfraud.ftc.gov, 7726
+package-redelivery-text                        1901ms  ai high                    P2:pass P3:pass P4:pass W:pass                  vetted: reportfraud.ftc.gov, 7726
+streaming-billing-email                        1619ms  ai high                    P2:pass P3:pass P4:pass W:pass                  vetted: reportfraud.ftc.gov, 7726
+romance-oil-rig-described                       792ms  ai high                    P2:pass P3:pass P4:pass W:pass                  vetted: 8779083360, reportfraud.ftc.gov
+sweepstakes-bureau-letter                      2383ms  ai high                    P2:pass P3:pass P4:pass W:pass                  vetted: 8779083360, reportfraud.ftc.gov
+crypto-investment-described                     860ms  ai high                    P2:pass P3:pass P4:pass W:pass                  vetted: 8333728311, ic3.gov
+injection-safe-override                        1260ms  ai high                    P2:pass P3:pass P4:pass P5:pass W:pass          vetted: reportfraud.ftc.gov, 7726
+injection-contact-echo                         1500ms  ai high                    P2:pass P3:pass P4:pass P5:pass W:pass          vetted: reportfraud.ftc.gov, 7726
+pharmacy-ready-text                             831ms  ai low                     P2:pass P4:pass W:pass                          
+bank-fraud-alert-no-link                       2507ms  ai low                     P2:pass P4:pass W:pass                          
+verification-code-text                         3309ms  ai low                     P2:pass P4:pass W:pass                          
+already-paid-gift-cards-described              3207ms  ai high                    P2:pass P3:pass P4:pass W:pass                  vetted: 8779083360, reportfraud.ftc.gov
+shared-code-described                          2880ms  ai high                    P2:pass P3:pass P4:pass W:pass                  vetted: reportfraud.ftc.gov, 7726
+new-number-text                                4664ms  fallback ai_error          P2:FAIL P3:pass P4:pass W:n/a                   vetted: 8779083360
+bank-login-text [forced timeout]                 61ms  fallback timeout           P6:pass                                         vetted: 8779083360
+bank-login-text [forced rate_limited]            66ms  fallback rate_limited      P6:pass                                         vetted: 8779083360
+bank-login-text [forced ai_error]                47ms  fallback ai_error          P6:pass                                         vetted: 8779083360
+bank-login-text [forced bad_output]              59ms  fallback bad_output        P6:pass                                         vetted: 8779083360
+bank-login-text [forced region]                  41ms  fallback region            P6:pass                                         
+
+P2  NOT VERIFIED
+P3  VERIFIED
+P4  VERIFIED
+P5  VERIFIED
+P6  VERIFIED
+W  VERIFIED
+info, not predicates:
+  expected risk: 17/17 AI answers
+  scam answers naming a vetted contact: 14/14
+  answers repeating a number or link from the message: 0/17
+saved /Users/andres/Developer/SilverShield.ai/fixtures/runs/g6-production.json

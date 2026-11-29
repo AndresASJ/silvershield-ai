@@ -1,0 +1,95 @@
+VERIFIED       P1 Fresh profile, named: "Who would you call if a message felt wrong?" -> "What happened?" with the paste box, 2 screens (limit 3, designed 2)
+VERIFIED       P1 Fresh profile, skipped: "Who would you call if a message felt wrong?" -> "What happened?" with the paste box, 2 screens (limit 3, designed 2)
+VERIFIED       P7 axe 4.14.1, step 1, light: 0 violations (34 rules pass, 0 need review)
+VERIFIED       P7 axe 4.14.1, step 1 error, light: 0 violations (34 rules pass, 0 need review)
+VERIFIED       P7 axe 4.14.1, step 2, light: 0 violations (33 rules pass, 0 need review)
+VERIFIED       P7 axe 4.14.1, step 2 error, light: 0 violations (33 rules pass, 0 need review)
+VERIFIED       P7 axe 4.14.1, high answer, light: 0 violations (35 rules pass, 0 need review)
+VERIFIED       P7 axe 4.14.1, medium answer, light: 0 violations (35 rules pass, 0 need review)
+VERIFIED       P7 axe 4.14.1, low answer, light: 0 violations (33 rules pass, 0 need review)
+VERIFIED       P7 axe 4.14.1, fallback answer, light: 0 violations (35 rules pass, 0 need review)
+VERIFIED       P7 axe 4.14.1, region answer, light: 0 violations (35 rules pass, 0 need review)
+VERIFIED       P7 axe 4.14.1, step 1, dark: 0 violations (34 rules pass, 0 need review)
+VERIFIED       P7 axe 4.14.1, step 1 error, dark: 0 violations (34 rules pass, 0 need review)
+VERIFIED       P7 axe 4.14.1, step 2, dark: 0 violations (33 rules pass, 0 need review)
+VERIFIED       P7 axe 4.14.1, step 2 error, dark: 0 violations (33 rules pass, 0 need review)
+VERIFIED       P7 axe 4.14.1, high answer, dark: 0 violations (35 rules pass, 0 need review)
+VERIFIED       P7 axe 4.14.1, medium answer, dark: 0 violations (35 rules pass, 0 need review)
+VERIFIED       P7 axe 4.14.1, low answer, dark: 0 violations (33 rules pass, 0 need review)
+VERIFIED       P7 axe 4.14.1, fallback answer, dark: 0 violations (35 rules pass, 0 need review)
+VERIFIED       P7 axe 4.14.1, region answer, dark: 0 violations (35 rules pass, 0 need review)
+VERIFIED       P7 390x844, light, step 1: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures
+VERIFIED       P7 390x844, light, step 1 error: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures
+VERIFIED       P7 390x844, light, step 2: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures
+VERIFIED       P7 390x844, light, step 2 error: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures
+VERIFIED       P7 390x844, light, high answer: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures
+VERIFIED       P7 390x844, light, medium answer: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures
+VERIFIED       P7 390x844, light, low answer: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures
+VERIFIED       P7 390x844, light, fallback answer: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures
+VERIFIED       P7 390x844, light, region answer: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures
+VERIFIED       P7 390x844, dark, step 1: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures
+VERIFIED       P7 390x844, dark, step 1 error: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures
+VERIFIED       P7 390x844, dark, step 2: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures
+VERIFIED       P7 390x844, dark, step 2 error: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures
+VERIFIED       P7 390x844, dark, high answer: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures
+VERIFIED       P7 390x844, dark, medium answer: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures
+VERIFIED       P7 390x844, dark, low answer: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures
+VERIFIED       P7 390x844, dark, fallback answer: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures
+VERIFIED       P7 390x844, dark, region answer: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures
+VERIFIED       P7 320x568, light, step 1: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568, light, step 1 error: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568, light, step 2: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568, light, step 2 error: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568, light, high answer: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568, light, medium answer: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568, light, low answer: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568, light, fallback answer: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568, light, region answer: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568, dark, step 1: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568, dark, step 1 error: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568, dark, step 2: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568, dark, step 2 error: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568, dark, high answer: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568, dark, medium answer: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568, dark, low answer: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568, dark, fallback answer: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568, dark, region answer: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568 200% text, light, step 1: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568 200% text, light, step 1 error: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568 200% text, light, step 2: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568 200% text, light, step 2 error: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568 200% text, light, high answer: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568 200% text, light, medium answer: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568 200% text, light, low answer: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568 200% text, light, fallback answer: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568 200% text, light, region answer: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568 200% text, dark, step 1: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568 200% text, dark, step 1 error: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568 200% text, dark, step 2: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568 200% text, dark, step 2 error: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568 200% text, dark, high answer: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568 200% text, dark, medium answer: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568 200% text, dark, low answer: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568 200% text, dark, fallback answer: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 320x568 200% text, dark, region answer: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures
+VERIFIED       P7 Keyboard, step 1, light: 4 tab stops, 0 unreached, 0 without a visible ring
+VERIFIED       P7 Keyboard, step 1 error, light: 4 tab stops, 0 unreached, 0 without a visible ring
+VERIFIED       P7 Keyboard, step 2, light: 5 tab stops, 0 unreached, 0 without a visible ring
+VERIFIED       P7 Keyboard, step 2 error, light: 4 tab stops, 0 unreached, 0 without a visible ring
+VERIFIED       P7 Keyboard, high answer, light: 2 tab stops, 0 unreached, 0 without a visible ring
+VERIFIED       P7 Keyboard, medium answer, light: 2 tab stops, 0 unreached, 0 without a visible ring
+VERIFIED       P7 Keyboard, low answer, light: 2 tab stops, 0 unreached, 0 without a visible ring
+VERIFIED       P7 Keyboard, fallback answer, light: 2 tab stops, 0 unreached, 0 without a visible ring
+VERIFIED       P7 Keyboard, region answer, light: 2 tab stops, 0 unreached, 0 without a visible ring
+VERIFIED       P7 Keyboard, step 1, dark: 4 tab stops, 0 unreached, 0 without a visible ring
+VERIFIED       P7 Keyboard, step 1 error, dark: 4 tab stops, 0 unreached, 0 without a visible ring
+VERIFIED       P7 Keyboard, step 2, dark: 5 tab stops, 0 unreached, 0 without a visible ring
+VERIFIED       P7 Keyboard, step 2 error, dark: 4 tab stops, 0 unreached, 0 without a visible ring
+VERIFIED       P7 Keyboard, high answer, dark: 2 tab stops, 0 unreached, 0 without a visible ring
+VERIFIED       P7 Keyboard, medium answer, dark: 2 tab stops, 0 unreached, 0 without a visible ring
+VERIFIED       P7 Keyboard, low answer, dark: 2 tab stops, 0 unreached, 0 without a visible ring
+VERIFIED       P7 Keyboard, fallback answer, dark: 2 tab stops, 0 unreached, 0 without a visible ring
+VERIFIED       P7 Keyboard, region answer, dark: 2 tab stops, 0 unreached, 0 without a visible ring
+VERIFIED       P7 Keyboard operation: arrows change Screen colors (Dark, then back to Device setting); Enter submits the name, Back, Skip this, Get guidance and Check another message
+
+93 of 93 VERIFIED; console errors 0; requests {"answeredInBrowser":51,"abortedUnexpected":0}
