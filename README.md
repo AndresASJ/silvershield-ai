@@ -49,6 +49,21 @@ What happens to a message today:
 
 Gemini limits are per Google Cloud project and shared by every visitor and every test run. On 2026-11-28 AI Studio showed this project's free-tier limits for `gemini-3.5-flash-lite` as 15 requests a minute and 500 a day (the daily count resets at midnight Pacific). Google says limits can change and aren't guaranteed. When a limit is hit, the person gets the safe fallback advice. Notes and sources: `docs/research/notes/r03-gemini-terms-and-limits.md`.
 
+### Rate limit per IP
+
+There's no sign-in, so the only per-person limit is at Vercel's edge. One Vercel Firewall rule, "Guidance POST limit", counts every `POST /api/guidance` by IP address in a fixed 10-minute window. The 31st request in a window gets a 429 from the edge and never reaches our function or Gemini. The page treats that 429 like any other failed request and shows the same safe advice, with no risk level. The rule is a project setting in the Vercel dashboard, not code (`vercel.json` can only deny or challenge). It's free on the Hobby plan, which allows one rate-limit rule per project.
+
+No header gets out of the limit. The test header that forces a fallback (`x-second-look-test-failure`) is counted like any other request: an exemption for it would let anyone skip the limit by sending it with a value the server ignores.
+
+What it doesn't stop:
+
+- Traffic spread over many IP addresses. Each one gets its own 30.
+- Slow use from one IP. 30 every 10 minutes is about 4,300 a day, far more than Gemini's 500. One determined caller can still use up the day's free quota, and then everyone gets the safe fallback until midnight Pacific.
+- Bursts landing in different Vercel regions: counters are kept per region.
+- Several people behind one address, like a care home's Wi-Fi, share the 30.
+
+A full fixture run sends 24 requests, so it fits in one window only if nothing else is sent from that IP in the same 10 minutes. How we checked the rule on production: `docs/checks/b10/summary.md`.
+
 ## Checks
 
 ```sh

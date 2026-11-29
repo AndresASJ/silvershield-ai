@@ -1,0 +1,7 @@
+VERIFIED  Requests 1-30 (empty message): 400 JSON from the function
+VERIFIED  Request 31 (empty message): 429 from the edge (x-vercel-mitigated: deny)
+VERIFIED  Browser submit in the window (no interception): request got 429, page shows "We couldn't check this message just now.", no risk word, no error page
+VERIFIED  x-second-look-test-failure: "timeout" in the window: 429 from the edge
+VERIFIED  x-second-look-test-failure: "" in the window: 429 from the edge
+VERIFIED  x-second-look-test-failure: "bogus" in the window: 429 from the edge
+6 of 6 VERIFIED

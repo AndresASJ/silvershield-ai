@@ -1,0 +1,26 @@
+{
+  "phase": "after",
+  "base": "https://silvershield-ai.vercel.app",
+  "startedAt": "2026-11-29T00:31:26.057Z",
+  "checks": [
+    {
+      "name": "After the window: a normal submit got 200 and the answer \"Low risk. This looks like a normal message.\"",
+      "status": "VERIFIED",
+      "network": [
+        {
+          "at": "2026-11-29T00:31:36.173Z",
+          "status": 200,
+          "server": "Vercel",
+          "xVercelMitigated": null,
+          "contentType": "application/json"
+        }
+      ],
+      "consoleErrors": [],
+      "heading": "Low risk. This looks like a normal message.",
+      "bodyText": "Second Look\nLow risk. This looks like a normal message.\nWhat it is\n\nThis is a text message letting you know a prescription is ready. It asks for no money, passwords, or personal details.\n\nWhat to do now\n\nIf you are still unsure, contact the company with a number or website you know is real, not one in the message.\n\nWho can help\n\nIf you're unsure, show it to Maria.\n\nYou did the right thing by checking.\n\nCheck another message\nScreen colors\nDevice setting\nLight\nDark"
+    }
+  ],
+  "requests": [],
+  "chromium": "153.0.8010.12",
+  "finishedAt": "2026-11-29T00:31:36.706Z"
+}

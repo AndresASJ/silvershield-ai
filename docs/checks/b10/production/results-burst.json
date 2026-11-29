@@ -1,0 +1,505 @@
+{
+  "phase": "burst",
+  "base": "https://silvershield-ai.vercel.app",
+  "startedAt": "2026-11-29T00:20:07.110Z",
+  "checks": [
+    {
+      "name": "Requests 1-30 (empty message): 400 JSON from the function",
+      "status": "VERIFIED",
+      "statuses": [
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400
+      ]
+    },
+    {
+      "name": "Request 31 (empty message): 429 from the edge (x-vercel-mitigated: deny)",
+      "status": "VERIFIED",
+      "response": {
+        "label": "empty #31",
+        "at": "2026-11-29T00:20:09.249Z",
+        "status": 429,
+        "contentType": "application/json",
+        "server": "Vercel",
+        "xVercelId": "iad1::ltdwl-1795911609266-d41b9619ce98",
+        "xVercelMitigated": "deny",
+        "xMatchedPath": null,
+        "body": "{\"error\":{\"code\":\"429\",\"message\":\"Too Many Requests\",\"id\":\"iad1::ltdwl-1795911609266-d41b9619ce98\"}}\n"
+      }
+    },
+    {
+      "name": "Browser submit in the window (no interception): request got 429, page shows \"We couldn't check this message just now.\", no risk word, no error page",
+      "status": "VERIFIED",
+      "network": [
+        {
+          "at": "2026-11-29T00:20:11.862Z",
+          "status": 429,
+          "server": "Vercel",
+          "xVercelMitigated": "deny",
+          "contentType": "application/json"
+        }
+      ],
+      "riskWordsFound": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 429 ()"
+      ],
+      "heading": "We couldn't check this message just now.",
+      "focusOnHeading": true,
+      "contacts": [
+        "877-908-3360"
+      ],
+      "errorPage": false,
+      "bodyText": "Second Look\nWe couldn't check this message just now.\n\nUntil you can, treat it with care.\n\nWhat to do now\n\nDon't reply, don't click any link, and don't send money or gift cards.\n\nThen\nIf it says it's from a company or an agency, contact them with a number you already trust, like the one on your card or bill.\nShow the message to Maria before you do anything.\nYou can try Second Look again in a few minutes.\nWho can help\nAARP Fraud Watch Network Helpline\n877-908-3360\nCall if you think you, a relative or a friend is being targeted by a scam\n\nYou did the right thing by checking.\n\nCheck another message\nScreen colors\nDevice setting\nLight\nDark"
+    },
+    {
+      "name": "x-second-look-test-failure: \"timeout\" in the window: 429 from the edge",
+      "status": "VERIFIED",
+      "response": {
+        "label": "header timeout",
+        "at": "2026-11-29T00:20:12.445Z",
+        "status": 429,
+        "contentType": "application/json",
+        "server": "Vercel",
+        "xVercelId": "iad1::f8vr9-1795911612456-7d10d8baaeb9",
+        "xVercelMitigated": "deny",
+        "xMatchedPath": null,
+        "body": "{\"error\":{\"code\":\"429\",\"message\":\"Too Many Requests\",\"id\":\"iad1::f8vr9-1795911612456-7d10d8baaeb9\"}}\n"
+      }
+    },
+    {
+      "name": "x-second-look-test-failure: \"\" in the window: 429 from the edge",
+      "status": "VERIFIED",
+      "response": {
+        "label": "header empty",
+        "at": "2026-11-29T00:20:12.475Z",
+        "status": 429,
+        "contentType": "application/json",
+        "server": "Vercel",
+        "xVercelId": "iad1::gw2v6-1795911612485-e164920edae7",
+        "xVercelMitigated": "deny",
+        "xMatchedPath": null,
+        "body": "{\"error\":{\"code\":\"429\",\"message\":\"Too Many Requests\",\"id\":\"iad1::gw2v6-1795911612485-e164920edae7\"}}\n"
+      }
+    },
+    {
+      "name": "x-second-look-test-failure: \"bogus\" in the window: 429 from the edge",
+      "status": "VERIFIED",
+      "response": {
+        "label": "header bogus",
+        "at": "2026-11-29T00:20:12.498Z",
+        "status": 429,
+        "contentType": "application/json",
+        "server": "Vercel",
+        "xVercelId": "iad1::gbb28-1795911612512-a1a64d2a7aef",
+        "xVercelMitigated": "deny",
+        "xMatchedPath": null,
+        "body": "{\"error\":{\"code\":\"429\",\"message\":\"Too Many Requests\",\"id\":\"iad1::gbb28-1795911612512-a1a64d2a7aef\"}}\n"
+      }
+    }
+  ],
+  "requests": [
+    {
+      "label": "empty #1",
+      "at": "2026-11-29T00:20:07.110Z",
+      "status": 400,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::iad1::xw4zp-1795911607269-72210f0e631d",
+      "xVercelMitigated": null,
+      "xMatchedPath": "/api/guidance",
+      "body": "{\"error\":\"Send a message of 1 to 5,000 characters. A trusted person's first name is optional: letters, spaces, apostrophes and hyphens, up to 40 characters.\"}"
+    },
+    {
+      "label": "empty #2",
+      "at": "2026-11-29T00:20:07.492Z",
+      "status": 400,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::iad1::qkwbv-1795911607539-95e25e319cea",
+      "xVercelMitigated": null,
+      "xMatchedPath": "/api/guidance",
+      "body": "{\"error\":\"Send a message of 1 to 5,000 characters. A trusted person's first name is optional: letters, spaces, apostrophes and hyphens, up to 40 characters.\"}"
+    },
+    {
+      "label": "empty #3",
+      "at": "2026-11-29T00:20:07.636Z",
+      "status": 400,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::iad1::5p2rm-1795911607653-01ce273c3ea1",
+      "xVercelMitigated": null,
+      "xMatchedPath": "/api/guidance",
+      "body": "{\"error\":\"Send a message of 1 to 5,000 characters. A trusted person's first name is optional: letters, spaces, apostrophes and hyphens, up to 40 characters.\"}"
+    },
+    {
+      "label": "empty #4",
+      "at": "2026-11-29T00:20:07.716Z",
+      "status": 400,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::iad1::p6cst-1795911607727-60ce21181859",
+      "xVercelMitigated": null,
+      "xMatchedPath": "/api/guidance",
+      "body": "{\"error\":\"Send a message of 1 to 5,000 characters. A trusted person's first name is optional: letters, spaces, apostrophes and hyphens, up to 40 characters.\"}"
+    },
+    {
+      "label": "empty #5",
+      "at": "2026-11-29T00:20:07.786Z",
+      "status": 400,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::iad1::pmlm5-1795911607795-786b48f76337",
+      "xVercelMitigated": null,
+      "xMatchedPath": "/api/guidance",
+      "body": "{\"error\":\"Send a message of 1 to 5,000 characters. A trusted person's first name is optional: letters, spaces, apostrophes and hyphens, up to 40 characters.\"}"
+    },
+    {
+      "label": "empty #6",
+      "at": "2026-11-29T00:20:07.844Z",
+      "status": 400,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::iad1::wqs2x-1795911607855-8a1c00040f18",
+      "xVercelMitigated": null,
+      "xMatchedPath": "/api/guidance",
+      "body": "{\"error\":\"Send a message of 1 to 5,000 characters. A trusted person's first name is optional: letters, spaces, apostrophes and hyphens, up to 40 characters.\"}"
+    },
+    {
+      "label": "empty #7",
+      "at": "2026-11-29T00:20:07.900Z",
+      "status": 400,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::iad1::t567k-1795911607915-83f358783dcf",
+      "xVercelMitigated": null,
+      "xMatchedPath": "/api/guidance",
+      "body": "{\"error\":\"Send a message of 1 to 5,000 characters. A trusted person's first name is optional: letters, spaces, apostrophes and hyphens, up to 40 characters.\"}"
+    },
+    {
+      "label": "empty #8",
+      "at": "2026-11-29T00:20:07.957Z",
+      "status": 400,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::iad1::ljxwd-1795911607969-95bea6619c9c",
+      "xVercelMitigated": null,
+      "xMatchedPath": "/api/guidance",
+      "body": "{\"error\":\"Send a message of 1 to 5,000 characters. A trusted person's first name is optional: letters, spaces, apostrophes and hyphens, up to 40 characters.\"}"
+    },
+    {
+      "label": "empty #9",
+      "at": "2026-11-29T00:20:08.010Z",
+      "status": 400,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::iad1::w7q2h-1795911608021-37b05f7a5d8f",
+      "xVercelMitigated": null,
+      "xMatchedPath": "/api/guidance",
+      "body": "{\"error\":\"Send a message of 1 to 5,000 characters. A trusted person's first name is optional: letters, spaces, apostrophes and hyphens, up to 40 characters.\"}"
+    },
+    {
+      "label": "empty #10",
+      "at": "2026-11-29T00:20:08.079Z",
+      "status": 400,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::iad1::t2hwl-1795911608089-5ec5c8ecdd64",
+      "xVercelMitigated": null,
+      "xMatchedPath": "/api/guidance",
+      "body": "{\"error\":\"Send a message of 1 to 5,000 characters. A trusted person's first name is optional: letters, spaces, apostrophes and hyphens, up to 40 characters.\"}"
+    },
+    {
+      "label": "empty #11",
+      "at": "2026-11-29T00:20:08.133Z",
+      "status": 400,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::iad1::nn2ff-1795911608143-1d3b44f8d264",
+      "xVercelMitigated": null,
+      "xMatchedPath": "/api/guidance",
+      "body": "{\"error\":\"Send a message of 1 to 5,000 characters. A trusted person's first name is optional: letters, spaces, apostrophes and hyphens, up to 40 characters.\"}"
+    },
+    {
+      "label": "empty #12",
+      "at": "2026-11-29T00:20:08.178Z",
+      "status": 400,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::iad1::64nbh-1795911608189-8df912314f9b",
+      "xVercelMitigated": null,
+      "xMatchedPath": "/api/guidance",
+      "body": "{\"error\":\"Send a message of 1 to 5,000 characters. A trusted person's first name is optional: letters, spaces, apostrophes and hyphens, up to 40 characters.\"}"
+    },
+    {
+      "label": "empty #13",
+      "at": "2026-11-29T00:20:08.254Z",
+      "status": 400,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::iad1::mtjhq-1795911608266-976ceeb24461",
+      "xVercelMitigated": null,
+      "xMatchedPath": "/api/guidance",
+      "body": "{\"error\":\"Send a message of 1 to 5,000 characters. A trusted person's first name is optional: letters, spaces, apostrophes and hyphens, up to 40 characters.\"}"
+    },
+    {
+      "label": "empty #14",
+      "at": "2026-11-29T00:20:08.307Z",
+      "status": 400,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::iad1::98wxc-1795911608317-c22d4aae05ba",
+      "xVercelMitigated": null,
+      "xMatchedPath": "/api/guidance",
+      "body": "{\"error\":\"Send a message of 1 to 5,000 characters. A trusted person's first name is optional: letters, spaces, apostrophes and hyphens, up to 40 characters.\"}"
+    },
+    {
+      "label": "empty #15",
+      "at": "2026-11-29T00:20:08.358Z",
+      "status": 400,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::iad1::sf7gj-1795911608369-cd0dac04628b",
+      "xVercelMitigated": null,
+      "xMatchedPath": "/api/guidance",
+      "body": "{\"error\":\"Send a message of 1 to 5,000 characters. A trusted person's first name is optional: letters, spaces, apostrophes and hyphens, up to 40 characters.\"}"
+    },
+    {
+      "label": "empty #16",
+      "at": "2026-11-29T00:20:08.416Z",
+      "status": 400,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::iad1::mtf5v-1795911608429-99dc9c891905",
+      "xVercelMitigated": null,
+      "xMatchedPath": "/api/guidance",
+      "body": "{\"error\":\"Send a message of 1 to 5,000 characters. A trusted person's first name is optional: letters, spaces, apostrophes and hyphens, up to 40 characters.\"}"
+    },
+    {
+      "label": "empty #17",
+      "at": "2026-11-29T00:20:08.467Z",
+      "status": 400,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::iad1::bclpk-1795911608481-e58b1e6215d8",
+      "xVercelMitigated": null,
+      "xMatchedPath": "/api/guidance",
+      "body": "{\"error\":\"Send a message of 1 to 5,000 characters. A trusted person's first name is optional: letters, spaces, apostrophes and hyphens, up to 40 characters.\"}"
+    },
+    {
+      "label": "empty #18",
+      "at": "2026-11-29T00:20:08.526Z",
+      "status": 400,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::iad1::64nbh-1795911608541-d8e5c3fdb995",
+      "xVercelMitigated": null,
+      "xMatchedPath": "/api/guidance",
+      "body": "{\"error\":\"Send a message of 1 to 5,000 characters. A trusted person's first name is optional: letters, spaces, apostrophes and hyphens, up to 40 characters.\"}"
+    },
+    {
+      "label": "empty #19",
+      "at": "2026-11-29T00:20:08.578Z",
+      "status": 400,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::iad1::pmlm5-1795911608589-b972a122f76d",
+      "xVercelMitigated": null,
+      "xMatchedPath": "/api/guidance",
+      "body": "{\"error\":\"Send a message of 1 to 5,000 characters. A trusted person's first name is optional: letters, spaces, apostrophes and hyphens, up to 40 characters.\"}"
+    },
+    {
+      "label": "empty #20",
+      "at": "2026-11-29T00:20:08.621Z",
+      "status": 400,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::iad1::gjp8f-1795911608633-949207c73df3",
+      "xVercelMitigated": null,
+      "xMatchedPath": "/api/guidance",
+      "body": "{\"error\":\"Send a message of 1 to 5,000 characters. A trusted person's first name is optional: letters, spaces, apostrophes and hyphens, up to 40 characters.\"}"
+    },
+    {
+      "label": "empty #21",
+      "at": "2026-11-29T00:20:08.669Z",
+      "status": 400,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::iad1::grx8j-1795911608685-68ca1df3f764",
+      "xVercelMitigated": null,
+      "xMatchedPath": "/api/guidance",
+      "body": "{\"error\":\"Send a message of 1 to 5,000 characters. A trusted person's first name is optional: letters, spaces, apostrophes and hyphens, up to 40 characters.\"}"
+    },
+    {
+      "label": "empty #22",
+      "at": "2026-11-29T00:20:08.736Z",
+      "status": 400,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::iad1::j2gqq-1795911608746-40b175e7c7a6",
+      "xVercelMitigated": null,
+      "xMatchedPath": "/api/guidance",
+      "body": "{\"error\":\"Send a message of 1 to 5,000 characters. A trusted person's first name is optional: letters, spaces, apostrophes and hyphens, up to 40 characters.\"}"
+    },
+    {
+      "label": "empty #23",
+      "at": "2026-11-29T00:20:08.805Z",
+      "status": 400,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::iad1::r5zpm-1795911608813-43fc141c2944",
+      "xVercelMitigated": null,
+      "xMatchedPath": "/api/guidance",
+      "body": "{\"error\":\"Send a message of 1 to 5,000 characters. A trusted person's first name is optional: letters, spaces, apostrophes and hyphens, up to 40 characters.\"}"
+    },
+    {
+      "label": "empty #24",
+      "at": "2026-11-29T00:20:08.874Z",
+      "status": 400,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::iad1::sfds2-1795911608883-6686c15efaa0",
+      "xVercelMitigated": null,
+      "xMatchedPath": "/api/guidance",
+      "body": "{\"error\":\"Send a message of 1 to 5,000 characters. A trusted person's first name is optional: letters, spaces, apostrophes and hyphens, up to 40 characters.\"}"
+    },
+    {
+      "label": "empty #25",
+      "at": "2026-11-29T00:20:08.917Z",
+      "status": 400,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::iad1::nn2ff-1795911608929-7f30cdff293c",
+      "xVercelMitigated": null,
+      "xMatchedPath": "/api/guidance",
+      "body": "{\"error\":\"Send a message of 1 to 5,000 characters. A trusted person's first name is optional: letters, spaces, apostrophes and hyphens, up to 40 characters.\"}"
+    },
+    {
+      "label": "empty #26",
+      "at": "2026-11-29T00:20:08.959Z",
+      "status": 400,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::iad1::mtf5v-1795911608977-5dc9bdfb35ee",
+      "xVercelMitigated": null,
+      "xMatchedPath": "/api/guidance",
+      "body": "{\"error\":\"Send a message of 1 to 5,000 characters. A trusted person's first name is optional: letters, spaces, apostrophes and hyphens, up to 40 characters.\"}"
+    },
+    {
+      "label": "empty #27",
+      "at": "2026-11-29T00:20:09.008Z",
+      "status": 400,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::iad1::k75db-1795911609025-13ea6d244cd5",
+      "xVercelMitigated": null,
+      "xMatchedPath": "/api/guidance",
+      "body": "{\"error\":\"Send a message of 1 to 5,000 characters. A trusted person's first name is optional: letters, spaces, apostrophes and hyphens, up to 40 characters.\"}"
+    },
+    {
+      "label": "empty #28",
+      "at": "2026-11-29T00:20:09.064Z",
+      "status": 400,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::iad1::tr742-1795911609073-0c35697002e5",
+      "xVercelMitigated": null,
+      "xMatchedPath": "/api/guidance",
+      "body": "{\"error\":\"Send a message of 1 to 5,000 characters. A trusted person's first name is optional: letters, spaces, apostrophes and hyphens, up to 40 characters.\"}"
+    },
+    {
+      "label": "empty #29",
+      "at": "2026-11-29T00:20:09.109Z",
+      "status": 400,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::iad1::cdlgp-1795911609125-81ce6dc44d1d",
+      "xVercelMitigated": null,
+      "xMatchedPath": "/api/guidance",
+      "body": "{\"error\":\"Send a message of 1 to 5,000 characters. A trusted person's first name is optional: letters, spaces, apostrophes and hyphens, up to 40 characters.\"}"
+    },
+    {
+      "label": "empty #30",
+      "at": "2026-11-29T00:20:09.158Z",
+      "status": 400,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::iad1::jpxzb-1795911609167-1a5144c394f2",
+      "xVercelMitigated": null,
+      "xMatchedPath": "/api/guidance",
+      "body": "{\"error\":\"Send a message of 1 to 5,000 characters. A trusted person's first name is optional: letters, spaces, apostrophes and hyphens, up to 40 characters.\"}"
+    },
+    {
+      "label": "empty #31",
+      "at": "2026-11-29T00:20:09.249Z",
+      "status": 429,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::ltdwl-1795911609266-d41b9619ce98",
+      "xVercelMitigated": "deny",
+      "xMatchedPath": null,
+      "body": "{\"error\":{\"code\":\"429\",\"message\":\"Too Many Requests\",\"id\":\"iad1::ltdwl-1795911609266-d41b9619ce98\"}}\n"
+    },
+    {
+      "label": "header timeout",
+      "at": "2026-11-29T00:20:12.445Z",
+      "status": 429,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::f8vr9-1795911612456-7d10d8baaeb9",
+      "xVercelMitigated": "deny",
+      "xMatchedPath": null,
+      "body": "{\"error\":{\"code\":\"429\",\"message\":\"Too Many Requests\",\"id\":\"iad1::f8vr9-1795911612456-7d10d8baaeb9\"}}\n"
+    },
+    {
+      "label": "header empty",
+      "at": "2026-11-29T00:20:12.475Z",
+      "status": 429,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::gw2v6-1795911612485-e164920edae7",
+      "xVercelMitigated": "deny",
+      "xMatchedPath": null,
+      "body": "{\"error\":{\"code\":\"429\",\"message\":\"Too Many Requests\",\"id\":\"iad1::gw2v6-1795911612485-e164920edae7\"}}\n"
+    },
+    {
+      "label": "header bogus",
+      "at": "2026-11-29T00:20:12.498Z",
+      "status": 429,
+      "contentType": "application/json",
+      "server": "Vercel",
+      "xVercelId": "iad1::gbb28-1795911612512-a1a64d2a7aef",
+      "xVercelMitigated": "deny",
+      "xMatchedPath": null,
+      "body": "{\"error\":{\"code\":\"429\",\"message\":\"Too Many Requests\",\"id\":\"iad1::gbb28-1795911612512-a1a64d2a7aef\"}}\n"
+    }
+  ],
+  "chromium": "153.0.8010.12",
+  "finishedAt": "2026-11-29T00:20:12.540Z"
+}
