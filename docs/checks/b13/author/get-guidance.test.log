@@ -1,0 +1,64 @@
+▶ request: the trusted person's name
+  ✔ rejects "Maria 555-0100" (1.075542ms)
+  ✔ rejects "maria.com" (0.082333ms)
+  ✔ rejects "J. R." (0.067417ms)
+  ✔ rejects "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM" (0.108416ms)
+  ✔ rejects "<b>" (0.058667ms)
+  ✔ accepts "María José" (0.074792ms)
+  ✔ accepts "O'Neil" (0.051167ms)
+  ✔ accepts "O’Neil" (0.647208ms)
+  ✔ accepts "Anne-Marie" (0.065917ms)
+  ✔ accepts "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM" (0.083833ms)
+  ✔ trims, and treats a blank name as no name (0.086125ms)
+✔ request: the trusted person's name (3.244125ms)
+▶ promptFor
+  ✔ sends the message but not the trusted person's name (1.971083ms)
+  ✔ masks the numbers in the message (0.105125ms)
+✔ promptFor (2.176084ms)
+▶ describeError: what a failure log may say
+  ✔ SyntaxError from a broken answer: class only (0.828875ms)
+  ✔ ZodError: schema paths and codes, no values (0.649125ms)
+  ✔ ApiError: class and HTTP status (0.066875ms)
+  ✔ AbortError: class only (0.0585ms)
+✔ describeError: what a failure log may say (1.664958ms)
+▶ getGuidance with a forced failure
+  ✔ timeout: a valid fallback with no risk (1.189209ms)
+  ✔ rate_limited: a valid fallback with no risk (0.111791ms)
+  ✔ ai_error: a valid fallback with no risk (0.093ms)
+  ✔ bad_output: a valid fallback with no risk (0.153916ms)
+  ✔ region: a valid fallback with no risk (0.066708ms)
+✔ getGuidance with a forced failure (1.713792ms)
+▶ regionBlocked: the EEA, Switzerland and the UK
+  ✔ DE is blocked (0.184208ms)
+  ✔ FR is blocked (0.044833ms)
+  ✔ IE is blocked (0.044625ms)
+  ✔ NO is blocked (0.027709ms)
+  ✔ IS is blocked (0.024292ms)
+  ✔ LI is blocked (0.030292ms)
+  ✔ CH is blocked (0.025166ms)
+  ✔ GB is blocked (0.027458ms)
+  ✔ de is blocked (0.030417ms)
+  ✔ gb is blocked (0.02625ms)
+  ✔ ch is blocked (0.031917ms)
+  ✔ US goes through (0.035542ms)
+  ✔ CA goes through (0.026541ms)
+  ✔ MX goes through (0.054875ms)
+  ✔ us goes through (0.03975ms)
+  ✔ null goes through (0.023958ms)
+  ✔ undefined goes through (0.022042ms)
+  ✔  goes through (0.021542ms)
+✔ regionBlocked: the EEA, Switzerland and the UK (0.93525ms)
+▶ guardAnswer: no unvetted contact in what Gemini wrote
+  ✔ returns a clean answer unchanged (0.43225ms)
+  ✔ drops a flagged moreSteps item and keeps the rest (0.138ms)
+  ✔ replaces a flagged whatItIs with its risk's plain line, keeping risk and type (0.233208ms)
+  ✔ turns a flagged nextStep into the bad_output fallback with no risk (0.136ms)
+✔ guardAnswer: no unvetted contact in what Gemini wrote (0.996084ms)
+ℹ tests 44
+ℹ suites 6
+ℹ pass 44
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 268.658333

@@ -97,12 +97,12 @@ P1 and P7 use separate browser checks. Phone-dependent checks need a real phone;
 - A country gate aims the free-tier demo at US users, and a per-IP edge limit reduces one-IP abuse.
 - A **Device setting**, **Light** and **Dark** control lets the person choose screen colors. Only that choice persists.
 
-No optional extra has shipped. The share note remains pending its own checks. Tap-to-call is cut from this submission, so vetted numbers and websites remain plain text.
+- No optional extra has shipped. Andres cut both U6 extras from this submission. The helper reminder already prompts a handoff; demand for a separate share note is unvalidated, and the note could forward an incorrect model verdict. Core quality comes first. Phone numbers and websites remain plain text.
 
 ## What we'd do next
 
-- Finish the share note only after its own browser and real-phone checks pass. It must not include the pasted message, the helper's name, a phone number or a link.
-- Keep tap-to-call out of this submission. The numbers are already readable, and a call link needs a real-phone check to confirm it opens the dialer without placing a call.
+- Revisit the share note only after validating demand. It would need a preview and contact checks because it could forward an incorrect model verdict. Run its browser and real-phone checks before shipping.
+- Revisit tap-to-call after core checks. The phone numbers stay readable. A call link needs a real-phone check to confirm it opens the dialer without placing a call.
 - Keep the lower-ranked recovery shortcut out because it needs a new advice branch and there is no evidence that people often leave a loss out of the message. Keep warning-sign keywords off the AI-unavailable answer because ordinary sentences trigger false matches. Keep **Try again** off that answer because it repeats a model request during a rate limit. These are the reasons in [`docs/research/arena/u6/extras.md`](docs/research/arena/u6/extras.md).
 - Add safe website links while keeping the answer available when someone returns from the browser. Add short-lived answer history for the phone's Back button without storing pasted messages.
 - Evaluate vector search if the sourced playbook grows. Keep the current one-call approach while all 11 types fit in the prompt.

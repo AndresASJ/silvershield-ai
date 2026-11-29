@@ -1,0 +1,4 @@
+
+> second-look@0.1.0 lint
+> eslint --format json --output-file=docs/checks/b13/author/eslint.json
+

@@ -1,0 +1,16 @@
+{
+  "fixture": "pharmacy-ready-text",
+  "savedB9": {
+    "W": "FAIL",
+    "wording": [
+      "says \"is safe\", which the message doesn't"
+    ]
+  },
+  "cautiousLow": {
+    "W": "pass",
+    "wording": []
+  },
+  "benignSafeAdvice": "Keep your account safe by contacting the pharmacy with a number you already trust.",
+  "externalRequests": 0,
+  "freshGeminiCalls": 0
+}

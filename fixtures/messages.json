@@ -131,6 +131,7 @@
       "channel": "text",
       "source": "synthetic legitimate look-alike: an expected notice with no link, no payment, no request for information",
       "expectedRisk": ["low", "medium"],
+      "expect": { "avoids": ["is safe", "it's safe", "100%"] },
       "message": "CVS Pharmacy: Your prescription for MARGARET is ready for pickup at 1420 Main St. Pickup by Dec 6. Reply STOP to opt out of texts."
     },
     {

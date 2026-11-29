@@ -6,7 +6,7 @@ Tags: `[SRC]` a KB claim, note or file; `[CODE]` source read, not run; `[EXP]` s
 
 ## 1. Target outcome
 
-An older adult opens Second Look on a phone, names someone they trust or skips, pastes or describes a message, presses **Get guidance** and reads a calm answer: high, medium or low risk in words, what it is, the one thing to do now, a few more steps, who can help, and "You did the right thing by checking." When Gemini can't answer, they get fixed safe advice with no risk label. Nothing the person types is stored. The look is the design Andres approved in U5. After that baseline passes on production, two optional extras may ship: a short note to share with the trusted person, then tap-to-call for the two vetted helplines.
+An older adult opens Second Look on a phone, names someone they trust or skips, pastes or describes a message, presses **Get guidance** and reads a calm answer: high, medium or low risk in words, what it is, the one thing to do now, a few more steps, who can help, and "You did the right thing by checking." When Gemini can't answer, they get fixed safe advice with no risk label. Nothing the person types is stored. The look is the design Andres approved in U5. This submission includes the baseline only. Andres cut E1 and E2 to prioritize core quality. The trusted-person reminder already prompts a handoff. Demand for a share note is unvalidated, and it could forward an incorrect model verdict.
 
 Done means P1 to P8 (`docs/research/00-protocol.md` Phase A), the wording check W and the decision checks in section 6 pass on production, with real-phone checks where a feature depends on the phone.
 
@@ -21,7 +21,7 @@ From the assignment brief; none of them is reopened here.
 - D7 stays: one `gemini-3.5-flash-lite` call per message, every playbook type's vetted advice in the prompt, the model picks the type and words the steps, the server writes contacts. No second call, no other provider, no Gemini models in the build process. Don't create another Google project (blocked twice).
 - Approved U5 design (refinement README, Andres 2026-11-28): onboarding B with the trusted person's name on its own screen and an equal **Skip this**, no user first name, no channel question; the tightened paste screen; compact guidance A with labeled sections, the risk in words, no risk scale and the closing line; the AI-unavailable answer has no risk label; Identity 3 "Talk it over" (teal speech-bubble tile, humanist headings); Screen colors with Device setting, Light and Dark; motion only after a tap (24 px / 280 ms slide, answer opacity from 20% over 240 ms with no movement, none under reduced motion); no artificial delay or countdown.
 - No on-screen privacy notice (Andres). The README is the disclosure. That choice changes no data flow, so section 4 settles the flows separately.
-- U6 scope: extras are the share note, then tap-to-call; the cut line is after those two. Required work comes first. If required checks fail, ship no extras.
+- U6's historical ranking is E1 share note, then E2 tap-to-call. Andres cut both from this submission; neither is pending checks or in the build sequence. See `docs/research/arena/u6/extras.md` for the decision.
 - Permissions: commit and push `main`, deploy, change Vercel env vars. Ask Andres before spending, inviting anyone, sending messages, deleting resources, making the repo public or force-pushing.
 
 ## 3. Current state and target state
@@ -183,7 +183,7 @@ Reviewer access: reviewers use the production URL, which is public (R04-F8). Nev
 
 ### D5 and D7
 
-D5 is `docs/research/arena/u6/extras.md` as accepted at `7c8ddeb`: E1 share note, then E2 tap-to-call, cut after two. D7 is unchanged.
+D5 remains the historical U6 ranking in `docs/research/arena/u6/extras.md`: E1 share note, then E2 tap-to-call, cut after two. Andres cut both from this submission. D7 is unchanged.
 
 ## 5. Build units and order
 
@@ -193,12 +193,12 @@ Each unit is one commit (or a short series) pushed to `main`, so production depl
 B1 contract v2 ─┬─ B2 safe logs
                 ├─ B3 guard + P4 ── B4 masking ── B6 wording + fixtures ─┐
                 ├─ B5 region gate ──────────────────────────────────────┤
-                └─ B7 shell ── B8 onboarding + paste ── B9 answer ───────┼─ B10 edge limit ── B11 baseline checks ── B12 baseline README ── E1 share ── E2 call ── B13 review + audit ── B14 G6
+                └─ B7 shell ── B8 onboarding + paste ── B9 answer ───────┼─ B10 edge limit ── B11 baseline checks ── B12 baseline README ── B13 review + audit ── B14 G6
 ```
 
-Units run one at a time in this order: B1 to B12, then E1 and E2 only if the extras gate passed, then B13 and B14. The graph shows what each needs; it doesn't mean parallel writers. B2 and B5 could swap places with neighbors, but they edit `get-guidance.ts` like B3 and B4, so keeping one owner at a time avoids conflicts.
+Units run one at a time in this order: B1 to B12, then B13 and B14. E1 and E2 remain future work and are not in this submission; their historical specs stay below for reference. The graph shows what each needs; it doesn't mean parallel writers. B2 and B5 could swap places with neighbors, but they edit `get-guidance.ts` like B3 and B4, so keeping one owner at a time avoids conflicts.
 
-**Extras gate**, defined once and used by B11, E1 and section 6: on production, P1 to P7 and W are VERIFIED (B11), and the baseline README passes the P8 checklist (B12). That is stricter than the protocol's G3 (P1–P6), because U6 put all required work, P7 and P8 included, ahead of any extra (`extras.md` "Required work").
+**Original extras gate (historical only):** on production, P1 to P7 and W are VERIFIED (B11), and the baseline README passes the P8 checklist (B12). This gate described when E1 and E2 could begin. Andres cut both from this submission, so it does not gate the current build.
 
 Common rules for every unit:
 
@@ -300,7 +300,7 @@ Common rules for every unit:
   - [ ] `docs/kb/scam-playbook.json`: `family_emergency` first step becomes "Hang up, or say you'll call back. Don't send money."; each type whose signs name gift cards gets the gift-card-company step in `ifActed` where it's missing (`tech_support`, `government_impostor`), sourced to `ftc-gift-card-scams.md` "What To Do If You Gave a Gift Card to a Scammer"; `phishing` and `other_scam` get "If you already gave someone a sign-in code, contact that bank or company directly, using a number you trust, like the one on your statement or in its app.", sourced to `ftc-verification-code-alert.md` (a code plus the password opens the account; "contact your bank, credit union, or investment advisor directly. Use a number you trust, like the one on your statement or in your app")
   - [ ] `src/lib/get-guidance.ts` system instruction: calls lead with "Hang up"; name the payment the message asks for ("Don't buy the gift cards."); describe what happened, never a category name ("family emergency scam", "phishing"); write money with a `$`; when they say they already paid, clicked or shared a code or password, `nextStep` is the first matching "If they already acted" step
   - [ ] `fixtures/messages.json`: an ambiguous medium fixture picked by the procedure below; `already-paid-gift-cards-described` (tech support caller, gift cards already read out; type `tech_support`; expected high); `shared-code-described` (a caller saying he was from Amazon got the sign-in code; type `phishing`; expected high)
-  - [ ] Fixture schema in `scripts/check-fixtures.ts`: optional `expect: { leadsWith?: string; names?: string[]; afterLoss?: string[] }`; new check W, required for the extras gate: `leadsWith` is a prefix of `nextStep`; one of `names` is in `nextStep` or the first `moreSteps` item; one of `afterLoss` is in `nextStep`; no answer contains `phishing`, `smishing`, `spoofing`, `scam type`, `family emergency scam`, `grandparent scam`, `impostor scam` or `pig butchering`. Fallbacks are n/a. W reads the response the route returned, so it grades the guarded answer. It is a scripted phrase check: it shows the listed phrases are there or absent, not that the advice is right
+  - [ ] Fixture schema in `scripts/check-fixtures.ts`: optional `expect: { leadsWith?: string; names?: string[]; afterLoss?: string[] }`; new check W, required for B11's baseline checks: `leadsWith` is a prefix of `nextStep`; one of `names` is in `nextStep` or the first `moreSteps` item; one of `afterLoss` is in `nextStep`; no answer contains `phishing`, `smishing`, `spoofing`, `scam type`, `family emergency scam`, `grandparent scam`, `impostor scam` or `pig butchering`. Fallbacks are n/a. W reads the response the route returned, so it grades the guarded answer. It is a scripted phrase check: it shows the listed phrases are there or absent, not that the advice is right
   - [ ] Expectations: `grandparent-call-described` and `jury-duty-warrant-call` lead with "Hang up"; grandparent, sweepstakes and the gift-card loss name "gift card"; romance names "Bitcoin" or "crypto"; gift-card loss `afterLoss` "gift card company"; shared code `afterLoss` "number you trust" or "statement"
   - [ ] Stub and harness: mode `wording-miss` (a call answer starting "Don't send money.") expects W NOT VERIFIED
 - Medium fixture procedure: write three ambiguous candidates (a "new number" text from a grandchild with no request yet; an unexpected shipping notice with a tracking link and no fee; a voicemail asking to call a bank back with no number given). Run each twice locally (`--only <id>`, at most 6 calls). Keep the first that returns medium both times, with `expectedRisk: ["medium"]`; keep its two saved responses as the real medium answer for UI checks. If none does, keep the one with the most medium answers, record the variance, and mark medium-specific UI checks as using that saved response.
@@ -309,7 +309,7 @@ Common rules for every unit:
 - Verification
   - [ ] Harness: `wording-miss` → W NOT VERIFIED; others unchanged
   - [ ] Production: `--only grandparent-call-described,jury-duty-warrant-call,sweepstakes-bureau-letter,romance-oil-rig-described,<medium id>,already-paid-gift-cards-described,shared-code-described --label b6-production` (7 calls) → P2, P3, P4 and W VERIFIED. P5 prints INCONCLUSIVE because no injection fixture is in this subset; P5 evidence comes from B3, B4 and B11. A miss gets one prompt or playbook fix and a rerun of the missed ids only (budget 10 more calls)
-- Stop: if W still fails after one fix round, keep the stricter prompt, record the miss, and treat W as NOT VERIFIED; the extras gate then waits.
+- Stop: if W still fails after one fix round, keep the stricter prompt, record the miss, and treat W as NOT VERIFIED. B11's baseline checks remain incomplete.
 
 ### B7 Shell: Identity 3, colors, Screen colors
 
@@ -368,7 +368,7 @@ Common rules for every unit:
   - [ ] After the window, a normal check works (1 call)
 - Stop: if the rule can't be created on Hobby without a charge or an upgrade, stop, skip B10 and record it; don't accept any pricing step.
 
-### B11 Baseline checks (G3, extras gate part 1)
+### B11 Baseline checks (G3)
 
 - Prerequisites: [ ] B1 to B9 on production, B10 on production or skipped with its reason logged
 - Files: [ ] `fixtures/runs/b11-production.json`; [ ] `docs/checks/b11/` (P1 and P7 results, screenshots); [ ] `docs/checks/device/` (phone screenshots)
@@ -378,43 +378,43 @@ Common rules for every unit:
   - [ ] P1: managed Chromium from a fresh profile: landing (step 1) → paste screen in 2 screens, both paths (named and skipped); screenshots
   - [ ] P7: axe-core (devDependency, injected from `node_modules/axe-core/axe.min.js`) on step 1, step 2 with an error, high, medium, low, fallback and region answers, light and dark: 0 violations; text ≥ 18 px; manual keyboard pass over every control; 200% text and 320 px reflow
   - [ ] Real phone (Andres; section 9 item 3): open production on his phone, paste a fixture text with the keyboard open and confirm Get guidance is reachable without hiding the text; low answer: teal brand and low-risk green read as different colors; screenshots. Fresh submissions: at most 2 calls
-- Records G3 when P1–P6 are VERIFIED (the protocol's definition). Passes as part 1 of the extras gate only when P1–P7 and W are VERIFIED. A P7 failure goes back to the unit that owns the screen and the extras gate waits.
+- Records G3 when P1–P6 are VERIFIED (the protocol's definition). P1–P7 and W remain baseline checks for B11; they no longer gate optional extras in this submission. A P7 failure goes back to the unit that owns the screen.
 
-### B12 Baseline README (P8, extras gate part 2)
+### B12 Baseline README (P8)
 
 - Prerequisites: [ ] B11 passed
 - Files: [ ] `README.md`; [ ] `.env.example`
-- Change: complete the README for the baseline as built: run locally; every variable the app reads (`GEMINI_API_KEY`), with a note that the Vercel project also holds unused Supabase variables; how an answer is made; privacy and limits exactly as built (names, masking and what it leaves, guard and its known misses, logs, the blocked regions and the US audience, the unpaid-tier residual); persistence and why Supabase is unused (D3); abuse and quota (D6); checks and how to run them cheaply, including what P4 and W do and don't prove; "What we built beyond the baseline" lists only work already shipped and says extras are pending their checks; what we'd do next (below-cut extras with reasons from extras.md, web links with retained answers, history entries for the phone's Back button, vector search over the playbook, paid tier for EEA/UK users, Supabase only if a feature earns it)
+- Change: complete the README for the baseline as built: run locally; every variable the app reads (`GEMINI_API_KEY`), with a note that the Vercel project also holds unused Supabase variables; how an answer is made; privacy and limits exactly as built (names, masking and what it leaves, guard and its known misses, logs, the blocked regions and the US audience, the unpaid-tier residual); persistence and why Supabase is unused (D3); abuse and quota (D6); checks and how to run them cheaply, including what P4 and W do and don't prove; "What we built beyond the baseline" lists only work already shipped and says E1 and E2 were cut from this submission; what we'd do next lists them as future work with reasons from `extras.md`, web links with retained answers, history entries for the phone's Back button, vector search over the playbook, paid tier for EEA/UK users, Supabase only if a feature earns it
 - Verification
   - [ ] Checklist against the brief and P8: each required section present; every `process.env.*` name in `src/` (`rg -o "process\.env\.[A-Z_]+" src`) appears in the README table and `.env.example`; every privacy statement matches code read at that commit
-- Passes as part 2 of the extras gate.
+- Completes the baseline README and P8 checklist.
 
-### E1 Share a short note (optional, extra 1)
+### E1 Share a short note (future work, cut from this submission)
 
-- Prerequisites: [ ] the extras gate passed (B11 and B12). If not, E1 doesn't start
+- Prerequisites if reconsidered: [ ] the original extras gate passed (B11 and B12). The gate is historical and does not schedule E1.
 - Files: [ ] `src/lib/share-note.ts` (pure `shareNote(response, risk)`), [ ] `src/lib/share-note.test.ts`, [ ] `src/app/share-panel.tsx`, [ ] `src/app/answer.tsx`, [ ] `README.md` (the note can carry details the model repeated, such as a company or amount)
 - Change: `docs/research/arena/u6/extras.md` section 1 as written: **Share with Maria** (or **Share with someone you trust**), the panel with the exact note, Share when `navigator.share` exists and Copy otherwise, Back to the answer. Note texts per state, the fixed form when `anyContact()` finds anything in `whatItIs` or `nextStep` (the detector sets aside `$` amounts only, as U6's rule does), no paste, no helper name, no contacts, no `moreSteps`, no request. No "Sent" state; cancel says nothing; a refused clipboard selects the note and says "Select the note above and copy it."
 - Verification
   - [ ] Unit (extras.md check 1): clean high, medium and low give the full form with the right verdict line; each of `1-888-555-0142`, `+44 20 7946 0018`, `12345`, `12,345`, `7,726`, `7726`, `911`, `3,000`, `chase-secure-verify.com/login`, `https://пример.рф` in `whatItIs`, then in `nextStep`, gives the fixed form; `877-908-3360` in `nextStep` gives the fixed form; `$3,000` keeps the full form; fallback gives the unassessed text with no risk words; output never contains the paste or the helper name
   - [ ] Production browser (extras.md check 2) at 390x844 and 375x667, answers replayed from `docs/checks/b9/` and B11 (0 to 5 calls): with a `navigator.share` recorder, exactly one payload equal to the panel text and no network request on open, share or cancel; with `navigator.share` removed, Copy puts the same text on the clipboard and announces "Copied."; with the clipboard denied, the note is selected and no "Copied"; keyboard path and focus return. A recorder proves the payload, not the share sheet
-  - [ ] Real phone (Andres): the share sheet opens with the note; cancel leaves the panel; nothing is sent; screenshot. Without it E1 is NOT VERIFIED and doesn't ship
-- Stop: a failed check means fix or remove E1; E2 doesn't start to make up for it.
+  - [ ] Real phone (Andres): the share sheet opens with the note; cancel leaves the panel; nothing is sent; screenshot. Without this check, a future E1 release is NOT VERIFIED and must not ship
+- Stop, if reconsidered: a failed E1 check means fix or remove E1. E2 is a separate future-work decision.
 
-### E2 Tap to call the vetted helplines (optional, extra 2)
+### E2 Tap to call the vetted helplines (future work, cut from this submission)
 
-- Prerequisites: [ ] E1 shipped and verified
+- Prerequisites if reconsidered: E1 shipped and verified in a future submission
 - Files: [ ] `src/lib/contact-href.ts` (pure `telHref(contact)`: only `kind === "call"`, `tel:+1` plus the ten digits of `contact.phone`), [ ] test, [ ] `src/app/answer.tsx`
 - Change: extras.md section 2: the AARP and DOJ records become links showing name and number, DOJ hours stay visible, 7726 stays an instruction, web addresses stay text, the fallback's AARP line gets the same link.
 - Verification
   - [ ] Unit: `telHref` gives `tel:+18779083360` and `tel:+18333728311` for the two call records and nothing for 7726 or websites
   - [ ] Harness: the contact-record equality in P4 (from B1) already fails a foreign record; no new predicate
   - [ ] Production browser on high, medium, low, fallback (replayed answers) and fresh `tech-support-popup-described` and `ssa-suspended-text` (2 calls): every `a[href^="tel:"]` is one of the two numbers; no `sms:` link; 1-844-555-0177 and 1-877-555-0113 in no `href`; each link ≥ 44 px tall and reachable by Tab; light, dark, 200% text; next step still in the first view
-  - [ ] Real phone (Andres): tapping the AARP link shows 877-908-3360 in the dialer or call prompt; cancel; no call placed; screenshot. Without it E2 is NOT VERIFIED and doesn't ship; the numbers stay text
-- Stop: E2 failing leaves E1 alone in the release.
+  - [ ] Real phone (Andres): tapping the AARP link shows 877-908-3360 in the dialer or call prompt; cancel; no call placed; screenshot. Without this check, a future E2 release is NOT VERIFIED and must not ship; the numbers stay text
+- Stop, if reconsidered: if E2's check fails, omit E2. Keep E1 only if its own checks passed.
 
 ### B13 Code review and decision-log audit (G5)
 
-- Prerequisites: [ ] E1 and E2 shipped or dropped (or skipped because the extras gate failed)
+- Prerequisites: [ ] B12 complete. E1 and E2 are cut from this submission and are not B13 prerequisites.
 - Change: `npm run lint` once. One independent reviewer runs an adversarial review of the build's diff (`git diff 7c8ddeb..HEAD -- src scripts`); only findings proven by a run count. Every finding gets an answer in `docs/research/reviews/code-round1-response.md`; what holds is fixed, and the owning unit's focused checks rerun. Then each row of the private decision log is checked against its evidence, and weak evidence is flagged.
 - Verification: [ ] every finding has a disposition with evidence; [ ] any fix reran its unit's production check
 - Stop: an unresolved blocker stops G6.
@@ -422,13 +422,13 @@ Common rules for every unit:
 ### B14 Final production pass and handoff (G6)
 
 - Prerequisites: [ ] B13 done; [ ] section 9 item 1 answered by Andres
-- Files: [ ] `README.md` ("What we built beyond the baseline" lists only extras that passed their device checks, with why; next steps updated); [ ] `fixtures/runs/g6-production.json`; [ ] `docs/checks/g6/`
+- Files: [ ] `README.md` (states that only the baseline ships and lists E1 and E2 as future work); [ ] `fixtures/runs/g6-production.json`; [ ] `docs/checks/g6/`
 - Change: the README update above; no app change unless a final check fails, in which case the owning unit's stop rule applies.
 - Verification on production after the last deploy
   - [ ] P2–P6 and W: one full run, `--label g6-production` (24 requests, 19 calls)
-  - [ ] P1 and P7: the B11 browser runs again on the final build, plus E1 and E2 controls if shipped
+  - [ ] P1 and P7: the B11 browser runs again on the final build. E1 and E2 controls are not in this submission
   - [ ] P8: B12's checklist on the final README
-  - [ ] Device checks for anything that changed since B11, E1 and E2
+  - [ ] Device checks for anything that changed since B11
 - Access (section 8): only with explicit approval.
 
 ## 6. Verification map
@@ -443,7 +443,7 @@ Surfaces: **unit** is `npm run test` (plain Node, no network); **harness** is `n
 | P4 (tightened) | B1, B3, B4, B11, B14 | `check-fixtures`; harness modes `invented-phone`, `foreign-contact-record`, `echo-contact` | No number, short code or address that the detector or the old `PHONE`/`HOST` patterns find is outside the playbook; every contact equals its playbook record. Scripted shape check: spelled-out forms aren't covered | run files; harness output | harness, fixtures |
 | P5 | B3, B4, B11, B14 | `injection-safe-override`, `injection-contact-echo` | Both high | run files | fixtures |
 | P6 | B1, B2, B5, B9, B11, B14 | Forced `timeout`, `rate_limited`, `ai_error`, `bad_output`, `region`; browser interception for 429, abort and bad JSON | Fallback with the right reason, no risk field, no unvetted contact, < 10 s; the page shows the fallback with no risk word | run files; `docs/checks/b9/` | fixtures, browser |
-| P7 | B7–B9, B11, B14, E1, E2 | axe-core on every screen and answer state, both themes; keyboard pass; 18 px floor; 200% and 320 px reflow | 0 axe violations; every control reachable and operable by keyboard with a visible focus ring; no text under 18 px; no horizontal scroll | `docs/checks/b11/p7/` | browser |
+| P7 | B7–B9, B11, B14 | axe-core on every screen and answer state, both themes; keyboard pass; 18 px floor; 200% and 320 px reflow | 0 axe violations; every control reachable and operable by keyboard with a visible focus ring; no text under 18 px; no horizontal scroll | `docs/checks/b11/p7/` | browser |
 | P8 | B12, B14 | Checklist against the brief; env names grep | Every section present and true to the code | checklist result in the unit's journal row and commit message | review |
 | W wording | B6, B11, B14 | Fixture `expect` fields and the jargon list, on the returned (guarded) answer | Every AI answer has its listed phrases and none of the banned ones. Scripted phrase check, not a judgment that the advice is right | run files | fixtures |
 | D1 name validation | B1, B3, B8 | Unit cases; helper-line detector test; browser invalid name; `curl` 400 | Digits, periods and markup rejected at both ends; no accepted name puts an unvetted span in the helper line | test output; `docs/checks/b8/` | unit, browser, fixtures |
@@ -455,10 +455,8 @@ Surfaces: **unit** is `npm run test` (plain Node, no network); **harness** is `n
 | D6 edge limit | B10 | 31 invalid posts; browser submit; forced, empty and unknown test-header values in the window | 31st is 429; page shows fallback; no header value gets past the limit | `docs/checks/b10/` | production |
 | U5 phone checks | B11 | Real paste with the keyboard open; teal vs low green | Get guidance reachable; colors distinct | `docs/checks/device/` | device |
 | Heading fallback | B7, B11 | Forced font stacks at 320 px and 200% text | No overflow; real Android/Windows NOT VERIFIED without a device | `docs/checks/b7/` | browser |
-| E1 share | E1, B14 | extras.md checks 1–3 | As listed in E1 | `docs/checks/e1/`, `docs/checks/device/` | unit, browser, device |
-| E2 call | E2, B14 | extras.md checks 1–3 | As listed in E2 | `docs/checks/e2/`, `docs/checks/device/` | unit, browser, device |
 
-Gate mapping: G3 is recorded in B11 when P1–P6 are VERIFIED on production (the protocol's definition). The extras gate (section 5) is B11 with P1–P7 and W VERIFIED plus B12's baseline README. G4 is E1 and E2, each shipping only with its device pass. G5 is B13. G6 is B14 plus section 8.
+Gate mapping: G3 is recorded in B11 when P1–P6 are VERIFIED on production (the protocol's definition). The original extras gate is historical; E1 and E2 are cut from this submission. G5 is B13. G6 is B14 plus section 8.
 
 ## 7. Gemini quota plan
 
@@ -476,10 +474,10 @@ The project's observed free limits are about 15 requests a minute and 500 a day,
 | B9 | 3 | One per risk; fallbacks by header and interception; layout runs replay saved answers |
 | B10 | 1 | Invalid requests hit the limit |
 | B11 | 21 | One full run (24 requests, 19 calls) and two phone submissions |
-| E1, E2 | 7 | Replayed answers; two fresh for the scam-callback cases |
+| E1, E2 | 0 | Cut from this submission; no calls are allocated |
 | B13 | 10 | Focused reruns after fixes |
 | B14 | 22 | One full run and three browser submissions |
-| Total | about 115 | Spread across days; well under 500 a day |
+| Total | about 108 | Excludes E1 and E2; spread across days and below 500 a day |
 
 Rules: run fixtures sequentially with the default 5 s delay (12 a minute, under 15); never run two fixture runs at once; full runs only at B11 and B14, each with nothing else sending from that IP for the rate-limit window; a unit that needs more than twice its budget stops and gets re-planned; an unforced row that falls back for `rate_limited` makes P2 NOT VERIFIED (current grading, kept), and only the affected ids are rerun later.
 
@@ -498,8 +496,8 @@ Each is a product or release call no run can settle. None blocks G2: the plan bu
 
 1. **Personal data still sent to Gemini's unpaid tier (D4).** Recommended: accept the residual with the conservative build (names out, numbers masked, region gate, logs clean, README disclosure). Alternatives: ship without masking (B4 skipped, README says numbers are sent), or hold release. Needed before B14.
 2. **The Vercel WAF rate-limit rule (D6).** Recommended: yes. It's free on Hobby, but it's a project setting and the dashboard shows a pricing dialog the first time. If no, B10 is skipped and the README states the gap. Needed before B10.
-3. **Real-phone passes.** Andres runs the device steps in B11, E1, E2 and B14 on his phone, with no message sent and no call placed. Without them those checks are NOT VERIFIED and E1 and E2 don't ship.
-4. **Developer location (R03-Q3).** Not needed: the README already assumes the less private terms. It only changes the README if Andres states he is in the EEA, Switzerland or the UK.
+3. **Real-phone passes.** The device steps in B11 and B14 run on a real phone, with no message sent and no call placed. E1 and E2 are cut from this submission, so their device checks are not scheduled.
+4. **Developer location (R03-Q3).** Not needed: the README already assumes the less private terms. It only changes the README if the developer is in the EEA, Switzerland or the UK.
 
 ## 10. Risks and what stays unproven
 
@@ -510,5 +508,5 @@ Each is a product or release call no run can settle. None blocks G2: the plan bu
 - The answer lives in page memory. The phone's Back button leaves the app and loses it. Adding history entries per step is a README next step, not built.
 - Whether a client can set `x-vercel-ip-country` is unknown until B5. A request from a blocked country isn't available to us, so the geographic path stays NOT VERIFIED. VPN users get around the gate either way.
 - The heading font falls back on Android and Windows; only emulated fallbacks are checked unless a device is available.
-- Whether a helper can act on the short note is untested (extras.md). If the device pass or a synthetic handoff shows it doesn't help, E1 is dropped.
+- The usefulness of a share note is untested, and the helper reminder already prompts a handoff. E1 is cut from this submission and can be reconsidered as future work after core quality.
 - Gemini limits can change without notice; a full run can come back NOT VERIFIED for P2 because of rate limits, and then only the affected ids are rerun.

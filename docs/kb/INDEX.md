@@ -35,7 +35,7 @@ Claim blocks R00-F1… with sources, implications for D1–D6 and open questions
 
 | File | What it holds |
 |---|---|
-| `extras.md` | D5, the one canonical U6 outcome: extras ranked with a cut line. Build share-with-trusted-person, then tap-to-call vetted helplines; stop there. Required work comes first and is never counted as an extra |
+| `extras.md` | D5's historical U6 ranking and accepted design: the share note, then tap-to-call. Both extras were cut from this submission and remain future work |
 | `synthesis.md` | Base (C), grafts with their source, synthesis and judge scores and where they disagree, a superseded draft, verification result |
 | `verdict.md` | The judge's scores, checked claims and recommended ranking |
 | `brief.md`, `rubric.md`, `judge-brief.md`, `candidate-a.md`, `candidate-b.md`, `candidate-c.md` | What each candidate and the judge were given, and the three candidate rankings |
@@ -45,7 +45,7 @@ Claim blocks R00-F1… with sources, implications for D1–D6 and open questions
 
 | File | What it holds |
 |---|---|
-| `docs/plan.md` | The build plan: settled D1–D4 and D6 contracts (request and response shapes, contact guard, persistence, personal data, abuse and quota), build units B1–B14 and extras E1–E2 in order with checks, verification map for P1–P8 and W, Gemini call budget, access steps, decisions that need Andres |
+| `docs/plan.md` | The build plan: settled D1–D4 and D6 contracts (request and response shapes, contact guard, persistence, personal data, abuse and quota), build units B1–B14 in current order, E1–E2 design specs and checks retained as future work but cut from this submission, verification map for P1–P8 and W, Gemini call budget, access steps, release decisions |
 | `docs/research/reviews/round1-response.md` | Answers to every objection in the one independent plan review. The raw review is not published |
 | `docs/research/u7/contact-spike.mjs`, `contact-spike.out.txt` | Local probe for the contact detector, masking and guard against fixtures and 50 saved answers. No network |
 

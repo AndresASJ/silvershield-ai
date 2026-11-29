@@ -6,6 +6,11 @@ This is the one canonical U6 outcome. A separate, unpublished draft reached the 
 
 Tags follow the brief: `[SRC]` KB claim, note or file; `[CODE]` source read, not executed; `[EXP]` something run, with the command; `[INFERENCE, low|med|high]` reasoning.
 
+## Current submission status
+
+Andres cut E1 and E2 from this submission and started B13 on 2026-11-28. Both remain future work; neither is waiting on checks. The ranking and acceptance criteria below preserve U6's historical proposal. The trusted-person reminder already prompts a handoff. Demand for a separate share note is unvalidated, and it could forward an incorrect model verdict. Core quality comes first.
+
+
 ## Summary
 
 Required work comes first and is never an extra (next section). Then, in this order, while each one's own check passes:

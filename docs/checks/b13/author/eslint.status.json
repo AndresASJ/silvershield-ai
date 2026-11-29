@@ -1,0 +1,1 @@
+{"command":"npm run lint -- --format json --output-file=docs/checks/b13/author/eslint.json","exitCode":0}

@@ -1,0 +1,1 @@
+{"command":"node --conditions=react-server --test src/lib/get-guidance.test.ts","exitCode":0}

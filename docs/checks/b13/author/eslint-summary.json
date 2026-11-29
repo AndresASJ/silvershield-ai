@@ -1,0 +1,54 @@
+{
+  "files": 42,
+  "errors": 0,
+  "warnings": 3,
+  "findings": [
+    {
+      "filePath": "/Users/andres/Developer/SilverShield.ai/src/lib/advice.test.ts",
+      "errorCount": 0,
+      "warningCount": 2,
+      "messages": [
+        {
+          "ruleId": "@typescript-eslint/no-unused-vars",
+          "severity": 1,
+          "message": "'_kb' is defined but never used.",
+          "line": 60,
+          "column": 32,
+          "nodeType": "Identifier",
+          "messageId": "unusedVar",
+          "endLine": 60,
+          "endColumn": 35
+        },
+        {
+          "ruleId": "@typescript-eslint/no-unused-vars",
+          "severity": 1,
+          "message": "'_source' is defined but never used.",
+          "line": 60,
+          "column": 45,
+          "nodeType": "Identifier",
+          "messageId": "unusedVar",
+          "endLine": 60,
+          "endColumn": 52
+        }
+      ]
+    },
+    {
+      "filePath": "/Users/andres/Developer/SilverShield.ai/src/lib/guidance.ts",
+      "errorCount": 0,
+      "warningCount": 1,
+      "messages": [
+        {
+          "ruleId": "@typescript-eslint/no-unused-vars",
+          "severity": 1,
+          "message": "'Advice' is assigned a value but only used as a type.",
+          "line": 82,
+          "column": 7,
+          "nodeType": "Identifier",
+          "messageId": "usedOnlyAsType",
+          "endLine": 82,
+          "endColumn": 13
+        }
+      ]
+    }
+  ]
+}
