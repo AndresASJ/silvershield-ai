@@ -230,7 +230,7 @@ h1 {
   font-weight: 650;
 }
 
-/* ---------- risk bands (used by the answer screen in B9) ---------- */
+/* ---------- risk bands (the answer screen) ---------- */
 .tone-high {
   --bg: var(--high-bg);
   --edge: var(--high-edge);
@@ -427,12 +427,91 @@ h1 {
   cursor: pointer;
 }
 
-/* The skeleton answer card until B9 replaces it. */
-.card {
-  border: 2px solid var(--rule);
-  border-radius: 0.75rem;
-  padding: 1.5rem;
+/* ---------- compact answer A (B9) ---------- */
+/* The band's color backs up the heading's words; it never stands alone. */
+.answer .a-verdict {
+  background: var(--bg);
+  border-left: 8px solid var(--edge);
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+  margin: 0 0 1.25rem;
+}
+
+.answer .a-verdict h1 {
+  font-size: 1.75rem;
+  margin: 0;
+}
+
+.answer .a-sub {
+  margin: 0.5rem 0 0;
+}
+
+.answer .a-section {
+  margin: 0 0 1.25rem;
+}
+
+.answer .a-section h2 {
+  font-size: 1.125rem;
+  font-weight: 650;
+  color: var(--ink-2);
+  margin: 0 0 0.25rem;
+}
+
+.answer .a-action {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.35;
   background: var(--surface);
+  border: 2px solid var(--edge);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin: 0;
+}
+
+.answer ol {
+  list-style: decimal;
+  margin: 0 0 1rem;
+  padding-left: 1.75rem;
+}
+
+.answer li {
+  margin-bottom: 0.5rem;
+}
+
+.answer .helper-line {
+  font-weight: 650;
+}
+
+.answer .contacts li {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin: 0 0 0.5rem;
+}
+
+.contacts .name {
+  display: block;
+  font-weight: 650;
+}
+
+.contacts .how {
+  display: block;
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--brand);
+  overflow-wrap: anywhere;
+}
+
+.contacts .use {
+  display: block;
+  font-size: 1.125rem;
+  color: var(--ink-2);
+}
+
+.answer .thanks {
+  color: var(--ink-2);
+  margin: 0 0 1rem;
 }
 
 /* ---------- focus rings ---------- */
@@ -441,10 +520,6 @@ h1 {
 .seg input:focus-visible + span {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
-}
-
-#answer:focus {
-  outline: none;
 }
 
 /* ---------- motion: only in answer to a tap, none under reduced motion ---------- */
@@ -463,6 +538,11 @@ h1 {
 
   .enter-back > .stage {
     animation: enter-back 280ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+
+  /* The answer fades in from 0.2 after Get guidance. It never moves and never starts invisible. */
+  .enter-answer > .stage {
+    animation: enter-answer 240ms ease-out both;
   }
 
   /* The slide must not add a sideways scrollbar on narrow phones; the clip lasts only as long as the slide. */
@@ -502,6 +582,15 @@ h1 {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+@keyframes enter-answer {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 1;
   }
 }
 

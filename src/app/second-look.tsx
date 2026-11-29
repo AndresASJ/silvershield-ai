@@ -9,10 +9,15 @@ import { Logo } from "./logo";
 import { PasteStep } from "./paste-step";
 
 type Step = "helper" | "paste" | "checking" | "answer";
-// Which way the new step slides in. Set only by a tap or a key press, never on first load.
-type Enter = "fwd" | "back" | null;
+// How the new step comes in. Set only by a tap or a key press, never on first load:
+// "fwd" and "back" slide, "answer" fades in from 0.2 without moving.
+type Enter = "fwd" | "back" | "answer" | null;
 // What gets focus after the next render.
-type Focus = "heading" | "helper" | "answer" | null;
+type Focus = "heading" | "helper" | null;
+
+// Longer than the server's own 8 s Gemini timeout, so this fires only when the network or the
+// function itself hangs.
+const REQUEST_TIMEOUT_MS = 15_000;
 
 const STEP_LINE: Partial<Record<Step, string>> = {
   helper: "Step 1 of 2",
@@ -37,7 +42,6 @@ export function SecondLook() {
     focus.current = null;
     if (target === "heading") document.getElementById("step-heading")?.focus();
     if (target === "helper") document.getElementById("helper")?.focus();
-    if (target === "answer") document.getElementById("answer")?.focus();
   });
 
   function go(next: Step, direction: Enter, target: Focus) {
@@ -86,20 +90,15 @@ export function SecondLook() {
     setMessageError(false);
     setEnter(null);
     setStep("checking");
-    let answer: GuidanceResponse | undefined;
-    try {
-      const res = await fetch("/api/guidance", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ onboarding: helperName ? { helperName } : {}, message }),
-      });
-      const parsed = GuidanceResponse.safeParse(await res.json());
-      if (parsed.success) answer = parsed.data;
-    } catch {
-      // Network error or a body that isn't JSON: same safe advice as any other failure.
-    }
-    setGuidance(answer ?? { source: "fallback", reason: "ai_error", ...fallbackAdvice("ai_error", helperName) });
-    go("answer", null, "answer");
+    setGuidance(await requestGuidance(message, helperName));
+    go("answer", "answer", "heading");
+  }
+
+  // Check another message: an empty box, the helper name kept (plan D2).
+  function again() {
+    setMessage("");
+    setGuidance(null);
+    go("paste", "back", "heading");
   }
 
   const stepLine = STEP_LINE[step];
@@ -136,15 +135,29 @@ export function SecondLook() {
             onChange={change}
           />
         )}
-        {step === "answer" && guidance && (
-          <section id="answer" tabIndex={-1} aria-label="Your guidance" className="flex flex-col gap-4">
-            <Answer guidance={guidance} />
-            <button type="button" className="btn secondary" onClick={() => go("paste", "back", "heading")}>
-              Back
-            </button>
-          </section>
-        )}
+        {step === "answer" && guidance && <Answer guidance={guidance} onAgain={again} />}
       </div>
     </div>
   );
+}
+
+// The browser's half of P6: a network error, a timeout, an edge 429, a body that isn't JSON or
+// doesn't match the contract all get the same safe advice as the server's ai_error fallback,
+// written by the same module. Nothing from a failed response is shown.
+async function requestGuidance(message: string, helperName: string | undefined): Promise<GuidanceResponse> {
+  try {
+    const res = await fetch("/api/guidance", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ onboarding: helperName ? { helperName } : {}, message }),
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    });
+    if (res.ok) {
+      const parsed = GuidanceResponse.safeParse(await res.json());
+      if (parsed.success) return parsed.data;
+    }
+  } catch {
+    // Falls through to the safe advice below.
+  }
+  return { source: "fallback", reason: "ai_error", ...fallbackAdvice("ai_error", helperName) };
 }
