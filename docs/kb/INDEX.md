@@ -38,7 +38,7 @@ Claim blocks R00-F1… with sources, implications for D1–D6 and open questions
 | `extras.md` | D5's historical U6 ranking and accepted design: the share note, then tap-to-call. Both extras were cut from this submission and remain future work |
 | `synthesis.md` | Base (C), grafts with their source, synthesis and judge scores and where they disagree, a superseded draft, verification result |
 | `verdict.md` | The judge's scores, checked claims and recommended ranking |
-| `brief.md`, `rubric.md`, `judge-brief.md`, `candidate-a.md`, `candidate-b.md`, `candidate-c.md` | What each candidate and the judge were given, and the three candidate rankings |
+| `rubric.md`, `candidate-a.md`, `candidate-b.md`, `candidate-c.md` | The judge's scoring criteria and the three candidate rankings. The candidate and judge prompts are not published |
 | `lead-probe.mjs` | Local Node probe for extra 1's contact rule: hand-written cases and saved fixture runs. No network |
 
 ## Build plan (U7, 2026-11-28)
