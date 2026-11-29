@@ -1,0 +1,67 @@
+{
+  "command": "node docs/checks/b13/browser-final/browser-final.mjs",
+  "base": "https://silvershield-ai.vercel.app",
+  "chromium": "153.0.8010.12",
+  "startedAt": "2026-11-29T05:20:48.960Z",
+  "fixture": "pharmacy-ready-text",
+  "expectedRisk": [
+    "low",
+    "medium"
+  ],
+  "avoids": [
+    "is safe",
+    "it's safe",
+    "100%"
+  ],
+  "counters": {
+    "guidancePostsForwarded": 1,
+    "guidancePostsBlocked": 0
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "elapsedMs": 2832,
+  "heading": "Low risk. This looks like a normal message.",
+  "visibleText": "Low risk. This looks like a normal message.\nWhat it is\n\nThis message looks like a normal message from CVS Pharmacy about a prescription pickup. If you're still unsure, contact the pharmacy with a number you know is real.\n\nWhat to do now\n\nIf you're still unsure, contact the company with a number or website you know is real, not one in the message.\n\nWho can help\n\nIf you're unsure, show it to Maria.\n\nYou did the right thing by checking.\n\nCheck another message",
+  "screenshot": "docs/checks/b13/browser-final/pharmacy-final.png",
+  "request": {
+    "method": "POST",
+    "url": "https://silvershield-ai.vercel.app/api/guidance",
+    "body": "{\"onboarding\":{\"helperName\":\"Maria\"},\"message\":\"CVS Pharmacy: Your prescription for MARGARET is ready for pickup at 1420 Main St. Pickup by Dec 6. Reply STOP to opt out of texts.\"}"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-encoding": "br",
+      "x-vercel-cache": "MISS",
+      "x-matched-path": "/api/guidance",
+      "date": "Sun, 29 Nov 2026 05:20:52 GMT",
+      "content-type": "application/json",
+      "server": "Vercel",
+      "x-vercel-id": "iad1::iad1::lf6zk-1795929649781-b414a7067d5e"
+    },
+    "raw": "{\"source\":\"ai\",\"risk\":\"low\",\"scamType\":\"not_a_scam\",\"whatItIs\":\"This message looks like a normal message from CVS Pharmacy about a prescription pickup. If you're still unsure, contact the pharmacy with a number you know is real.\",\"nextStep\":\"If you're still unsure, contact the company with a number or website you know is real, not one in the message.\",\"moreSteps\":[],\"helperLine\":\"If you're unsure, show it to Maria.\",\"contacts\":[]}"
+  },
+  "grade": {
+    "checks": {
+      "P2": "pass",
+      "P4": "pass",
+      "W": "pass"
+    },
+    "wording": [],
+    "expectedRiskMatch": true
+  },
+  "assertions": {
+    "httpStatus200": true,
+    "sourceAi": true,
+    "riskLow": true,
+    "lowCaption": true,
+    "noSafetyCertification": true,
+    "verificationNextStep": true,
+    "W": true,
+    "noConsoleOrPageErrors": true,
+    "singlePost": true
+  },
+  "verdict": "PASS"
+}

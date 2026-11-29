@@ -20,3 +20,10 @@ E1 and E2 were cut from this submission. The README, plan, vision, U6 outcome an
 - The focused run against the confirmed production alias returned AI replies for three of four messages; all three passed W. The pharmacy request returned the existing timeout fallback after 8,124 ms. All five forced P6 checks passed. P3/P4/P6/W are VERIFIED; P2 is NOT VERIFIED; P5 is INCONCLUSIVE because the subset omitted injection fixtures. The checker exited 1. See `docs/checks/b13/author/production-fixtures-alias.log` and `fixtures/runs/b13-s1-production-f1455.json`.
 - After the pharmacy timeout, no browser submission or screenshot was made and the fifth allocated model request was not spent. The alias run used four message submissions (three AI replies, one timeout fallback) plus five forced fallback requests. The protected deployment run returned nine HTTP 401 responses before the application.
 
+## Targeted pharmacy browser recheck
+
+- One fresh submission was authorized for the affected fixture after the partial run. A browser driver opened the actual production UI in a fresh Chromium context, pasted the exact pharmacy fixture, and clicked Get guidance once. The driver forwarded one guidance POST and made no retry.
+- The response was HTTP 200, source AI, and Low risk. The current checker passed P2, P4, and W. The UI said the message looks normal, gave a trusted way to check, and made no safety guarantee. The [raw result](../../checks/b13/browser-final/browser-final-results.json), [driver log](../../checks/b13/browser-final/browser-final.log), and [screenshot](../../checks/b13/browser-final/pharmacy-final.png) preserve the check.
+- The [binding record](../../checks/b13/tested-binding.json) ties the tested alias to the source revision through the Ready deployment and the commit-specific successful Vercel status. Source revision remains f1455cb5ec9743e87cee8855f66314a0edb57ee7.
+- B13 used five model attempts in total. The earlier timeout remains failed evidence in its original run. This single fresh answer verifies the targeted fix; it does not guarantee future model wording or replace B14's full fixture run.
+

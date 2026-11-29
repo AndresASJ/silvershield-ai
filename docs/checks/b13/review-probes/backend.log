@@ -1,0 +1,54 @@
+{"event":"guidance_fallback","reason":"rate_limited","forced":null,"error":{"name":"ApiError","status":429}}
+{
+  "command": "node --conditions=react-server docs/checks/b13/review-probes/backend.ts",
+  "savedProviderEvidence": "docs/checks/b9/production/responses/pharmacy-ready-text.json",
+  "mode": "saved model JSON replayed through real POST + installed SDK with intercepted fetch",
+  "externalRequests": 0,
+  "freshGeminiCalls": 0,
+  "observed": {
+    "status": 200,
+    "source": "ai",
+    "whatItIs": "This is a normal pickup notice from a pharmacy. The main sign that it is safe is that it asks for no money, passwords, or personal details.",
+    "containsSafe": true,
+    "harnessChecks": {
+      "P2": "pass",
+      "P4": "pass",
+      "W": "pass"
+    }
+  },
+  "rateLimit": {
+    "status": 200,
+    "body": {
+      "source": "fallback",
+      "reason": "rate_limited",
+      "whatItIs": "We couldn't check this message just now. Until you can, treat it with care.",
+      "nextStep": "Don't reply, don't click any link, and don't send money or gift cards.",
+      "moreSteps": [
+        "If it says it's from a company or an agency, contact them with a number you already trust, like the one on your card or bill.",
+        "Show the message to Maria before you do anything.",
+        "You can try Second Look again in a few minutes."
+      ],
+      "helperLine": null,
+      "contacts": [
+        {
+          "id": "aarp-helpline",
+          "kind": "call",
+          "name": "AARP Fraud Watch Network Helpline",
+          "phone": "877-908-3360",
+          "use": "Call if you think you, a relative or a friend is being targeted by a scam"
+        }
+      ]
+    },
+    "interceptedAttempts": 1
+  },
+  "calls": [
+    {
+      "mode": "saved-low",
+      "host": "generativelanguage.googleapis.com"
+    },
+    {
+      "mode": "rate-limit",
+      "host": "generativelanguage.googleapis.com"
+    }
+  ]
+}

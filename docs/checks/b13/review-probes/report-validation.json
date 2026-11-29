@@ -1,0 +1,8 @@
+{
+  "result": "PASS",
+  "findings": [
+    "B13-S1"
+  ],
+  "evidencePathsPresent": true,
+  "probeResultsConsistent": true
+}

@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-11-29T05:23:58.190Z",
+  "result": "passed",
+  "sourceCommit": "f1455cb5ec9743e87cee8855f66314a0edb57ee7",
+  "productionAlias": "https://silvershield-ai.vercel.app",
+  "deployment": {
+    "id": "dpl_DSGcgqTQhjT9PCg54qXTpMLn3J74",
+    "readyState": "READY",
+    "url": "silvershield-1j9t0tdpt-asj17.vercel.app",
+    "aliases": [
+      "silvershield-ai.vercel.app",
+      "silvershield-ai-asj17.vercel.app",
+      "silvershield-ai-git-main-asj17.vercel.app"
+    ]
+  },
+  "githubStatus": [
+    {
+      "context": "Vercel",
+      "state": "success",
+      "target_url": "https://vercel.com/asj17/silvershield-ai/DSGcgqTQhjT9PCg54qXTpMLn3J74"
+    }
+  ],
+  "commands": [
+    "vercel inspect https://silvershield-ai.vercel.app --json",
+    "gh api repos/AndresASJ/silvershield-ai/commits/f1455cb5ec9743e87cee8855f66314a0edb57ee7/status"
+  ],
+  "method": "The successful commit-specific GitHub Vercel status targets the same Ready deployment independently resolved from the public production alias. The response headers and CLI inspect output do not expose a source SHA."
+}

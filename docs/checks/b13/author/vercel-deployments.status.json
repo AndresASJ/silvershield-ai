@@ -1,0 +1,1 @@
+{"command":"vercel ls --environment production --limit 5 --json","exitCode":0}

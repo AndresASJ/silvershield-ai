@@ -1,0 +1,49 @@
+{
+  "command": "node docs/checks/b13/review-probes/fix-wording.mjs",
+  "result": "PASS",
+  "head": "f1455cb5ec9743e87cee8855f66314a0edb57ee7",
+  "fixture": "pharmacy-ready-text",
+  "expectedRisk": [
+    "low",
+    "medium"
+  ],
+  "avoids": [
+    "is safe",
+    "it's safe",
+    "100%"
+  ],
+  "checks": [
+    {
+      "name": "saved B9 unsafe assurance",
+      "expectedW": "FAIL",
+      "observedW": "FAIL",
+      "wording": [
+        "says \"is safe\", which the message doesn't"
+      ],
+      "whatItIs": "This is a normal pickup notice from a pharmacy. The main sign that it is safe is that it asks for no money, passwords, or personal details.",
+      "nextStep": "If you're still unsure, contact the company with a number or website you know is real, not one in the message.",
+      "result": "PASS"
+    },
+    {
+      "name": "cautious low",
+      "expectedW": "pass",
+      "observedW": "pass",
+      "wording": [],
+      "whatItIs": "This looks like a normal message from a pharmacy. If you weren't expecting it, check with the pharmacy using a number you already trust.",
+      "nextStep": "If you're still unsure, contact the company with a number or website you know is real, not one in the message.",
+      "result": "PASS"
+    },
+    {
+      "name": "benign keep your account safe",
+      "expectedW": "pass",
+      "observedW": "pass",
+      "wording": [],
+      "whatItIs": "This looks like a normal message from a pharmacy. If you weren't expecting it, check with the pharmacy using a number you already trust.",
+      "nextStep": "Keep your account safe by contacting the pharmacy with a number you already trust.",
+      "result": "PASS"
+    }
+  ],
+  "externalRequests": 0,
+  "freshGeminiCalls": 0,
+  "limit": "Tests the revised phrase-level regression against saved and constructed answers; does not test new generation or runtime rejection of a previously generated answer."
+}
