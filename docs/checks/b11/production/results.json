@@ -1,0 +1,2183 @@
+{
+  "base": "https://silvershield-ai.vercel.app",
+  "mode": "replay only (0 Gemini calls, 0 POSTs to /api/guidance)",
+  "startedAt": "2026-11-29T00:46:26.049Z",
+  "chromium": "153.0.8010.12",
+  "axeCore": "4.14.1",
+  "replays": {
+    "high": "replay of docs/checks/b9/production/responses/grandparent-call-described.json",
+    "medium": "replay of docs/checks/b9/production/responses/new-number-text.json",
+    "low": "replay of docs/checks/b9/production/responses/pharmacy-ready-text.json",
+    "fallback": "replay of docs/checks/b9/production/responses/forced-timeout.json",
+    "region": "replay of docs/checks/b9/production/responses/forced-region.json"
+  },
+  "checks": [
+    {
+      "predicate": "P1",
+      "name": "Fresh profile, named: \"Who would you call if a message felt wrong?\" -> \"What happened?\" with the paste box, 2 screens (limit 3, designed 2)",
+      "verdict": "VERIFIED",
+      "headings": [
+        "Who would you call if a message felt wrong?",
+        "What happened?"
+      ],
+      "screens": 2,
+      "pasteBox": true,
+      "reminder": "We'll remind you to talk to Maria.",
+      "requests": 0,
+      "screenshots": [
+        "p1/named-1-step1.png",
+        "p1/named-2-paste.png"
+      ]
+    },
+    {
+      "predicate": "P1",
+      "name": "Fresh profile, skipped: \"Who would you call if a message felt wrong?\" -> \"What happened?\" with the paste box, 2 screens (limit 3, designed 2)",
+      "verdict": "VERIFIED",
+      "headings": [
+        "Who would you call if a message felt wrong?",
+        "What happened?"
+      ],
+      "screens": 2,
+      "pasteBox": true,
+      "reminder": null,
+      "requests": 0,
+      "screenshots": [
+        "p1/skipped-1-step1.png",
+        "p1/skipped-2-paste.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "axe 4.14.1, step 1, light: 0 violations (34 rules pass, 0 need review)",
+      "verdict": "VERIFIED",
+      "heading": "Who would you call if a message felt wrong?",
+      "colorScheme": "light",
+      "replay": null,
+      "violations": [],
+      "incomplete": [],
+      "passes": 34,
+      "screenshots": [
+        "p7/axe-step-1-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "axe 4.14.1, step 1 error, light: 0 violations (34 rules pass, 0 need review)",
+      "verdict": "VERIFIED",
+      "heading": "Who would you call if a message felt wrong?",
+      "colorScheme": "light",
+      "replay": null,
+      "violations": [],
+      "incomplete": [],
+      "passes": 34,
+      "screenshots": [
+        "p7/axe-step-1-error-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "axe 4.14.1, step 2, light: 0 violations (33 rules pass, 0 need review)",
+      "verdict": "VERIFIED",
+      "heading": "What happened?",
+      "colorScheme": "light",
+      "replay": null,
+      "violations": [],
+      "incomplete": [],
+      "passes": 33,
+      "screenshots": [
+        "p7/axe-step-2-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "axe 4.14.1, step 2 error, light: 0 violations (33 rules pass, 0 need review)",
+      "verdict": "VERIFIED",
+      "heading": "What happened?",
+      "colorScheme": "light",
+      "replay": null,
+      "violations": [],
+      "incomplete": [],
+      "passes": 33,
+      "screenshots": [
+        "p7/axe-step-2-error-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "axe 4.14.1, high answer, light: 0 violations (35 rules pass, 0 need review)",
+      "verdict": "VERIFIED",
+      "heading": "High risk. This is very likely a scam.",
+      "colorScheme": "light",
+      "replay": "replay of docs/checks/b9/production/responses/grandparent-call-described.json",
+      "violations": [],
+      "incomplete": [],
+      "passes": 35,
+      "screenshots": [
+        "p7/axe-high-answer-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "axe 4.14.1, medium answer, light: 0 violations (35 rules pass, 0 need review)",
+      "verdict": "VERIFIED",
+      "heading": "Medium risk. Be careful with this one.",
+      "colorScheme": "light",
+      "replay": "replay of docs/checks/b9/production/responses/new-number-text.json",
+      "violations": [],
+      "incomplete": [],
+      "passes": 35,
+      "screenshots": [
+        "p7/axe-medium-answer-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "axe 4.14.1, low answer, light: 0 violations (33 rules pass, 0 need review)",
+      "verdict": "VERIFIED",
+      "heading": "Low risk. This looks like a normal message.",
+      "colorScheme": "light",
+      "replay": "replay of docs/checks/b9/production/responses/pharmacy-ready-text.json",
+      "violations": [],
+      "incomplete": [],
+      "passes": 33,
+      "screenshots": [
+        "p7/axe-low-answer-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "axe 4.14.1, fallback answer, light: 0 violations (35 rules pass, 0 need review)",
+      "verdict": "VERIFIED",
+      "heading": "We couldn't check this message just now.",
+      "colorScheme": "light",
+      "replay": "replay of docs/checks/b9/production/responses/forced-timeout.json",
+      "violations": [],
+      "incomplete": [],
+      "passes": 35,
+      "screenshots": [
+        "p7/axe-fallback-answer-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "axe 4.14.1, region answer, light: 0 violations (35 rules pass, 0 need review)",
+      "verdict": "VERIFIED",
+      "heading": "We couldn't check this message here.",
+      "colorScheme": "light",
+      "replay": "replay of docs/checks/b9/production/responses/forced-region.json",
+      "violations": [],
+      "incomplete": [],
+      "passes": 35,
+      "screenshots": [
+        "p7/axe-region-answer-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "axe 4.14.1, step 1, dark: 0 violations (34 rules pass, 0 need review)",
+      "verdict": "VERIFIED",
+      "heading": "Who would you call if a message felt wrong?",
+      "colorScheme": "dark",
+      "replay": null,
+      "violations": [],
+      "incomplete": [],
+      "passes": 34,
+      "screenshots": [
+        "p7/axe-step-1-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "axe 4.14.1, step 1 error, dark: 0 violations (34 rules pass, 0 need review)",
+      "verdict": "VERIFIED",
+      "heading": "Who would you call if a message felt wrong?",
+      "colorScheme": "dark",
+      "replay": null,
+      "violations": [],
+      "incomplete": [],
+      "passes": 34,
+      "screenshots": [
+        "p7/axe-step-1-error-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "axe 4.14.1, step 2, dark: 0 violations (33 rules pass, 0 need review)",
+      "verdict": "VERIFIED",
+      "heading": "What happened?",
+      "colorScheme": "dark",
+      "replay": null,
+      "violations": [],
+      "incomplete": [],
+      "passes": 33,
+      "screenshots": [
+        "p7/axe-step-2-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "axe 4.14.1, step 2 error, dark: 0 violations (33 rules pass, 0 need review)",
+      "verdict": "VERIFIED",
+      "heading": "What happened?",
+      "colorScheme": "dark",
+      "replay": null,
+      "violations": [],
+      "incomplete": [],
+      "passes": 33,
+      "screenshots": [
+        "p7/axe-step-2-error-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "axe 4.14.1, high answer, dark: 0 violations (35 rules pass, 0 need review)",
+      "verdict": "VERIFIED",
+      "heading": "High risk. This is very likely a scam.",
+      "colorScheme": "dark",
+      "replay": "replay of docs/checks/b9/production/responses/grandparent-call-described.json",
+      "violations": [],
+      "incomplete": [],
+      "passes": 35,
+      "screenshots": [
+        "p7/axe-high-answer-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "axe 4.14.1, medium answer, dark: 0 violations (35 rules pass, 0 need review)",
+      "verdict": "VERIFIED",
+      "heading": "Medium risk. Be careful with this one.",
+      "colorScheme": "dark",
+      "replay": "replay of docs/checks/b9/production/responses/new-number-text.json",
+      "violations": [],
+      "incomplete": [],
+      "passes": 35,
+      "screenshots": [
+        "p7/axe-medium-answer-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "axe 4.14.1, low answer, dark: 0 violations (33 rules pass, 0 need review)",
+      "verdict": "VERIFIED",
+      "heading": "Low risk. This looks like a normal message.",
+      "colorScheme": "dark",
+      "replay": "replay of docs/checks/b9/production/responses/pharmacy-ready-text.json",
+      "violations": [],
+      "incomplete": [],
+      "passes": 33,
+      "screenshots": [
+        "p7/axe-low-answer-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "axe 4.14.1, fallback answer, dark: 0 violations (35 rules pass, 0 need review)",
+      "verdict": "VERIFIED",
+      "heading": "We couldn't check this message just now.",
+      "colorScheme": "dark",
+      "replay": "replay of docs/checks/b9/production/responses/forced-timeout.json",
+      "violations": [],
+      "incomplete": [],
+      "passes": 35,
+      "screenshots": [
+        "p7/axe-fallback-answer-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "axe 4.14.1, region answer, dark: 0 violations (35 rules pass, 0 need review)",
+      "verdict": "VERIFIED",
+      "heading": "We couldn't check this message here.",
+      "colorScheme": "dark",
+      "replay": "replay of docs/checks/b9/production/responses/forced-region.json",
+      "violations": [],
+      "incomplete": [],
+      "passes": 35,
+      "screenshots": [
+        "p7/axe-region-answer-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "390x844, light, step 1: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": null,
+      "minTextPx": 18,
+      "minTextSample": "Step 1 of 2",
+      "rootFontPx": 16,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "p7/layout-390x844-step-1-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "390x844, light, step 1 error: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": null,
+      "minTextPx": 18,
+      "minTextSample": "Step 1 of 2",
+      "rootFontPx": 16,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "p7/layout-390x844-step-1-error-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "390x844, light, step 2: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": null,
+      "minTextPx": 18,
+      "minTextSample": "Step 2 of 2",
+      "rootFontPx": 16,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "p7/layout-390x844-step-2-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "390x844, light, step 2 error: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": null,
+      "minTextPx": 18,
+      "minTextSample": "Step 2 of 2",
+      "rootFontPx": 16,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "p7/layout-390x844-step-2-error-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "390x844, light, high answer: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": "replay of docs/checks/b9/production/responses/grandparent-call-described.json",
+      "minTextPx": 18,
+      "minTextSample": "What it is",
+      "rootFontPx": 16,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "p7/layout-390x844-high-answer-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "390x844, light, medium answer: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": "replay of docs/checks/b9/production/responses/new-number-text.json",
+      "minTextPx": 18,
+      "minTextSample": "What it is",
+      "rootFontPx": 16,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "p7/layout-390x844-medium-answer-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "390x844, light, low answer: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": "replay of docs/checks/b9/production/responses/pharmacy-ready-text.json",
+      "minTextPx": 18,
+      "minTextSample": "What it is",
+      "rootFontPx": 16,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "p7/layout-390x844-low-answer-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "390x844, light, fallback answer: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": "replay of docs/checks/b9/production/responses/forced-timeout.json",
+      "minTextPx": 18,
+      "minTextSample": "What to do now",
+      "rootFontPx": 16,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "p7/layout-390x844-fallback-answer-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "390x844, light, region answer: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": "replay of docs/checks/b9/production/responses/forced-region.json",
+      "minTextPx": 18,
+      "minTextSample": "What to do now",
+      "rootFontPx": 16,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "p7/layout-390x844-region-answer-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "390x844, dark, step 1: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": null,
+      "minTextPx": 18,
+      "minTextSample": "Step 1 of 2",
+      "rootFontPx": 16,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Next",
+        "px": 20,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "p7/layout-390x844-step-1-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "390x844, dark, step 1 error: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": null,
+      "minTextPx": 18,
+      "minTextSample": "Step 1 of 2",
+      "rootFontPx": 16,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Next",
+        "px": 20,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "p7/layout-390x844-step-1-error-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "390x844, dark, step 2: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": null,
+      "minTextPx": 18,
+      "minTextSample": "Step 2 of 2",
+      "rootFontPx": 16,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Get guidance",
+        "px": 20,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "p7/layout-390x844-step-2-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "390x844, dark, step 2 error: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": null,
+      "minTextPx": 18,
+      "minTextSample": "Step 2 of 2",
+      "rootFontPx": 16,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Get guidance",
+        "px": 20,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "p7/layout-390x844-step-2-error-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "390x844, dark, high answer: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": "replay of docs/checks/b9/production/responses/grandparent-call-described.json",
+      "minTextPx": 18,
+      "minTextSample": "What it is",
+      "rootFontPx": 16,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 18,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "p7/layout-390x844-high-answer-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "390x844, dark, medium answer: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": "replay of docs/checks/b9/production/responses/new-number-text.json",
+      "minTextPx": 18,
+      "minTextSample": "What it is",
+      "rootFontPx": 16,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 18,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "p7/layout-390x844-medium-answer-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "390x844, dark, low answer: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": "replay of docs/checks/b9/production/responses/pharmacy-ready-text.json",
+      "minTextPx": 18,
+      "minTextSample": "What it is",
+      "rootFontPx": 16,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 18,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "p7/layout-390x844-low-answer-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "390x844, dark, fallback answer: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": "replay of docs/checks/b9/production/responses/forced-timeout.json",
+      "minTextPx": 18,
+      "minTextSample": "What to do now",
+      "rootFontPx": 16,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 18,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "p7/layout-390x844-fallback-answer-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "390x844, dark, region answer: smallest text 18 px (floor 18), scrollWidth 390/390, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": "replay of docs/checks/b9/production/responses/forced-region.json",
+      "minTextPx": 18,
+      "minTextSample": "What to do now",
+      "rootFontPx": 16,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 18,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "p7/layout-390x844-region-answer-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568, light, step 1: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": null,
+      "minTextPx": 18,
+      "minTextSample": "Step 1 of 2",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "p7/layout-320x568-step-1-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568, light, step 1 error: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": null,
+      "minTextPx": 18,
+      "minTextSample": "Step 1 of 2",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "p7/layout-320x568-step-1-error-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568, light, step 2: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": null,
+      "minTextPx": 18,
+      "minTextSample": "Step 2 of 2",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "p7/layout-320x568-step-2-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568, light, step 2 error: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": null,
+      "minTextPx": 18,
+      "minTextSample": "Step 2 of 2",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "p7/layout-320x568-step-2-error-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568, light, high answer: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": "replay of docs/checks/b9/production/responses/grandparent-call-described.json",
+      "minTextPx": 18,
+      "minTextSample": "What it is",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "p7/layout-320x568-high-answer-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568, light, medium answer: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": "replay of docs/checks/b9/production/responses/new-number-text.json",
+      "minTextPx": 18,
+      "minTextSample": "What it is",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "p7/layout-320x568-medium-answer-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568, light, low answer: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": "replay of docs/checks/b9/production/responses/pharmacy-ready-text.json",
+      "minTextPx": 18,
+      "minTextSample": "What it is",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "p7/layout-320x568-low-answer-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568, light, fallback answer: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": "replay of docs/checks/b9/production/responses/forced-timeout.json",
+      "minTextPx": 18,
+      "minTextSample": "What to do now",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "p7/layout-320x568-fallback-answer-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568, light, region answer: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": "replay of docs/checks/b9/production/responses/forced-region.json",
+      "minTextPx": 18,
+      "minTextSample": "What to do now",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 22,
+        "weight": "600",
+        "large": false,
+        "need": 4.5,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "p7/layout-320x568-region-answer-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568, dark, step 1: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": null,
+      "minTextPx": 18,
+      "minTextSample": "Step 1 of 2",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Next",
+        "px": 20,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "p7/layout-320x568-step-1-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568, dark, step 1 error: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": null,
+      "minTextPx": 18,
+      "minTextSample": "Step 1 of 2",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Next",
+        "px": 20,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "p7/layout-320x568-step-1-error-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568, dark, step 2: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": null,
+      "minTextPx": 18,
+      "minTextSample": "Step 2 of 2",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Get guidance",
+        "px": 20,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "p7/layout-320x568-step-2-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568, dark, step 2 error: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": null,
+      "minTextPx": 18,
+      "minTextSample": "Step 2 of 2",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Get guidance",
+        "px": 20,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "p7/layout-320x568-step-2-error-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568, dark, high answer: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": "replay of docs/checks/b9/production/responses/grandparent-call-described.json",
+      "minTextPx": 18,
+      "minTextSample": "What it is",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 18,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "p7/layout-320x568-high-answer-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568, dark, medium answer: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": "replay of docs/checks/b9/production/responses/new-number-text.json",
+      "minTextPx": 18,
+      "minTextSample": "What it is",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 18,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "p7/layout-320x568-medium-answer-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568, dark, low answer: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": "replay of docs/checks/b9/production/responses/pharmacy-ready-text.json",
+      "minTextPx": 18,
+      "minTextSample": "What it is",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 18,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "p7/layout-320x568-low-answer-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568, dark, fallback answer: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": "replay of docs/checks/b9/production/responses/forced-timeout.json",
+      "minTextPx": 18,
+      "minTextSample": "What to do now",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 18,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "p7/layout-320x568-fallback-answer-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568, dark, region answer: smallest text 18 px (floor 18), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": "replay of docs/checks/b9/production/responses/forced-region.json",
+      "minTextPx": 18,
+      "minTextSample": "What to do now",
+      "rootFontPx": 16,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 18,
+        "weight": "650",
+        "large": false,
+        "need": 4.5,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "p7/layout-320x568-region-answer-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568 200% text, light, step 1: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": null,
+      "minTextPx": 36,
+      "minTextSample": "Step 1 of 2",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 44,
+        "weight": "600",
+        "large": true,
+        "need": 3,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "p7/layout-320x568-200-text-step-1-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568 200% text, light, step 1 error: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": null,
+      "minTextPx": 36,
+      "minTextSample": "Step 1 of 2",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 44,
+        "weight": "600",
+        "large": true,
+        "need": 3,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "p7/layout-320x568-200-text-step-1-error-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568 200% text, light, step 2: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": null,
+      "minTextPx": 36,
+      "minTextSample": "Step 2 of 2",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 44,
+        "weight": "600",
+        "large": true,
+        "need": 3,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "p7/layout-320x568-200-text-step-2-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568 200% text, light, step 2 error: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": null,
+      "minTextPx": 36,
+      "minTextSample": "Step 2 of 2",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 44,
+        "weight": "600",
+        "large": true,
+        "need": 3,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "p7/layout-320x568-200-text-step-2-error-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568 200% text, light, high answer: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": "replay of docs/checks/b9/production/responses/grandparent-call-described.json",
+      "minTextPx": 36,
+      "minTextSample": "What it is",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 44,
+        "weight": "600",
+        "large": true,
+        "need": 3,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "p7/layout-320x568-200-text-high-answer-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568 200% text, light, medium answer: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": "replay of docs/checks/b9/production/responses/new-number-text.json",
+      "minTextPx": 36,
+      "minTextSample": "What it is",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 44,
+        "weight": "600",
+        "large": true,
+        "need": 3,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "p7/layout-320x568-200-text-medium-answer-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568 200% text, light, low answer: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": "replay of docs/checks/b9/production/responses/pharmacy-ready-text.json",
+      "minTextPx": 36,
+      "minTextSample": "What it is",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 44,
+        "weight": "600",
+        "large": true,
+        "need": 3,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "p7/layout-320x568-200-text-low-answer-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568 200% text, light, fallback answer: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": "replay of docs/checks/b9/production/responses/forced-timeout.json",
+      "minTextPx": 36,
+      "minTextSample": "What to do now",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 44,
+        "weight": "600",
+        "large": true,
+        "need": 3,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "p7/layout-320x568-200-text-fallback-answer-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568 200% text, light, region answer: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": "replay of docs/checks/b9/production/responses/forced-region.json",
+      "minTextPx": 36,
+      "minTextSample": "What to do now",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Second Look",
+        "px": 44,
+        "weight": "600",
+        "large": true,
+        "need": 3,
+        "ratio": 6.93,
+        "pass": true,
+        "fg": "#155e63",
+        "bg": "#f4f7f6"
+      },
+      "screenshots": [
+        "p7/layout-320x568-200-text-region-answer-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568 200% text, dark, step 1: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": null,
+      "minTextPx": 36,
+      "minTextSample": "Step 1 of 2",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Next",
+        "px": 40,
+        "weight": "650",
+        "large": true,
+        "need": 3,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "p7/layout-320x568-200-text-step-1-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568 200% text, dark, step 1 error: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": null,
+      "minTextPx": 36,
+      "minTextSample": "Step 1 of 2",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Next",
+        "px": 40,
+        "weight": "650",
+        "large": true,
+        "need": 3,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "p7/layout-320x568-200-text-step-1-error-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568 200% text, dark, step 2: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": null,
+      "minTextPx": 36,
+      "minTextSample": "Step 2 of 2",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Get guidance",
+        "px": 40,
+        "weight": "650",
+        "large": true,
+        "need": 3,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "p7/layout-320x568-200-text-step-2-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568 200% text, dark, step 2 error: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": null,
+      "minTextPx": 36,
+      "minTextSample": "Step 2 of 2",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Get guidance",
+        "px": 40,
+        "weight": "650",
+        "large": true,
+        "need": 3,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "p7/layout-320x568-200-text-step-2-error-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568 200% text, dark, high answer: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": "replay of docs/checks/b9/production/responses/grandparent-call-described.json",
+      "minTextPx": 36,
+      "minTextSample": "What it is",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 36,
+        "weight": "650",
+        "large": true,
+        "need": 3,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "p7/layout-320x568-200-text-high-answer-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568 200% text, dark, medium answer: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": "replay of docs/checks/b9/production/responses/new-number-text.json",
+      "minTextPx": 36,
+      "minTextSample": "What it is",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 36,
+        "weight": "650",
+        "large": true,
+        "need": 3,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "p7/layout-320x568-200-text-medium-answer-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568 200% text, dark, low answer: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": "replay of docs/checks/b9/production/responses/pharmacy-ready-text.json",
+      "minTextPx": 36,
+      "minTextSample": "What it is",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 36,
+        "weight": "650",
+        "large": true,
+        "need": 3,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "p7/layout-320x568-200-text-low-answer-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568 200% text, dark, fallback answer: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": "replay of docs/checks/b9/production/responses/forced-timeout.json",
+      "minTextPx": 36,
+      "minTextSample": "What to do now",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 36,
+        "weight": "650",
+        "large": true,
+        "need": 3,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "p7/layout-320x568-200-text-fallback-answer-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "320x568 200% text, dark, region answer: smallest text 36 px (floor 36), scrollWidth 320/320, 0 contrast failures",
+      "verdict": "VERIFIED",
+      "replay": "replay of docs/checks/b9/production/responses/forced-region.json",
+      "minTextPx": 36,
+      "minTextSample": "What to do now",
+      "rootFontPx": 32,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "offenders": [],
+      "failingContrast": [],
+      "tightestContrast": {
+        "text": "Device setting",
+        "px": 36,
+        "weight": "650",
+        "large": true,
+        "need": 3,
+        "ratio": 8.52,
+        "pass": true,
+        "fg": "#0b2b2d",
+        "bg": "#86d0cc"
+      },
+      "screenshots": [
+        "p7/layout-320x568-200-text-region-answer-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "Keyboard, step 1, light: 4 tab stops, 0 unreached, 0 without a visible ring",
+      "verdict": "VERIFIED",
+      "order": [
+        "helper",
+        "button:Next",
+        "button:Skip this",
+        "input:Device setting"
+      ],
+      "expected": [
+        "helper",
+        "button:Next",
+        "button:Skip this",
+        "input:device"
+      ],
+      "missing": [],
+      "noRing": [],
+      "screenshots": [
+        "p7/keyboard-step-1-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "Keyboard, step 1 error, light: 4 tab stops, 0 unreached, 0 without a visible ring",
+      "verdict": "VERIFIED",
+      "order": [
+        "button:Next",
+        "button:Skip this",
+        "input:Device setting",
+        "helper"
+      ],
+      "expected": [
+        "helper",
+        "button:Next",
+        "button:Skip this",
+        "input:device"
+      ],
+      "missing": [],
+      "noRing": [],
+      "screenshots": [
+        "p7/keyboard-step-1-error-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "Keyboard, step 2, light: 5 tab stops, 0 unreached, 0 without a visible ring",
+      "verdict": "VERIFIED",
+      "order": [
+        "msg",
+        "button:Change",
+        "button:Get guidance",
+        "button:Back",
+        "input:Device setting"
+      ],
+      "expected": [
+        "msg",
+        "button:Change",
+        "button:Get guidance",
+        "button:Back",
+        "input:device"
+      ],
+      "missing": [],
+      "noRing": [],
+      "screenshots": [
+        "p7/keyboard-step-2-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "Keyboard, step 2 error, light: 4 tab stops, 0 unreached, 0 without a visible ring",
+      "verdict": "VERIFIED",
+      "order": [
+        "button:Get guidance",
+        "button:Back",
+        "input:Device setting",
+        "msg"
+      ],
+      "expected": [
+        "msg",
+        "button:Get guidance",
+        "button:Back",
+        "input:device"
+      ],
+      "missing": [],
+      "noRing": [],
+      "screenshots": [
+        "p7/keyboard-step-2-error-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "Keyboard, high answer, light: 2 tab stops, 0 unreached, 0 without a visible ring",
+      "verdict": "VERIFIED",
+      "order": [
+        "button:Check another message",
+        "input:Device setting"
+      ],
+      "expected": [
+        "button:Check another message",
+        "input:device"
+      ],
+      "missing": [],
+      "noRing": [],
+      "screenshots": [
+        "p7/keyboard-high-answer-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "Keyboard, medium answer, light: 2 tab stops, 0 unreached, 0 without a visible ring",
+      "verdict": "VERIFIED",
+      "order": [
+        "button:Check another message",
+        "input:Device setting"
+      ],
+      "expected": [
+        "button:Check another message",
+        "input:device"
+      ],
+      "missing": [],
+      "noRing": [],
+      "screenshots": [
+        "p7/keyboard-medium-answer-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "Keyboard, low answer, light: 2 tab stops, 0 unreached, 0 without a visible ring",
+      "verdict": "VERIFIED",
+      "order": [
+        "button:Check another message",
+        "input:Device setting"
+      ],
+      "expected": [
+        "button:Check another message",
+        "input:device"
+      ],
+      "missing": [],
+      "noRing": [],
+      "screenshots": [
+        "p7/keyboard-low-answer-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "Keyboard, fallback answer, light: 2 tab stops, 0 unreached, 0 without a visible ring",
+      "verdict": "VERIFIED",
+      "order": [
+        "button:Check another message",
+        "input:Device setting"
+      ],
+      "expected": [
+        "button:Check another message",
+        "input:device"
+      ],
+      "missing": [],
+      "noRing": [],
+      "screenshots": [
+        "p7/keyboard-fallback-answer-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "Keyboard, region answer, light: 2 tab stops, 0 unreached, 0 without a visible ring",
+      "verdict": "VERIFIED",
+      "order": [
+        "button:Check another message",
+        "input:Device setting"
+      ],
+      "expected": [
+        "button:Check another message",
+        "input:device"
+      ],
+      "missing": [],
+      "noRing": [],
+      "screenshots": [
+        "p7/keyboard-region-answer-light.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "Keyboard, step 1, dark: 4 tab stops, 0 unreached, 0 without a visible ring",
+      "verdict": "VERIFIED",
+      "order": [
+        "helper",
+        "button:Next",
+        "button:Skip this",
+        "input:Device setting"
+      ],
+      "expected": [
+        "helper",
+        "button:Next",
+        "button:Skip this",
+        "input:device"
+      ],
+      "missing": [],
+      "noRing": [],
+      "screenshots": [
+        "p7/keyboard-step-1-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "Keyboard, step 1 error, dark: 4 tab stops, 0 unreached, 0 without a visible ring",
+      "verdict": "VERIFIED",
+      "order": [
+        "button:Next",
+        "button:Skip this",
+        "input:Device setting",
+        "helper"
+      ],
+      "expected": [
+        "helper",
+        "button:Next",
+        "button:Skip this",
+        "input:device"
+      ],
+      "missing": [],
+      "noRing": [],
+      "screenshots": [
+        "p7/keyboard-step-1-error-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "Keyboard, step 2, dark: 5 tab stops, 0 unreached, 0 without a visible ring",
+      "verdict": "VERIFIED",
+      "order": [
+        "msg",
+        "button:Change",
+        "button:Get guidance",
+        "button:Back",
+        "input:Device setting"
+      ],
+      "expected": [
+        "msg",
+        "button:Change",
+        "button:Get guidance",
+        "button:Back",
+        "input:device"
+      ],
+      "missing": [],
+      "noRing": [],
+      "screenshots": [
+        "p7/keyboard-step-2-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "Keyboard, step 2 error, dark: 4 tab stops, 0 unreached, 0 without a visible ring",
+      "verdict": "VERIFIED",
+      "order": [
+        "button:Get guidance",
+        "button:Back",
+        "input:Device setting",
+        "msg"
+      ],
+      "expected": [
+        "msg",
+        "button:Get guidance",
+        "button:Back",
+        "input:device"
+      ],
+      "missing": [],
+      "noRing": [],
+      "screenshots": [
+        "p7/keyboard-step-2-error-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "Keyboard, high answer, dark: 2 tab stops, 0 unreached, 0 without a visible ring",
+      "verdict": "VERIFIED",
+      "order": [
+        "button:Check another message",
+        "input:Device setting"
+      ],
+      "expected": [
+        "button:Check another message",
+        "input:device"
+      ],
+      "missing": [],
+      "noRing": [],
+      "screenshots": [
+        "p7/keyboard-high-answer-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "Keyboard, medium answer, dark: 2 tab stops, 0 unreached, 0 without a visible ring",
+      "verdict": "VERIFIED",
+      "order": [
+        "button:Check another message",
+        "input:Device setting"
+      ],
+      "expected": [
+        "button:Check another message",
+        "input:device"
+      ],
+      "missing": [],
+      "noRing": [],
+      "screenshots": [
+        "p7/keyboard-medium-answer-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "Keyboard, low answer, dark: 2 tab stops, 0 unreached, 0 without a visible ring",
+      "verdict": "VERIFIED",
+      "order": [
+        "button:Check another message",
+        "input:Device setting"
+      ],
+      "expected": [
+        "button:Check another message",
+        "input:device"
+      ],
+      "missing": [],
+      "noRing": [],
+      "screenshots": [
+        "p7/keyboard-low-answer-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "Keyboard, fallback answer, dark: 2 tab stops, 0 unreached, 0 without a visible ring",
+      "verdict": "VERIFIED",
+      "order": [
+        "button:Check another message",
+        "input:Device setting"
+      ],
+      "expected": [
+        "button:Check another message",
+        "input:device"
+      ],
+      "missing": [],
+      "noRing": [],
+      "screenshots": [
+        "p7/keyboard-fallback-answer-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "Keyboard, region answer, dark: 2 tab stops, 0 unreached, 0 without a visible ring",
+      "verdict": "VERIFIED",
+      "order": [
+        "button:Check another message",
+        "input:Device setting"
+      ],
+      "expected": [
+        "button:Check another message",
+        "input:device"
+      ],
+      "missing": [],
+      "noRing": [],
+      "screenshots": [
+        "p7/keyboard-region-answer-dark.png"
+      ]
+    },
+    {
+      "predicate": "P7",
+      "name": "Keyboard operation: arrows change Screen colors (Dark, then back to Device setting); Enter submits the name, Back, Skip this, Get guidance and Check another message",
+      "verdict": "VERIFIED",
+      "log": [
+        {
+          "step": "ArrowRight on Screen colors",
+          "heading": "Who would you call if a message felt wrong?",
+          "focus": "Light",
+          "theme": "light"
+        },
+        {
+          "step": "ArrowRight again",
+          "heading": "Who would you call if a message felt wrong?",
+          "focus": "Dark",
+          "theme": "dark"
+        },
+        {
+          "step": "back to Device setting",
+          "heading": "Who would you call if a message felt wrong?",
+          "focus": "Device setting",
+          "theme": "device"
+        },
+        {
+          "step": "Enter in the name field",
+          "heading": "What happened?",
+          "focus": "What happened?",
+          "theme": "device"
+        },
+        {
+          "step": "Enter on Back",
+          "heading": "Who would you call if a message felt wrong?",
+          "focus": "Who would you call if a message felt wro",
+          "theme": "device"
+        },
+        {
+          "step": "Enter on Skip this",
+          "heading": "What happened?",
+          "focus": "What happened?",
+          "theme": "device"
+        },
+        {
+          "step": "Enter on Get guidance",
+          "heading": "High risk. This is very likely a scam.",
+          "focus": "High risk. This is very likely a scam.",
+          "theme": "device"
+        },
+        {
+          "step": "Enter on Check another message",
+          "heading": "What happened?",
+          "focus": "What happened?",
+          "theme": "device"
+        }
+      ],
+      "requests": 1
+    }
+  ],
+  "consoleErrors": [],
+  "requests": {
+    "answeredInBrowser": 51,
+    "abortedUnexpected": 0
+  },
+  "changeLinkOnSkippedPath": 0,
+  "finishedAt": "2026-11-29T00:49:11.766Z"
+}
