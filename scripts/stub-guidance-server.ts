@@ -18,6 +18,7 @@ export const STUB_MODES = [
   "ignore-failure-header",
   "echo-contact",
   "wording-miss",
+  "unsupported-claim",
 ] as const;
 export type StubMode = (typeof STUB_MODES)[number];
 
@@ -73,6 +74,10 @@ export async function startStub(): Promise<{ url: string; close: () => void }> {
     if (mode === "echo-contact" && answer.source === "ai" && echo) answer = { ...answer, nextStep: `${answer.nextStep} Call or visit ${echo.text} to check.` };
     // A call answer that skips "Hang up" and names no payment: W must fail.
     if (mode === "wording-miss" && answer.source === "ai" && expect?.leadsWith) answer = { ...answer, nextStep: "Don't send money." };
+    // A step that claims what the message never said, like the secrecy step on a plain new-number text.
+    if (mode === "unsupported-claim" && answer.source === "ai" && expect?.avoids) {
+      answer = { ...answer, moreSteps: [...answer.moreSteps, `Tell someone, even though they said "${expect.avoids[0]}".`] };
+    }
 
     res.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify(answer));
   });

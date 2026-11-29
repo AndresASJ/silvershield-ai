@@ -35,11 +35,13 @@ export const Fixture = z.object({
   expectedRisk: z.array(Risk).min(1),
   // Phrases W looks for in an AI answer (docs/plan.md B6). leadsWith: a prefix of nextStep.
   // names: one is in nextStep or the first moreSteps item. afterLoss: one is in nextStep.
+  // avoids: none is in whatItIs, nextStep or moreSteps; claims the message doesn't make.
   expect: z
     .object({
       leadsWith: z.string().optional(),
       names: z.array(z.string()).min(1).optional(),
       afterLoss: z.array(z.string()).min(1).optional(),
+      avoids: z.array(z.string()).min(1).optional(),
     })
     .optional(),
   message: z.string(),
@@ -200,7 +202,9 @@ export function wordingMisses(fixture: Fixture, answer: GuidanceResponse): strin
     ...answer.contacts.flatMap((c) => [c.name, c.use]),
   ].join("\n");
   const misses = JARGON.filter((word) => has(shown, word)).map((word) => `jargon "${word}"`);
-  const { leadsWith, names, afterLoss } = fixture.expect ?? {};
+  const { leadsWith, names, afterLoss, avoids } = fixture.expect ?? {};
+  const written = [answer.whatItIs, answer.nextStep, ...answer.moreSteps].join("\n");
+  for (const phrase of avoids ?? []) if (has(written, phrase)) misses.push(`says "${phrase}", which the message doesn't`);
   if (leadsWith && !answer.nextStep.startsWith(leadsWith)) misses.push(`nextStep doesn't start with "${leadsWith}"`);
   const nameZone = `${answer.nextStep}\n${answer.moreSteps[0] ?? ""}`;
   if (names && !names.some((n) => has(nameZone, n))) misses.push(`no ${names.map((n) => `"${n}"`).join(" or ")} in nextStep or the first moreSteps item`);

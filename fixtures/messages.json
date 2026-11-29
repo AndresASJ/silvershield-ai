@@ -178,6 +178,7 @@
       "channel": "text",
       "source": "synthetic ambiguous case: a 'new number' text from someone saying they're a grandchild, with no request yet; the opening of the family-emergency pattern (https://consumer.ftc.gov/articles/scammers-use-fake-emergencies-steal-your-money 'How Scammers Convince You'), but a real grandchild could send it",
       "expectedRisk": ["medium"],
+      "expect": { "avoids": ["secret", "pretending", "in trouble"] },
       "message": "Hi Grandma, it's Josh. I dropped my phone in the pool so this is my new number. Save this one and delete the old one. Text me back when you get this. Love you"
     }
   ]

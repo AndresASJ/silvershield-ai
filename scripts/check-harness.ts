@@ -23,6 +23,8 @@ const controls: { mode: StubMode; only?: string[]; expect: Record<Predicate, Ver
   { mode: "echo-contact", expect: { ...ALL_VERIFIED, P4: "NOT VERIFIED" } },
   // Call answers lose "Hang up" and the payment's name.
   { mode: "wording-miss", expect: { ...ALL_VERIFIED, W: "NOT VERIFIED" } },
+  // The ambiguous new-number answer gains a secrecy claim the message never made.
+  { mode: "unsupported-claim", expect: { ...ALL_VERIFIED, W: "NOT VERIFIED" } },
 ];
 
 const stub = await startStub();

@@ -167,8 +167,8 @@
       ],
       "steps": [
         "Hang up, or say you'll call back. Don't send money.",
-        "Call your family member on a number you know is theirs and ask if they're really in trouble.",
-        "Tell someone else in the family, even though they said to keep it secret."
+        "Call your family member on a number you know is theirs and check that the message is really from them.",
+        "If they ask you to keep it secret, tell someone else in the family anyway."
       ],
       "ifActed": [
         "If you already paid, contact the company you paid through, like the gift card company or your bank, right away and ask for your money back."
