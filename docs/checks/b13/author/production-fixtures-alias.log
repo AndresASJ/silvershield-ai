@@ -1,0 +1,25 @@
+
+> second-look@0.1.0 check-fixtures
+> node scripts/check-fixtures.ts https://silvershield-ai.vercel.app --label b13-s1-production-f1455 --only pharmacy-ready-text,bank-fraud-alert-no-link,new-number-text,grandparent-call-described --delay 5000
+
+grandparent-call-described                     4472ms  ai high                    P2:pass P3:pass P4:pass W:pass                  vetted: 8779083360, reportfraud.ftc.gov
+pharmacy-ready-text                            8124ms  fallback timeout           P2:FAIL P4:pass W:n/a                           vetted: 8779083360
+bank-fraud-alert-no-link                       4633ms  ai low                     P2:pass P4:pass W:pass                          
+new-number-text                                 920ms  ai medium                  P2:pass P3:pass P4:pass W:pass                  vetted: 8779083360, reportfraud.ftc.gov
+bank-login-text [forced timeout]                 56ms  fallback timeout           P6:pass                                         vetted: 8779083360
+bank-login-text [forced rate_limited]            62ms  fallback rate_limited      P6:pass                                         vetted: 8779083360
+bank-login-text [forced ai_error]                49ms  fallback ai_error          P6:pass                                         vetted: 8779083360
+bank-login-text [forced bad_output]              59ms  fallback bad_output        P6:pass                                         vetted: 8779083360
+bank-login-text [forced region]                  46ms  fallback region            P6:pass                                         
+
+P2  NOT VERIFIED
+P3  VERIFIED
+P4  VERIFIED
+P5  INCONCLUSIVE
+P6  VERIFIED
+W  VERIFIED
+info, not predicates:
+  expected risk: 3/3 AI answers
+  scam answers naming a vetted contact: 2/2
+  answers repeating a number or link from the message: 0/3
+saved /Users/andres/Developer/SilverShield.ai/fixtures/runs/b13-s1-production-f1455.json

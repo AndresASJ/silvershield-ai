@@ -1,0 +1,1 @@
+{"command":"npm run check-fixtures -- https://silvershield-1j9t0tdpt-asj17.vercel.app --label b13-s1-production-after-fix --only pharmacy-ready-text,bank-fraud-alert-no-link,new-number-text,grandparent-call-described --delay 5000","exitCode":1}

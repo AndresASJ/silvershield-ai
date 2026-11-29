@@ -12,3 +12,11 @@
 ## Submission scope
 
 E1 and E2 were cut from this submission. The README, plan, vision, U6 outcome and KB index now mark both as future work; the original U6 ranking and acceptance criteria remain intact. The B13 build path contains only baseline work, review and final checks.
+
+## Production verification (partial)
+
+- Vercel reports `READY` for `dpl_DSGcgqTQhjT9PCg54qXTpMLn3J74`, built from `f1455cb5ec9743e87cee8855f66314a0edb57ee7`. `silvershield-ai.vercel.app` aliases this deployment; see `docs/checks/b13/author/vercel-production-alias.json`.
+- The first focused run against the unique deployment URL returned HTTP 401 for all four fixture requests and five forced requests. The host is protected; none reached the application. See `docs/checks/b13/author/production-fixtures.log` and `fixtures/runs/b13-s1-production-after-fix.json`.
+- The focused run against the confirmed production alias returned AI replies for three of four messages; all three passed W. The pharmacy request returned the existing timeout fallback after 8,124 ms. All five forced P6 checks passed. P3/P4/P6/W are VERIFIED; P2 is NOT VERIFIED; P5 is INCONCLUSIVE because the subset omitted injection fixtures. The checker exited 1. See `docs/checks/b13/author/production-fixtures-alias.log` and `fixtures/runs/b13-s1-production-f1455.json`.
+- After the pharmacy timeout, no browser submission or screenshot was made and the fifth allocated model request was not spent. The alias run used four message submissions (three AI replies, one timeout fallback) plus five forced fallback requests. The protected deployment run returned nine HTTP 401 responses before the application.
+

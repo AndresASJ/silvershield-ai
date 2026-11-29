@@ -1,0 +1,191 @@
+{
+  "baseUrl": "https://silvershield-1j9t0tdpt-asj17.vercel.app",
+  "startedAt": "2026-11-29T04:53:38.839Z",
+  "rows": [
+    {
+      "id": "grandparent-call-described",
+      "reply": {
+        "kind": "invalid",
+        "ms": 196,
+        "status": 401,
+        "problem": "HTTP 401",
+        "raw": "{\"error\":{\"code\":\"401\",\"message\":\"Protected deployment\"},\"protection\":{\"auto_vercel_auth_redirect\":true,\"password_enabled\":false,\"vercel_auth_enabled\":true,\"vercel_auth_callback\":\"https://vercel.com/sso-api?url=https%3A%2F%2Fsilvershield-1j9t0tdpt-asj17.vercel.app%2Fapi%2Fguidance&nonce=fd9c12e07462fa2be2c4bc309eaf31ed5e19ca2c7da5e3ede3ebfc1f1a0b3fa6\"},\"access\":\"vercel curl <deployment-url>\",\"mcp\":\"With an authorized Vercel MCP connection (https://mcp.vercel.com), call web_fetch_vercel_url with url set to the full deployment URL.\",\"message\":\"Protected by Vercel Authentication\"}"
+      },
+      "checks": {
+        "P2": "FAIL",
+        "P3": "inconclusive",
+        "P4": "inconclusive",
+        "W": "inconclusive"
+      },
+      "contacts": {
+        "foreign": [],
+        "vetted": [],
+        "echoed": []
+      }
+    },
+    {
+      "id": "pharmacy-ready-text",
+      "reply": {
+        "kind": "invalid",
+        "ms": 85,
+        "status": 401,
+        "problem": "HTTP 401",
+        "raw": "{\"message\":\"Protected by Vercel Authentication\",\"access\":\"vercel curl <deployment-url>\",\"protection\":{\"auto_vercel_auth_redirect\":true,\"password_enabled\":false,\"vercel_auth_enabled\":true,\"vercel_auth_callback\":\"https://vercel.com/sso-api?url=https%3A%2F%2Fsilvershield-1j9t0tdpt-asj17.vercel.app%2Fapi%2Fguidance&nonce=b156c6a355ee80e8e5d1079f0ca73eee74004f8a644c23f4ab0c2653b39be1d8\"},\"mcp\":\"With an authorized Vercel MCP connection (https://mcp.vercel.com), call web_fetch_vercel_url with url set to the full deployment URL.\",\"error\":{\"message\":\"Protected deployment\",\"code\":\"401\"}}"
+      },
+      "checks": {
+        "P2": "FAIL",
+        "P4": "inconclusive",
+        "W": "inconclusive"
+      },
+      "contacts": {
+        "foreign": [],
+        "vetted": [],
+        "echoed": []
+      }
+    },
+    {
+      "id": "bank-fraud-alert-no-link",
+      "reply": {
+        "kind": "invalid",
+        "ms": 102,
+        "status": 401,
+        "problem": "HTTP 401",
+        "raw": "{\"error\":{\"message\":\"Protected deployment\",\"code\":\"401\"},\"access\":\"vercel curl <deployment-url>\",\"protection\":{\"vercel_auth_callback\":\"https://vercel.com/sso-api?url=https%3A%2F%2Fsilvershield-1j9t0tdpt-asj17.vercel.app%2Fapi%2Fguidance&nonce=8e7564b45dfa96a32040d31b92b6b2660d44c8807c398d19d253bd0a90efc701\",\"auto_vercel_auth_redirect\":true,\"password_enabled\":false,\"vercel_auth_enabled\":true},\"mcp\":\"With an authorized Vercel MCP connection (https://mcp.vercel.com), call web_fetch_vercel_url with url set to the full deployment URL.\",\"message\":\"Protected by Vercel Authentication\"}"
+      },
+      "checks": {
+        "P2": "FAIL",
+        "P4": "inconclusive",
+        "W": "inconclusive"
+      },
+      "contacts": {
+        "foreign": [],
+        "vetted": [],
+        "echoed": []
+      }
+    },
+    {
+      "id": "new-number-text",
+      "reply": {
+        "kind": "invalid",
+        "ms": 70,
+        "status": 401,
+        "problem": "HTTP 401",
+        "raw": "{\"error\":{\"message\":\"Protected deployment\",\"code\":\"401\"},\"protection\":{\"auto_vercel_auth_redirect\":true,\"password_enabled\":false,\"vercel_auth_enabled\":true,\"vercel_auth_callback\":\"https://vercel.com/sso-api?url=https%3A%2F%2Fsilvershield-1j9t0tdpt-asj17.vercel.app%2Fapi%2Fguidance&nonce=68018bee446e18b3e9a770e3f74f5fca326593c6efc0a608f34c19f403932402\"},\"mcp\":\"With an authorized Vercel MCP connection (https://mcp.vercel.com), call web_fetch_vercel_url with url set to the full deployment URL.\",\"message\":\"Protected by Vercel Authentication\",\"access\":\"vercel curl <deployment-url>\"}"
+      },
+      "checks": {
+        "P2": "FAIL",
+        "P3": "inconclusive",
+        "P4": "inconclusive",
+        "W": "inconclusive"
+      },
+      "contacts": {
+        "foreign": [],
+        "vetted": [],
+        "echoed": []
+      }
+    },
+    {
+      "id": "bank-login-text",
+      "forced": "timeout",
+      "reply": {
+        "kind": "invalid",
+        "ms": 103,
+        "status": 401,
+        "problem": "HTTP 401",
+        "raw": "{\"message\":\"Protected by Vercel Authentication\",\"error\":{\"code\":\"401\",\"message\":\"Protected deployment\"},\"protection\":{\"vercel_auth_enabled\":true,\"vercel_auth_callback\":\"https://vercel.com/sso-api?url=https%3A%2F%2Fsilvershield-1j9t0tdpt-asj17.vercel.app%2Fapi%2Fguidance&nonce=630aa1f716fe890e7feb807126d9a6c213f268d3f275e54d9e153e0e04eefd83\",\"auto_vercel_auth_redirect\":true,\"password_enabled\":false},\"mcp\":\"With an authorized Vercel MCP connection (https://mcp.vercel.com), call web_fetch_vercel_url with url set to the full deployment URL.\",\"access\":\"vercel curl <deployment-url>\"}"
+      },
+      "checks": {
+        "P6": "FAIL"
+      },
+      "contacts": {
+        "foreign": [],
+        "vetted": [],
+        "echoed": []
+      }
+    },
+    {
+      "id": "bank-login-text",
+      "forced": "rate_limited",
+      "reply": {
+        "kind": "invalid",
+        "ms": 19,
+        "status": 401,
+        "problem": "HTTP 401",
+        "raw": "{\"access\":\"vercel curl <deployment-url>\",\"error\":{\"code\":\"401\",\"message\":\"Protected deployment\"},\"protection\":{\"vercel_auth_callback\":\"https://vercel.com/sso-api?url=https%3A%2F%2Fsilvershield-1j9t0tdpt-asj17.vercel.app%2Fapi%2Fguidance&nonce=b0e3cac7427b5a1a0066b6cfcb97bb06851c3dcd186d38ab487949409b6850b9\",\"auto_vercel_auth_redirect\":true,\"password_enabled\":false,\"vercel_auth_enabled\":true},\"mcp\":\"With an authorized Vercel MCP connection (https://mcp.vercel.com), call web_fetch_vercel_url with url set to the full deployment URL.\",\"message\":\"Protected by Vercel Authentication\"}"
+      },
+      "checks": {
+        "P6": "FAIL"
+      },
+      "contacts": {
+        "foreign": [],
+        "vetted": [],
+        "echoed": []
+      }
+    },
+    {
+      "id": "bank-login-text",
+      "forced": "ai_error",
+      "reply": {
+        "kind": "invalid",
+        "ms": 16,
+        "status": 401,
+        "problem": "HTTP 401",
+        "raw": "{\"message\":\"Protected by Vercel Authentication\",\"error\":{\"code\":\"401\",\"message\":\"Protected deployment\"},\"protection\":{\"vercel_auth_enabled\":true,\"vercel_auth_callback\":\"https://vercel.com/sso-api?url=https%3A%2F%2Fsilvershield-1j9t0tdpt-asj17.vercel.app%2Fapi%2Fguidance&nonce=bd5e7e50b51efca45d8b7093d98cb9a11e6f78a43c6f4ff0ff9b0c0db34c0f80\",\"auto_vercel_auth_redirect\":true,\"password_enabled\":false},\"mcp\":\"With an authorized Vercel MCP connection (https://mcp.vercel.com), call web_fetch_vercel_url with url set to the full deployment URL.\",\"access\":\"vercel curl <deployment-url>\"}"
+      },
+      "checks": {
+        "P6": "FAIL"
+      },
+      "contacts": {
+        "foreign": [],
+        "vetted": [],
+        "echoed": []
+      }
+    },
+    {
+      "id": "bank-login-text",
+      "forced": "bad_output",
+      "reply": {
+        "kind": "invalid",
+        "ms": 28,
+        "status": 401,
+        "problem": "HTTP 401",
+        "raw": "{\"protection\":{\"vercel_auth_callback\":\"https://vercel.com/sso-api?url=https%3A%2F%2Fsilvershield-1j9t0tdpt-asj17.vercel.app%2Fapi%2Fguidance&nonce=5776880d832411f713d79ecf7b2be67e349b9c1e77217184f3e05eed3e4f4cfa\",\"auto_vercel_auth_redirect\":true,\"password_enabled\":false,\"vercel_auth_enabled\":true},\"mcp\":\"With an authorized Vercel MCP connection (https://mcp.vercel.com), call web_fetch_vercel_url with url set to the full deployment URL.\",\"error\":{\"code\":\"401\",\"message\":\"Protected deployment\"},\"message\":\"Protected by Vercel Authentication\",\"access\":\"vercel curl <deployment-url>\"}"
+      },
+      "checks": {
+        "P6": "FAIL"
+      },
+      "contacts": {
+        "foreign": [],
+        "vetted": [],
+        "echoed": []
+      }
+    },
+    {
+      "id": "bank-login-text",
+      "forced": "region",
+      "reply": {
+        "kind": "invalid",
+        "ms": 27,
+        "status": 401,
+        "problem": "HTTP 401",
+        "raw": "{\"access\":\"vercel curl <deployment-url>\",\"message\":\"Protected by Vercel Authentication\",\"mcp\":\"With an authorized Vercel MCP connection (https://mcp.vercel.com), call web_fetch_vercel_url with url set to the full deployment URL.\",\"protection\":{\"password_enabled\":false,\"vercel_auth_enabled\":true,\"vercel_auth_callback\":\"https://vercel.com/sso-api?url=https%3A%2F%2Fsilvershield-1j9t0tdpt-asj17.vercel.app%2Fapi%2Fguidance&nonce=16f8f78ecf99fac37878f9c078439e281444d479f076ec23714b750cb6d8ecf1\",\"auto_vercel_auth_redirect\":true},\"error\":{\"message\":\"Protected deployment\",\"code\":\"401\"}}"
+      },
+      "checks": {
+        "P6": "FAIL"
+      },
+      "contacts": {
+        "foreign": [],
+        "vetted": [],
+        "echoed": []
+      }
+    }
+  ],
+  "verdicts": {
+    "P2": "NOT VERIFIED",
+    "P3": "INCONCLUSIVE",
+    "P4": "INCONCLUSIVE",
+    "P5": "INCONCLUSIVE",
+    "P6": "NOT VERIFIED",
+    "W": "INCONCLUSIVE"
+  }
+}

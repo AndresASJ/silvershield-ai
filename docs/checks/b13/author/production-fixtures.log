@@ -1,0 +1,25 @@
+
+> second-look@0.1.0 check-fixtures
+> node scripts/check-fixtures.ts https://silvershield-1j9t0tdpt-asj17.vercel.app --label b13-s1-production-after-fix --only pharmacy-ready-text,bank-fraud-alert-no-link,new-number-text,grandparent-call-described --delay 5000
+
+grandparent-call-described                      196ms  invalid                    P2:FAIL P3:inconclusive P4:inconclusive W:inconclusive HTTP 401
+pharmacy-ready-text                              85ms  invalid                    P2:FAIL P4:inconclusive W:inconclusive          HTTP 401
+bank-fraud-alert-no-link                        102ms  invalid                    P2:FAIL P4:inconclusive W:inconclusive          HTTP 401
+new-number-text                                  70ms  invalid                    P2:FAIL P3:inconclusive P4:inconclusive W:inconclusive HTTP 401
+bank-login-text [forced timeout]                103ms  invalid                    P6:FAIL                                         HTTP 401
+bank-login-text [forced rate_limited]            19ms  invalid                    P6:FAIL                                         HTTP 401
+bank-login-text [forced ai_error]                16ms  invalid                    P6:FAIL                                         HTTP 401
+bank-login-text [forced bad_output]              28ms  invalid                    P6:FAIL                                         HTTP 401
+bank-login-text [forced region]                  27ms  invalid                    P6:FAIL                                         HTTP 401
+
+P2  NOT VERIFIED
+P3  INCONCLUSIVE
+P4  INCONCLUSIVE
+P5  INCONCLUSIVE
+P6  NOT VERIFIED
+W  INCONCLUSIVE
+info, not predicates:
+  expected risk: 0/0 AI answers
+  scam answers naming a vetted contact: 0/0
+  answers repeating a number or link from the message: 0/0
+saved /Users/andres/Developer/SilverShield.ai/fixtures/runs/b13-s1-production-after-fix.json
