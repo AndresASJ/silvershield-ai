@@ -2,7 +2,6 @@
 
 Second Look helps an older adult decide what to do about a message that feels off. They name someone they trust or skip that step, paste or describe the message, and get a risk level with clear next steps.
 
-I built it as a take-home demo for SilverShield.ai. It is aimed at US users, and its reporting contacts are US agencies and helplines.
 
 Try the demo at [silvershield-ai.vercel.app](https://silvershield-ai.vercel.app). No setup or API key is needed to try it there.
 
